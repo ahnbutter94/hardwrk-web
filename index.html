@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1B1C1E"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!-- HW:META 운영용 -->
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1B1C1E"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!-- HW:META 운영 -->
 <meta name="apple-mobile-web-app-title" content="hardwrk">
 <title>hardwrk</title>
 <meta name="description" content="운동 기록과 증량 관리를 한곳에서. 지난 기록을 보고 오늘 할 운동과 목표 무게를 알려줘요.">
@@ -3022,7 +3022,7 @@ function renderRoutine(){
   if(saved)sub.push('저장됨');
   const canReset=!isPastView()&&!saved,hasR=hasData(drafts[date+'_'+day])||!!TM[date+'_'+day];
   const sw=!isPastView()?'<div class="dh-acts">'+(canReset?'<button class="sec-act quiet" data-rreset="1"'+(hasR?'':' hidden')+'>초기화</button>':'')+(day==='xa'?'':'<button class="sec-act" data-switch="1">루틴 바꾸기</button>')+'</div>':'';
-  let h='<section class="day-head"><div class="dh-title"><h2>'+(day==='xa'?(Object.keys(ps).join(' + ')||'종목을 골라 주세요'):P.title)+(awayOf(date,day)?'<i class="hw-awt">원정</i>':'')+'</h2>'+sw+'</div>'+(sub.length?'<p class="dh-sub">'+sub.join(' · ')+'</p>':'');
+  let h='<section class="day-head"><div class="dh-title"><h2>'+(day==='xa'?(Object.keys(ps).join(' + ')||'종목을 골라 주세요'):P.title)+((awayOf(date,day)&&!awayOf(date,day).past)?'<i class="hw-awt">원정</i>':'')+'</h2>'+sw+'</div>'+(sub.length?'<p class="dh-sub">'+sub.join(' · ')+'</p>':'');
   h+='<div class="parts">'+Object.entries(ps).map(([k,v])=>'<span class="pp" style="'+pcSt(k)+'">'+k+' '+v.n+'종목</span>').join('')+'</div>';
   warn.forEach(x=>{h+='<div class="banner warn">'+x+'</div>'});
   h+='</section>';
@@ -3060,7 +3060,7 @@ function renderRoutine(){
         gcIn='';if(bs||swIn||gcIn)h+='<div class="cx'+(gcIn?' hw-cxg':'')+'">'+(bs||gcIn)+swIn+'</div>'}
       h+='<div class="hint">'+(hwGCShow(k,dv)||a.last?'<div class="gx-r">'+(hwGCShow(k,dv)?hwGearChip(k,dv):'')+(a.last?(()=>{const cg=((dv&&dv.gear!==undefined)?dv.gear:lastGear(k,date))||'',g=a.last.gear&&a.last.gear!==cg?a.last.gear:'';return '<span class="lr"><em>지난 '+short(a.last.date)+(a.lastIv?'<u class="hw-lv"> · '+esc(a.lastIv)+'</u>':'')+'</em><b>'+a.last.sets.map(s=>'<i>'+wL(s)+'×'+s.r+'</i>').join(' ')+'</b>'+'</span>'})():'')+'</div>':'')+((window.hwForceUI&&hwForceUI(k,dv,date))||((window.hwGQ&&hwGQ(k,dv))||hwJudge(a)))+'</div>';
       if(dv.gear===undefined)dv.gear=lastGear(k,date)||'';lbSync(k,dv);
-      h+='<div class="sets"><div class="set-h">'+(window.hwScH?hwScH(k,dv,past):'<span>세트</span>')+'<span class="ut-h">'+(hwRev(k)?'보조':'무게')+'<button type="button" class="ut1" data-unit="'+k+'" data-u="'+(isLb(k)?'kg':'lb')+'" aria-label="무게 단위 '+(isLb(k)?'lb':'kg')+', 눌러서 '+(isLb(k)?'kg':'lb')+'로 바꾸기">'+(isLb(k)?'lb':'kg')+'</button></span><span>반복</span><span id="cnt-'+k+'">'+doneN+'/'+dv.sets.length+'</span></div>';
+      h+='<div class="sets"><div class="set-h">'+(window.hwScH?hwScH(k,dv,past):'<span>세트</span>')+(()=>{const bb=!hwRev(k)&&hwGpTool(k,gRes(k,dv.gear||''))==='바벨';return '<span class="ut-h'+(bb?' hw-utb':'')+'">'+(hwRev(k)?'보조':bb?'바 포함':'무게')})()+'<button type="button" class="ut1" data-unit="'+k+'" data-u="'+(isLb(k)?'kg':'lb')+'" aria-label="무게 단위 '+(isLb(k)?'lb':'kg')+', 눌러서 '+(isLb(k)?'kg':'lb')+'로 바꾸기">'+(isLb(k)?'lb':'kg')+'</button></span><span>반복</span><span id="cnt-'+k+'">'+doneN+'/'+dv.sets.length+'</span></div>';
       (dv.wu||[]).forEach((x,i)=>{h+='<div class="set-row wu"><span class="no">W</span>'+
         '<span class="uw"><input class="kg" type="number" inputmode="decimal" step="0.5" min="0" id="wuw-'+k+'-'+i+'" data-wk="'+k+'" data-wf="w" data-wi="'+i+'" value="'+esc(isLb(k)?(x.lb||''):x.w)+'" placeholder="'+uOf(k)+'" aria-label="'+esc(n)+' 워밍업 '+(i+1)+' 무게"><i class="uw-u" aria-hidden="true">'+uOf(k)+'</i></span>'+
         '<span class="uw"><input class="rep" type="number" inputmode="numeric" min="0" max="30" id="wur-'+k+'-'+i+'" data-wk="'+k+'" data-wf="r" data-wi="'+i+'" value="'+esc(x.r)+'" placeholder="10" aria-label="'+esc(n)+' 워밍업 '+(i+1)+' 반복"><i class="uw-u" aria-hidden="true">회</i></span>'+
@@ -3875,7 +3875,7 @@ function openDaySheet(ds){showSheet(short(ds)+' '+dowOf(ds)+'요일'+(ds===TODAY
 function dayBody(ds,isToday){
   const o=recordsOn(ds);
   let h='<div class="list-card">',any=false;
-  o.s.forEach(s=>{any=true;const st=sessionStats(s),P=PROGRAM[s.day];h+='<div class="li rec stack"><span><strong>'+(s.day==='xa'?'루틴 외 운동':P.label+' · '+P.title)+(s.away?' <i class="hw-awt">원정</i>':'')+'</strong><small>목표 달성 '+st.done+'/'+st.tot+'세트 · '+Object.keys(s.entries||{}).length+'종목'+(s.cond?' · 컨디션 <em class="ct-'+s.cond+'">'+CONDL[s.cond]+'</em>':'')+'</small></span><span class="rec-act">'+(DL?'<button class="mini" data-receipt="'+s.day+'" data-date="'+ds+'">이미지 내보내기</button>':'')+'<button class="mini ghost" data-edit="'+s.day+'" data-date="'+ds+'">수정</button></span></div>'+hwDayAway(s,ds)});
+  o.s.forEach(s=>{any=true;const st=sessionStats(s),P=PROGRAM[s.day];h+='<div class="li rec stack"><span><strong>'+(s.day==='xa'?'루틴 외 운동':P.label+' · '+P.title)+(s.away&&!s.away.past?' <i class="hw-awt">원정</i>':'')+'</strong><small>목표 달성 '+st.done+'/'+st.tot+'세트 · '+Object.keys(s.entries||{}).length+'종목'+(s.cond?' · 컨디션 <em class="ct-'+s.cond+'">'+CONDL[s.cond]+'</em>':'')+'</small></span><span class="rec-act">'+(DL?'<button class="mini" data-receipt="'+s.day+'" data-date="'+ds+'">이미지 내보내기</button>':'')+'<button class="mini ghost" data-edit="'+s.day+'" data-date="'+ds+'">수정</button></span></div>'+hwDayAway(s,ds)});
   if(o.r){any=true;h+='<div class="li rec"><span><strong>러닝 '+fmt(o.r.km)+'km</strong><small>'+mmss(o.r.sec)+' · '+mmss(o.r.sec/o.r.km)+'/km'+(o.r.cond?' · 컨디션 <em class="ct-'+o.r.cond+'">'+CONDL[o.r.cond]+'</em>':'')+'</small></span><button class="mini ghost" data-edit="run" data-date="'+ds+'">수정</button></div>'}
   if(o.ib){any=true;h+='<div class="li rec"><span><strong>인바디</strong><small>체중 '+fmt(o.ib.weight)+'kg · 골격근량 '+fmt(o.ib.smm)+'kg · 체지방률 '+fmt(o.ib.bf)+'%</small></span><button class="mini ghost" data-edit="ib" data-date="'+ds+'">수정</button></div>'}
   if(o.bw){any=true;h+='<div class="li rec"><span><strong>공복 체중 '+o.bw.kg.toFixed(1)+'kg</strong></span><button class="mini ghost" data-edit="bw" data-date="'+ds+'">수정</button></div>'}
@@ -5991,7 +5991,7 @@ body.pf-on{overflow:hidden}
 /* v114 (2026-11-16 재홍 확정 — 문서 'claude/하드웍 v114 묶음 확정')
    A 종목 건너뛰기 · B 기구별 기록(기구 칩) · C 오타 대응 · D 기구 합치기(연결 표) · E 원정 운동 · F 캘린더 일요일 시작 · G 문구·버전 */
 (function(){
-const HW_VER='v152';window.HW_VER=HW_VER;
+const HW_VER='v156';window.HW_VER=HW_VER;
 const CHEVD='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const CHR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const PINI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
@@ -6440,6 +6440,8 @@ window.hwDayAway=function(){return''};
 /* 기록 수정 화면 — 장소 한 줄 + 바꾸기 시트 · 평소 헬스장 이름 */
 let HOMEG={};try{HOMEG=JSON.parse(localStorage.getItem('liftlog.home.v1')||'{}')||{}}catch(e){}
 function homeSave(){try{localStorage.setItem('liftlog.home.v1',JSON.stringify(HOMEG))}catch(e){}if(db&&!readOnly)db.collection('plans').doc('home').set(Object.assign({},HOMEG,{updatedAt:new Date().toISOString()})).catch(()=>{})}
+/* v155: 헬스장 옮기기(hw-v155js)에서 씀 */
+window.__hg114={get H(){return HOMEG},homeSave,places,hwMD,CHR,CHEVL};
 const DOWK=['일','월','화','수','목','금','토'];function hwMD(ds){const d=new Date(ds+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+DOWK[d.getDay()]+')'}
 window.hwPaSheet=(id,a)=>{PAS=null;hwPaSheet(id,a)};
 window.hwPastAway=function(){if(state.mode==='run'||!PROGRAM[state.mode])return'';const d=state.logDate,day=state.mode,id=d+'_'+day,aw=awayOf(d,day);
@@ -6464,7 +6466,7 @@ function hwDsAway(id){const s=sessions.find(x=>x.date+'_'+x.day===id);if(!s||!db
   db.collection('sessions').doc(id).update({away:on?{place:''}:null}).catch(()=>toast('저장하지 못했어요'));track('away_toggled',{on:on?1:0});render()}
 
 /* 캘린더 — 원정 월 요약 줄 */
-window.hwAwayMonth=function(){const ms=state.cal.ym,[,m]=ms.split('-').map(Number),L=sessions.filter(s=>s.date.startsWith(ms)&&s.away).sort((a,b)=>a.date<b.date?-1:1);if(!L.length)return'';
+window.hwAwayMonth=function(){const ms=state.cal.ym,[,m]=ms.split('-').map(Number),L=sessions.filter(s=>s.date.startsWith(ms)&&s.away&&!s.away.past).sort((a,b)=>a.date<b.date?-1:1);if(!L.length)return'';
   const tx=L.slice(0,3).map(s=>short(s.date)+' '+(s.away.place||(PROGRAM[s.day]?(s.day==='xa'?'루틴 외 운동':PROGRAM[s.day].label):''))).join(' · ')+(L.length>3?' 외 '+(L.length-3)+'회':'');
   return'<div class="hw-ams"><i class="hw-awt">원정</i><span>'+(ms===TODAY.slice(0,7)?'이번 달':m+'월')+' '+L.length+'회 · '+esc(tx)+'</span></div>'};
 const _rm=renderMonth;renderMonth=function(){return _rm()+hwAwayMonth()};
@@ -7340,7 +7342,7 @@ window.hwOB={obQ,obReview,obNext,condOpen,impOpen,hwDev,impSum,OB:()=>OB};
   let TT=0,UNDO=null;
   function tEl(){let el=document.getElementById('utoast');if(!el){el=document.createElement('div');el.id='utoast';el.className='utoast';el.setAttribute('role','status');el.hidden=true;document.body.appendChild(el)}return el}
   function showT(k,n,mode){clearTimeout(HW_UT.t);HW_UT.t=0;
-    if(mode==='today')toast('오늘만 '+n+'세트로 바꿨어요',{label:'루틴에도 적용',fn:()=>keep(k,n),kind:'sc'});
+    if(mode==='today')toast('오늘만 '+n+'세트로 바꿨어요',{kind:'sc'});
     else if(mode==='keep')toast('앞으로도 '+n+'세트로 할게요',{sub:'내 루틴에 반영돼요',label:UNDO?'되돌리기':'',fn:UNDO?undo:null,kind:'sc'});
     else toast('되돌렸어요',{sub:'오늘만 '+n+'세트로 해요',kind:'sc'})}
   function findEx(plan,k){const ri=ORDER.indexOf(state.mode);const R=plan&&plan.routines&&plan.routines[ri];if(!R)return null;const nm=NAMES[k];
@@ -7399,7 +7401,7 @@ document.getElementById('toast').addEventListener('click',e=>{if(!e.target.close
 .set-row input.rep.hw-over{border-color:var(--red)!important;background:var(--red-soft)!important;box-shadow:0 0 0 1px var(--red) inset;color:var(--red)!important}
 .set-row input.rep:focus:placeholder-shown+.hw-dch{display:none}
 </style>
-<!--HW-VER:v152-->
+<!--HW-VER:v156-->
 <!-- v142: 단위 고른 적 없는 종목은 마지막 기록 단위(lb)를 따름 · kg로 바꾸면 'kg'로 저장(HW-11 §8-1) -->
 <!-- v140: 개편 2차(M-314) — 도구 줄 의도 버튼(켜짐 파랑·상시 반짝임 / 꺼짐 회색·다시 켜기)·알아차림 토스트·[○○ 아니에요]·되돌린·미룬 기록 기준 무게(M-217·218)·무게 찾는 날 미루기·처음 켜질 때 도구 줄 스크롤(M-311)·지난 기록 줄 의도 이름(M-220)·세트별 문구(M-223). 저장 entries.iv('s:'·'u:'·'o:' + 이름, 'd') -->
 <!-- v139: +N 칩을 반복칸 안 오른쪽 가운데로(M-313, 재홍 19:38) — 무게 62·반복 72, 숫자 왼쪽 6, 칩 오른쪽 3 -->
@@ -8079,5 +8081,194 @@ window.hwRkGo=(o)=>{state.main='cal';RK.seg='ex';RK.sel.clear();Object.assign(RK
     r.why=r.why.replace('새 무게','새 보조');r.note=r.head||r.label;r.rev=true;return r};
 })();
 try{if(typeof render==='function')render()}catch(e){}
+</script>
+<style id="hw-v154">/* v154: 바벨 종목 무게 열 머리 "바 포함 kg" - 62px 열 안에 (HW-31 10-2) */.sets .set-h>span.ut-h.hw-utb{justify-content:flex-start;padding-left:4px;gap:3px}</style><style id="hw-v153">
+.card .hw-osub.hw-rkl{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-top:4px!important}
+.card .hw-osub.hw-rkl>span{min-width:0;color:var(--amber,#FFB547)}
+.card .hw-osub.hw-rkl.on>span{color:var(--ink-3)}
+.card .hw-rkb{flex:none;height:32px;padding:0 12px;border:0;border-radius:8px;background:var(--fill);color:var(--ink);font:600 13px/1 inherit;white-space:nowrap;cursor:pointer}
+.card .hw-rkb.u{background:none;padding:0 4px;color:var(--ink-2)}
+.card.locked .hw-osub.hw-rkk{margin:10px 0 0!important;font-size:13px;line-height:18px}
+</style>
+<script id="hw-v153js">
+/* v153 (M-122): 운동 중 바꾼 것을 루틴에 반영 — 종목 카드 '오늘만' 줄 끝 [루틴에 반영] · 누르면 '다음 운동부터 …' + [되돌리기].
+   요소를 바꿀 때마다 범위를 묻지 않는다(안 누르면 오늘만). 대상 = 세트 수·종목 바꾸기·종목 추가. 기구(도구·브랜드·이름·그립)는 대상 아님(지난번 따라감, HW-12 §3).
+   반영 시점 = 그 운동을 저장한 뒤(루틴만 바꾸고 기록은 건드리지 않음, HW-01). 누르기 전까지·되돌리기는 이 기기 표시(hw.rk153)만 바뀜 */
+(function(){
+  const KEY='hw.rk153';let M={};try{M=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){M={}}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+  const curId=()=>state.logDate+'_'+state.mode;
+  const inRoutine=()=>state.main==='work'&&state.logDate===TODAY&&ORDER.indexOf(state.mode)>-1&&!sessionFor(TODAY,state.mode);
+  /* 카드 k의 오늘 변경(루틴 값 기준) */
+  function info(k){const it=itemOf(k);if(!it)return null;const d=draftFor(state.logDate,state.mode),dv=d&&d[k];if(!dv||dv.skip)return null;
+    const n=dv.sets.length,o=+it.sets||n,nm=NAMES[k]||pick(it.n,weekInfo(state.logDate).cycle);
+    if(it.sw)return{t:'sw',k,from:it.sw.n,name:nm,n,o,sig:'sw|'+nm+'|'+n};
+    if(it.added)return{t:'add',k,name:nm,part:it.part,n,o,sig:'add|'+nm+'|'+n};
+    if(n!==o)return{t:'sc',k,name:nm,n,o,sig:'sc|'+n};
+    return null}
+  function amberTxt(x){if(x.t==='sw')return'오늘만 바뀜 · 원래 '+hwDN(x.from)+(x.n!==x.o?' · '+x.n+'세트(원래 '+x.o+')':'');
+    if(x.t==='add')return'오늘만 추가됨';return'오늘만 '+x.n+'세트 · 원래 '+x.o+'세트'}
+  function keptTxt(x){if(x.t==='sw')return x.n!==x.o?'다음 운동부터 이 종목 · '+x.n+'세트로 해요':'다음 운동부터 이 종목으로 해요';
+    if(x.t==='add')return'다음 운동부터 루틴에 넣어요';return'다음 운동부터 '+x.n+'세트'}
+  /* 바꾼 게 사라졌거나 다시 바뀐 카드는 반영 표시를 지운다(다시 '오늘만'으로) */
+  function prune(){if(!inRoutine())return;const id=curId(),E=M[id];if(!E)return;let ch=false;
+    for(const k in E){const x=info(k);if(!x||x.sig!==E[k].sig){delete E[k];ch=true}}
+    if(!Object.keys(E).length){delete M[id];ch=true}if(ch)save()}
+  /* 운동을 저장한 뒤 루틴에 반영 */
+  function findE(r,nm){return(r.exercises||[]).find(e=>{const a=String(e.name||'').trim();return a===nm||PRESS_RN(a)===nm||hwDN(a)===hwDN(nm)})}
+  function setS(e,n){e.sets=typeof e.sets==='string'?String(n):n}
+  let busy=false;
+  function flush(){if(busy)return;const ready=Object.keys(M).filter(id=>{const dt=id.slice(0,10),md=id.slice(11);return sessionFor(dt,md)||dt<addDays(TODAY,-3)});if(!ready.length)return;
+    busy=true;setTimeout(()=>{try{hwLivePlan();const miss=[];let n=0;
+      ready.forEach(id=>{const md=id.slice(11),ri=ORDER.indexOf(md),E=M[id]||{};delete M[id];if(!sessionFor(id.slice(0,10),md))return;const r=CO.plan&&CO.plan.routines&&CO.plan.routines[ri];if(!r)return;
+        for(const k in E){const x=E[k];
+          if(x.t==='sc'){const e=findE(r,x.name);if(e){setS(e,x.n);n++}else miss.push(x.name)}
+          else if(x.t==='sw'){const e=findE(r,x.from);if(e&&!findE(r,x.name)){e.name=x.name;e.tag='';if(x.n!==x.o)setS(e,x.n);n++}else miss.push(x.name)}
+          else if(x.t==='add'){if(findE(r,x.name)){miss.push(x.name);continue}(r.exercises=r.exercises||[]).push({name:x.name,part:x.part,sets:x.n,reps:vIsComp(x.name)?'10':'12',technique:'',alt:'',tip:''});n++}}});
+      save();
+      if(n){if(typeof vFinish==='function')vFinish(CO.plan);const P=toProgram(CO.plan,CO.profile||{});if(PROG_META){P.title=P.title||PROG_META.title||'';P.run=P.run||PROG_META.run||'';if(!P.schedule&&PROG_META.schedule)P.schedule=PROG_META.schedule}if(!P.name&&typeof USER_NAME==='string')P.name=USER_NAME;
+        CO.applied=JSON.stringify(CO.plan);coSave();track('routine_keep_applied',{n});
+        if(liveId()){HW_PEND=P;try{localStorage.setItem(HW_PEND_KEY,JSON.stringify(P))}catch(e){}}else hwSaveProg(P)}
+      if(miss.length)toast('내 루틴에서 이미 바뀐 종목은 그대로 뒀어요',{sub:miss.slice(0,2).map(hwDN).join(' · ')+(miss.length>2?' 외 '+(miss.length-2)+'개':'')})
+    }catch(e){console.error('rk153',e)}finally{busy=false}},350)}
+  /* 카드에 줄 그리기 */
+  function paint(){if(!inRoutine())return;const id=curId(),E=M[id]||{};
+    document.querySelectorAll('#app article.card[id^="card-"]').forEach(c=>{const k=c.id.slice(5),x=info(k);
+      let p=c.querySelector(':scope>.hw-osub');
+      if(!x){if(p&&p.classList.contains('hw-rkl'))p.remove();return}
+      if(!p){p=document.createElement('p');p.className='hw-osub';const lk=c.querySelector(':scope>.lk'),cr=c.querySelector(':scope>.hw-crow'),tp=c.querySelector(':scope>.card-top');
+        if(lk){lk.after(p);p.classList.add('hw-rkk')}else if(cr)cr.after(p);else if(tp)tp.after(p);else return}
+      const kept=E[k]&&E[k].sig===x.sig;p.classList.add('hw-rkl');p.classList.toggle('on',!!kept);
+      p.innerHTML=kept?'<span>'+esc(keptTxt(E[k]))+'</span><button type="button" class="hw-rkb u" data-hrku="'+k+'">되돌리기</button>'
+        :'<span>'+esc(amberTxt(x))+'</span><button type="button" class="hw-rkb" data-hrk="'+k+'">루틴에 반영</button>'})}
+  const _r=render;render=function(){const a=_r.apply(this,arguments);try{prune();queueMicrotask(()=>{try{paint()}catch(e){console.error('rk153',e)}});flush()}catch(e){console.error('rk153',e)}return a};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-hrk],[data-hrku]');if(!b)return;e.preventDefault();e.stopPropagation();if(!inRoutine())return;
+    const id=curId();if(b.dataset.hrk!=null){const x=info(b.dataset.hrk);if(!x)return;(M[id]=M[id]||{})[x.k]=x;save();if(typeof hwHap==='function')try{hwHap()}catch(_){}track('routine_keep',{t:x.t})}
+    else{const k=b.dataset.hrku;if(M[id]){delete M[id][k];if(!Object.keys(M[id]).length)delete M[id]}save();track('routine_keep_undo',{})}
+    render()},true);
+  /* 범위 선택(오늘만/앞으로 계속) 없앰 — 바꾸기·추가는 늘 오늘만, 이후 반영은 카드 버튼으로 */
+  pfScope=function(){return''};
+  window.hw153={M:()=>M,info,flush};
+})();
+</script>
+<style id="hw-v156">.hg-sh .sheet-act.row button{flex:1 1 0}.hg-sh .hw-gt>span{word-break:keep-all}.hg-nm{display:block;margin:20px auto 0;min-height:32px;padding:0 12px;background:none;border:0;color:var(--ink-3);font-family:inherit;font-size:14px;font-weight:600}</style><style id="hw-v155">
+.hg-line{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin:8px 0 0;padding:0;background:none;border:0;color:var(--ink-2);font-family:inherit;font-size:14px;font-weight:600;line-height:20px;text-align:left;max-width:100%}
+.hg-line>span{overflow-wrap:anywhere}
+.hg-line .hg-pin{flex:none;color:var(--ink-3)}
+.hg-line>svg:last-child{flex:none;width:16px;height:16px;color:var(--ink-3)}
+.hg-line .hw-awt{margin-left:2px}
+.hg-sh .sheet-act:empty{display:none}
+.hg-sh .hw-picks{margin-top:4px}
+.hg-lks{margin-top:12px}
+.hg-lk{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 2px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink-2);font-family:inherit;font-size:15px;font-weight:600;text-align:left}
+.hg-lk svg{flex:none;width:16px;height:16px;color:var(--ink-3)}
+.hg-lb{display:block;font-size:13px;color:var(--ink-3);margin:16px 0 6px}
+.hg-err{color:var(--red);font-size:13px;line-height:18px;margin:6px 0 0}
+.hg-err:empty{display:none}
+.hg-sh .gear-sug{margin-top:8px}
+.hg-sh .hg-ft{margin-top:16px}
+.hg-sh .hg-ft .sp{width:100%}
+</style>
+<script id="hw-v155js">
+/* v156: 헬스장을 고르면 '오늘만 가요 / 내 헬스장으로'를 묻는 흐름으로 정리 — 아래 v156 표시 줄 참고 */
+/* v155 (M-123): 다니는 헬스장 표시·옮기기 — 운동 탭 맨 위 '○○에서 운동해요 ›' → '어디서 운동해요?' 시트.
+   목록에서 다른 곳을 고르면 오늘만(원정). '다니는 헬스장을 옮겼어요'는 HOMEG에 이력 {name, to}과 시작일 from만 저장.
+   옮기기 전 날짜의 평소 기록은 읽을 때만 그때 헬스장의 원정 기록처럼 보여요(away.past) — 기록 원문은 그대로(HW-01).
+   원정으로 적었던 새 헬스장 기록은 평소 기록처럼 읽어요. 다시 그곳으로 원정 가면 그곳 기록(기구)으로 이어져요 */
+(function(){
+  const X=window.__hg114,HM=()=>X.H;
+  const gn=x=>String(x||'').replace(/\s+/g,'').toLowerCase();
+  const PIN='<svg class="hg-pin" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-11a6 6 0 1 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
+  const VS=new WeakSet();
+  const H=()=>{if(!Array.isArray(HM().hist))HM().hist=[];return HM().hist};
+  function gymAt(d){if(!HM().from||d>=HM().from)return HM().name||'';const L=H().slice().sort((a,b)=>a.to<b.to?-1:a.to>b.to?1:0);for(const h of L)if(d<h.to)return h.name||'';return HM().name||''}
+  const isHome=p=>{const n=gn(p);if(!n)return false;if(n===gn(HM().name))return true;return (HM().aka||[]).some(a=>gn(a)===n)};
+  function virt(s,ov){if(!HM().from)return ov;
+    if(ov){if(isHome(ov.place))return null;return ov}
+    if(s.date<HM().from){const g=gymAt(s.date);if(!isHome(g))return{place:g||'예전 헬스장',past:1}}
+    return ov}
+  function apply(){if(!HM().from||!Array.isArray(sessions))return;
+    for(const s of sessions){if(!s||typeof s!=='object'||VS.has(s))continue;const d=Object.getOwnPropertyDescriptor(s,'away');if(d&&(!d.configurable||!('value' in d)))continue;
+      VS.add(s);const ov=d?d.value:undefined;
+      Object.defineProperty(s,'__awo',{value:ov,writable:true,configurable:true,enumerable:false});
+      Object.defineProperty(s,'away',{configurable:true,enumerable:!!d,get(){return virt(s,s.__awo)},set(v){Object.defineProperty(s,'away',{value:v,writable:true,enumerable:true,configurable:true});VS.delete(s)}})}}
+  const rawAway=s=>VS.has(s)?s.__awo:s.away;
+
+  /* 오늘만 다른 곳: AWAYD[오늘_pl] — 아직 저장 안 한 오늘 운동이 모두 이어받음 */
+  const _aw=awayOf;
+  awayOf=function(date,day){const a=_aw(date,day);if(a)return a;if(AWAYD[date+'_'+day]||sessionFor(date,day))return null;const m=AWAYD[date+'_pl'];return m&&!m.off?m:null};
+  /* 다시 저장할 때 읽기 전용 표시(past·평소로 읽은 원정)를 기록에 쓰지 않음 */
+  const _se=window.hwSaveExtra;
+  window.hwSaveExtra=function(date,day){const o=_se?_se(date,day):{};const s=sessionFor(date,day);
+    if(s&&VS.has(s)&&!AWAYD[date+'_'+day]){const ov=s.__awo;if(ov)o.away={place:ov.place||''};else delete o.away}return o};
+
+  function todayPlace(){for(const id of Object.keys(AWAYD)){if(id.slice(0,10)!==TODAY||id===TODAY+'_pl'||AWAYD[id].off)continue;const day=id.slice(11);if(sessionFor(TODAY,day)||hasData(drafts[id]))return AWAYD[id]}
+    const m=AWAYD[TODAY+'_pl'];if(m&&!m.off)return m;
+    const s=sessions.find(x=>x.date===TODAY&&x.away&&!x.away.past);return s?s.away:null}
+  function line(){const p=todayPlace(),nm=p?(p.place||'다른 헬스장'):(HM().name||'내 헬스장');
+    return '<button type="button" class="hg-line" data-hg="open" aria-label="운동 장소 '+esc(nm)+' · 바꾸기">'+PIN+'<span>'+esc(nm)+'에서 운동해요</span>'+(p?'<i class="hw-awt">원정</i>':'')+X.CHR+'</button>'}
+  const _pv=pickView;
+  pickView=function(){let h=_pv.apply(this,arguments);const i=h.indexOf('class="pk-s"'),j=i>=0?h.indexOf('</p>',i):-1;if(j>=0)h=h.slice(0,j+4)+line()+h.slice(j+4);return h};
+
+  let HG=null;
+  const opt=(attr,b,sm,on,more)=>'<button type="button" class="sw-o" '+attr+' aria-pressed="'+(!!on)+'"><span><b>'+esc(b)+'</b>'+(sm?'<small>'+esc(sm)+'</small>':'')+'</span>'+(more?X.CHR:'<i aria-hidden="true">'+CHECK+'</i>')+'</button>';
+  const back=(to,lb)=>'<button type="button" class="hw-gback" data-hg="go" data-s="'+to+'">'+X.CHEVL+esc(lb)+'</button>';
+  const ttl=(b,q)=>'<span class="hw-gt">'+(b||'')+'<span>'+q+'</span></span>';
+  function others(){const hn=new Set(H().map(h=>gn(h.name)));return X.places().filter(p=>p&&!isHome(p)).slice(0,5).map(p=>({p,old:hn.has(gn(p))}))}
+  function show(t,body){showSheet(t,'<div class="hg-b">'+body+'</div>',[]);const b=document.querySelector('#sheet .sheet-box');if(b)b.classList.add('hg-sh')}
+  function draw(){const st=HG.step,home=HM().name||'';
+    if(st==='pick'){const p=todayPlace(),O=others();
+      const body='<div class="hw-picks">'+opt('data-hg="home"',home||'내 헬스장',home?'내 헬스장':'',!p)+O.map(o=>opt('data-hg="at" data-v="'+esc(o.p)+'"',o.p,'',p&&gn(p.place)===gn(o.p))).join('')+opt('data-hg="go" data-s="other"','다른 헬스장','',p&&!O.some(o=>gn(o.p)===gn(p.place)),true)+'</div>'+
+        '<button type="button" class="hg-nm" data-hg="go" data-s="nm">'+(home?'내 헬스장 이름 고치기':'내 헬스장 이름 적기')+'</button>';
+      show('어디서 운동해요?',body);return}
+    if(st==='other'){show(ttl(back('pick','어디서'),'어느 헬스장이에요?'),'<input id="hgIn" class="hw-fld" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="헬스장 이름" value="'+esc(HG.ot||'')+'"><p class="hg-err" id="hgEr"></p><div class="sheet-act hg-ft"><button type="button" class="sp" data-hg="otok">다음</button></div>');fo();return}
+    if(st==='ask'){const p=HG.p;show(ttl(back('pick','어디서'),esc(p)+josa(p,'을','를')+' 내 헬스장으로 할까요?'),'<div class="sheet-act row hg-ft"><button type="button" class="ss2" data-hg="today">오늘만 가요</button><button type="button" class="ss2" data-hg="mine">내 헬스장으로</button></div>');return}
+    if(st==='nm'){show(ttl(back('pick','어디서'),'내 헬스장 이름이 뭐예요?'),'<input id="hgIn" class="hw-fld" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="헬스장 이름" value="'+esc(HG.nm!=null?HG.nm:home)+'"><p class="hw-stc">이름만 바뀌어요</p><div class="sheet-act hg-ft"><button type="button" class="sp" data-hg="nmok">완료</button></div>');fo();return}
+    if(st==='m1'){const O=others();
+      show(ttl(back('pick','어디서'),'어디로 옮겼어요?'),'<input id="hgIn" class="hw-fld" maxlength="30" autocomplete="off" enterkeyhint="next" placeholder="헬스장 이름" value="'+esc(HG.to||'')+'">'+(O.length?'<div class="gear-sug">'+O.map(o=>'<button type="button" class="gear-chip" data-hg="sug" data-v="'+esc(o.p)+'">'+esc(o.p)+'</button>').join('')+'</div>':'')+'<p class="hg-err" id="hgEr"></p>'+
+        (home?'':'<label class="hg-lb" for="hgOld">지금까지 다닌 곳 이름</label><input id="hgOld" class="hw-fld" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="예전 헬스장" value="'+esc(HG.old||'')+'">')+
+        '<div class="sheet-act hg-ft"><button type="button" class="sp" data-hg="m1ok">다음</button></div>');fo();return}
+    if(st==='m2'){const D=dates();
+      show(ttl(back('ask','내 헬스장'),'언제부터 다녔어요?'),'<div class="hw-picks">'+D.map(d=>opt('data-hg="from" data-v="'+d.d+'"',d.d===TODAY?'오늘':X.hwMD(d.d),d.t,false)).join('')+'</div>');return}}
+  function fo(){requestAnimationFrame(()=>{const i=document.getElementById('hgIn');if(i&&!i.value)i.focus()})}
+  function placeOn(d,s){const a=s?rawAway(s):null;if(a&&a.place)return a.place;return gymAt(d)||HM().name||'내 헬스장'}
+  function dates(){const m=new Map();const tp=todayPlace();m.set(TODAY,tp&&tp.place?tp.place:(HM().name||'내 헬스장'));
+    sessions.slice().sort((a,b)=>a.date<b.date?1:-1).forEach(s=>{if(s.date>=TODAY||(HM().from&&s.date<=HM().from))return;const x=placeOn(s.date,s);if(!m.has(s.date))m.set(s.date,x);else if(m.get(s.date).split(' · ').indexOf(x)<0)m.set(s.date,m.get(s.date)+' · '+x)});
+    /* v156: 고른 헬스장에서 처음 운동한 날까지는 잘리지 않게(최대 14) — 그 날이 없으면 최근 7 */
+    const L=[...m],to=gn(HG&&HG.to);let k=-1;L.forEach(([d,t],i)=>{if(to&&t.split(' · ').some(x=>gn(x)===to))k=i});
+    return L.slice(0,Math.min(14,Math.max(7,k+1))).map(([d,t])=>({d,t}))}
+  function err(t){const e=document.getElementById('hgEr');if(e)e.textContent=t}
+  function regear(day){const key=TODAY+'_'+day,D=drafts[key];if(!D||typeof D!=='object')return;Object.keys(D).forEach(k=>{const dv=D[k];if(!dv||!Array.isArray(dv.sets)||dv.gearSet||dv.sets.some(isChk))return;try{if(!hwMach(k))return;const r=hwG0(k,TODAY,day);dv.gear=r.gear;dv.gneed=!!r.need}catch(e){}})}
+  function setToday(place){const at=Date.now(),on=place!=null;AWAYD[TODAY+'_pl']=on?{place,at}:{off:true,at};
+    Object.keys(drafts).forEach(key=>{if(key.slice(0,10)!==TODAY||key.charAt(10)!=='_')return;const day=key.slice(11);if(sessionFor(TODAY,day)||!hasData(drafts[key]))return;AWAYD[key]=on?{place,at}:{off:true,at};regear(day)});
+    awSave();try{persistNow()}catch(e){}HG=null;hideSheet();render();track('gym_today',{home:on?0:1})}
+  function move(){const to=String(HG.to||'').trim(),from=HG.from||TODAY,home=HM().name||'',old=home||String(HG.old||'').trim();
+    const prevH=JSON.stringify(HM()),prevA={};Object.keys(AWAYD).forEach(id=>{if(id.slice(0,10)>=from)prevA[id]=AWAYD[id]});
+    if(HM().from&&from<=HM().from){toast('이전에 옮긴 날보다 뒤 날짜를 골라 주세요');return}
+    H().push({name:old,to:from});HM().name=to;HM().from=from;X.homeSave();
+    Object.keys(AWAYD).forEach(id=>{const a=AWAYD[id];if(id.slice(0,10)>=from&&a&&!a.off&&gn(a.place)===gn(to))AWAYD[id]={off:true,at:Date.now()}});awSave();
+    Object.keys(drafts).forEach(key=>{if(key.slice(0,10)===TODAY&&key.charAt(10)==='_'&&!sessionFor(TODAY,key.slice(11)))regear(key.slice(11))});
+    HG=null;hideSheet();apply();render();track('gym_move',{days:Math.max(0,Math.round((new Date(TODAY)-new Date(from))/864e5))});
+    setTimeout(()=>toast('내 헬스장을 바꿨어요',{label:'되돌리기',fn:()=>{try{const o=JSON.parse(prevH);Object.keys(HM()).forEach(k=>delete HM()[k]);Object.assign(HM(),o)}catch(e){}X.homeSave();Object.keys(prevA).forEach(id=>{AWAYD[id]=prevA[id]});awSave();render();track('gym_move_undo',{})}}),60)}
+  document.addEventListener('input',e=>{const el=e.target;if(!HG||!el)return;if(el.id==='hgIn'){if(HG.step==='other')HG.ot=el.value;else if(HG.step==='nm')HG.nm=el.value;else if(HG.step==='m1')HG.to=el.value;err('')}if(el.id==='hgOld')HG.old=el.value},true);
+  document.addEventListener('keydown',e=>{if(!HG||e.key!=='Enter'||!e.target||e.target.id!=='hgIn')return;const b=document.querySelector('#sheet .hg-ft .sp');if(b){e.preventDefault();b.click()}},true);
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hg]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.hg,v=b.dataset.v;
+    if(a==='open'){HG={step:'pick'};draw();track('gym_open',{});return}
+    if(!HG)HG={step:'pick'};
+    if(a==='go'){HG.step=b.dataset.s;if(HG.step==='nm')HG.nm=null;draw();return}
+    if(a==='home'){setToday(null);return}
+    if(a==='at'){HG.p=v;HG.step='ask';draw();return}
+    if(a==='today'){setToday(HG.p);return}
+    if(a==='mine'){if(isHome(HG.p)){setToday(null);return}HG.to=String(HG.p).slice(0,30);HG.from=null;HG.step='m2';draw();track('gym_mine_open',{});return}
+    if(a==='otok'){const t=String(HG.ot||'').trim();if(!t){err('헬스장 이름을 적어 주세요');return}if(isHome(t)){setToday(null);return}HG.p=t.slice(0,30);HG.step='ask';draw();return}
+    if(a==='nmok'){const t=String(HG.nm!=null?HG.nm:(HM().name||'')).trim().slice(0,30);if(t!==(HM().name||'')){const o=HM().name||'';if(o&&HM().from){const A=(HM().aka||[]).filter(a=>gn(a)!==gn(t));if(!A.some(a=>gn(a)===gn(o)))A.push(o);HM().aka=A}HM().name=t;X.homeSave();track('gym_rename',{})}HG=null;hideSheet();render();setTimeout(()=>toast('내 헬스장 이름을 저장했어요'),60);return}
+    if(a==='sug'){HG.to=v;draw();return}
+    if(a==='m1ok'){const t=String(HG.to||'').trim();if(!t){err('헬스장 이름을 적어 주세요');return}if(isHome(t)){err('지금 다니는 곳이에요');return}HG.to=t.slice(0,30);HG.step='m2';draw();return}
+    if(a==='from'){HG.from=v;move();return}
+    if(a==='m2ok'){move();return}},true);
+  const _r=render;render=function(){try{apply()}catch(e){}return _r.apply(this,arguments)};
+  try{apply()}catch(e){}
+  window.hw155={gymAt,apply,todayPlace,open:()=>{HG={step:'pick'};draw()}};
+})();
 </script>
 </body></html>
