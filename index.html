@@ -2362,7 +2362,7 @@ let hwUM={s:null,n:0,m:{}};let hwUN=0;
 function hwUInf(k){try{if(hwUM.s!==sessions||hwUM.n!==hwUN)hwUM={s:sessions,n:hwUN,m:{}};if(k in hwUM.m)return hwUM.m[k];let r=false;
   const H=history(k);const L=H.length?H[H.length-1]:null;
   if(L)r=L.sets.some(x=>x&&x.lb!=null&&x.lb!=='');
-  else{const nm=NAMES[k];if(nm&&typeof hwNK==='function'){const n=hwNK(nm);for(const o in UNIT)if(o!==k&&UNIT[o]==='lb'&&NAMES[o]&&hwNK(NAMES[o])===n){r=true;break}}}
+  else{const nm=NAMES[k];if(nm&&typeof hwNK==='function'){const J=typeof hwJK==='function'?hwJK:hwNK,n=J(nm);for(const o in UNIT)if(o!==k&&UNIT[o]==='lb'&&NAMES[o]&&J(NAMES[o])===n){r=true;break}}}
   return hwUM.m[k]=r}catch(e){return false}}
 const isLb=k=>UNIT[k]==='lb'||(UNIT[k]!=='kg'&&hwUInf(k)),uOf=k=>isLb(k)?'lb':'kg';
 const wL=s=>(s&&s.lb!=null&&s.lb!=='')?fmt(+s.lb)+'lb':fmt(+s.w);
@@ -2406,7 +2406,7 @@ function history(key,before,gf){if(gf===null)return[];const gn=gf===undefined?nu
   if(gn){const ex=new Set();for(const s of sessions){const e=s.entries&&s.entries[key];if(e&&e.gear)ex.add(gearNorm(gRes(key,e.gear)))}incE=!hwStrict&&(ex.has(gn)||ex.size===0)}
   const out=[];for(const s of sessions){if(before&&s.date>=before)continue;const e=s.entries&&s.entries[key];if(!e)continue;const sets=entrySets(e);if(!sets.length)continue;
   if(gn!==null){const en=gearNorm(gRes(key,e.gear||''));if(gn===''?(en!==''||!!s.away):(en!==gn&&!(en===''&&!s.away&&incE)))continue}
-  out.push({date:s.date,sets,weight:Math.max(...sets.map(x=>x.w)),reps:sets.map(x=>x.r),cond:s.cond,gear:e.gear||'',away:s.away||null,iv:e.iv||null})}return out.sort((a,b)=>a.date<b.date?-1:1)}
+  out.push({date:s.date,sets,weight:Math.max(...sets.map(x=>x.w)),reps:sets.map(x=>x.r),cond:s.cond,gear:e.gear||'',away:s.away||null,iv:e.iv||null,gp:hwGpOf(key,e)})}return out.sort((a,b)=>a.date<b.date?-1:1)}
 
 /* v114: 기구 연결 표(이름 고치기·합치기 — 기록 원문은 그대로) · 원정 운동 · 종목 건너뛰기 */
 const GMKEY='liftlog.gearmap';let GM={alias:{},ns:[],disp:{},savedAt:0};
@@ -2416,7 +2416,7 @@ function gmSave(){GM.savedAt=Date.now();try{localStorage.setItem(GMKEY,JSON.stri
 /* 기구 이름 → 연결 표를 따라간 지금 이름. k = 종목 키(종목 안 연결), '*' = 모든 종목 */
 function gRes(k,g){g=String(g==null?'':g).trim().replace(/ · 일자바$/,' · 스트레이트 바');if(!g)return'';let cur=g;
   for(let i=0;i<8;i++){const n=gearNorm(cur),A=((GM.alias||{})[k]||{})[n]||((GM.alias||{})['*']||{})[n];if(!A||!A.to||gearNorm(A.to)===n)break;cur=A.to}
-  return (GM.disp||{})[gearNorm(cur)]||cur}
+  const R0=(GM.disp||{})[gearNorm(cur)]||cur,R1=hwGB(R0);if(R1===R0)return R0;let c2=R1;for(let i=0;i<8;i++){const n=gearNorm(c2),A=((GM.alias||{})[k]||{})[n]||((GM.alias||{})['*']||{})[n];if(!A||!A.to||gearNorm(A.to)===n)break;c2=A.to}return (GM.disp||{})[gearNorm(c2)]||c2}
 const AWKEY='liftlog.away.v1';let AWAYD={};try{AWAYD=JSON.parse(localStorage.getItem(AWKEY)||'{}')||{}}catch(e){AWAYD={}}
 {const min=addDays(TODAY,-14);for(const id in AWAYD)if(id.slice(0,10)<min)delete AWAYD[id]}
 function awSave(){try{localStorage.setItem(AWKEY,JSON.stringify(AWAYD))}catch(e){}}
@@ -2427,39 +2427,76 @@ const HWTDESC={'스미스':'바가 레일에 고정된 머신이에요'};
 function hwToolOf(g){g=String(g||'').trim();if(!g)return'';const t=g.split(' · ')[0].trim();if(HWTOOLS.indexOf(t)>=0)return t;return'머신'}
 
 /* v124: 종목 이름 기본형 — 화면에는 도구를 뺀 기본 이름을, 도구는 기구 칩(기본 도구 자동 입력)으로. 내부 이름(NAMES)은 기록 연결·증량 규칙용으로 그대로 둬요 */
-const HWSTD={'인클라인 체스트 프레스 머신':['인클라인 프레스','머신'],'인클라인 체스트 프레스':['인클라인 프레스','머신'],'인클라인 덤벨 프레스':['인클라인 프레스','덤벨'],'인클라인 벤치프레스':['인클라인 프레스','바벨'],
- '체스트 프레스 머신':['체스트 프레스','머신'],'체스트 프레스':['체스트 프레스','머신'],'벤치프레스':['체스트 프레스','바벨'],'덤벨 벤치프레스':['체스트 프레스','덤벨'],
- '디클라인 체스트 프레스 머신':['디클라인 프레스','머신'],'디클라인 체스트 프레스':['디클라인 프레스','머신'],'디클라인 덤벨 프레스':['디클라인 프레스','덤벨'],'덤벨 플로어 프레스':['플로어 프레스','덤벨'],
- '덤벨 플라이':['체스트 플라이','덤벨'],'인클라인 덤벨 플라이':['인클라인 플라이','덤벨'],'펙덱 플라이':['펙덱 플라이','머신'],'케이블 크로스오버':['케이블 크로스오버','케이블'],
- '로우 투 하이 케이블 플라이':['로우 투 하이 플라이','케이블'],'하이 투 로우 케이블 플라이':['하이 투 로우 플라이','케이블'],
- '딥스 머신':['딥스','머신'],'딥스':['딥스','맨몸'],'벤치 딥스':['벤치 딥스','맨몸'],'어시스트 풀업 머신':['어시스트 풀업','머신'],'풀업':['풀업','맨몸'],'친업':['친업','맨몸'],
- '랫풀다운':['랫풀다운','머신'],'스트레이트 암 풀다운':['스트레이트 암 풀다운','케이블'],
- '시티드 로우 머신':['시티드 로우','머신'],'시티드 케이블 로우':['시티드 로우','케이블'],'수평 로우':['시티드 로우','머신'],'하이로우':['하이 로우','머신'],
- '바벨 로우':['벤트오버 로우','바벨'],'T바 로우':['T바 로우','바벨'],'원암 덤벨 로우':['원암 로우','덤벨'],'원암 로우':['원암 로우','덤벨'],'체스트 서포티드 덤벨 로우':['체스트 서포티드 로우','덤벨'],
- '덤벨 풀오버':['풀오버','덤벨'],'풀오버 머신':['풀오버','머신'],
- '숄더 프레스 머신':['숄더 프레스','머신'],'덤벨 숄더 프레스':['숄더 프레스','덤벨'],'바벨 오버헤드 프레스':['오버헤드 프레스','바벨'],'오버헤드 프레스':['오버헤드 프레스','바벨'],'아놀드 프레스':['아놀드 프레스','덤벨'],
- '사이드 레터럴 머신':['사이드 레터럴','머신'],'케이블 사이드 레터럴':['사이드 레터럴','케이블'],'덤벨 사이드 레터럴':['사이드 레터럴','덤벨'],'린 어웨이 레터럴':['린 어웨이 레터럴','덤벨'],
- '리어 델트 머신':['리어 델트 플라이','머신'],'리어델트 플라이':['리어 델트 플라이','머신'],'케이블 어깨 후면':['리어 델트 플라이','케이블'],'덤벨 리어 델트 로우':['리어 델트 로우','덤벨'],'벤트오버 레터럴':['벤트오버 레터럴','덤벨'],'페이스풀':['페이스풀','케이블'],
- '머신 바이셉스 컬':['바이셉스 컬','머신'],'이두 머신':['바이셉스 컬','머신'],'케이블 컬':['바이셉스 컬','케이블'],'덤벨 컬':['바이셉스 컬','덤벨'],'덤벨컬':['바이셉스 컬','덤벨'],'바벨 컬':['바이셉스 컬','바벨'],'바벨컬':['바이셉스 컬','바벨'],'해머 컬':['해머 컬','덤벨'],
- '케이블 푸시다운':['트라이셉스 푸시다운','케이블'],'삼두 머신':['트라이셉스 익스텐션','머신'],'케이블 트라이셉스 익스텐션':['트라이셉스 익스텐션','케이블'],'케이블 오버헤드 트라이셉스 익스텐션':['오버헤드 트라이셉스 익스텐션','케이블'],'덤벨 오버헤드 익스텐션':['오버헤드 트라이셉스 익스텐션','덤벨'],'라잉 트라이셉스 익스텐션':['라잉 트라이셉스 익스텐션','바벨'],'덤벨 킥백':['트라이셉스 킥백','덤벨'],
- '바벨 스쿼트':['스쿼트','바벨'],'덤벨 고블릿 스쿼트':['고블릿 스쿼트','덤벨'],'핵스쿼트':['핵스쿼트','머신'],'브이스쿼트':['브이 스쿼트','머신'],'스쿼트 프레스':['스쿼트 프레스','머신'],'펜듈럼':['펜듈럼 스쿼트','머신'],
- '레그프레스':['레그프레스','머신'],'HS 시티드 레그프레스':['시티드 레그프레스','머신','해머스트렝스'],'HS/너틸러스 시티드 레그컬':['시티드 레그컬','머신'],'레그 익스텐션':['레그 익스텐션','머신'],
- '루마니안 데드리프트':['루마니안 데드리프트','바벨'],'덤벨 루마니안 데드리프트':['루마니안 데드리프트','덤벨'],'덤벨 레그컬':['레그컬','덤벨'],'라잉 레그컬':['라잉 레그컬','머신'],'시티드 레그컬':['시티드 레그컬','머신'],'레그컬':['레그컬','머신'],
- '힙 쓰러스트 머신':['힙 쓰러스트','머신'],'바벨 힙 쓰러스트':['힙 쓰러스트','바벨'],'덤벨 힙 쓰러스트':['힙 쓰러스트','덤벨'],'케이블 킥백':['글루트 킥백','케이블'],
- '덤벨 슈러그':['슈러그','덤벨']};
+/* v151 M-113: 종목 사전 — 종목 이름은 이 한 곳에서만 정한다(HW-11 §11-2 관리 장치 ②)
+   HWEX  = 새 종목명 → t: 가능 도구(기본 맨 앞), r: 반대 판정(보조 무게, HW-21 §4-1), x: 기본 목록에서 뺌(옛 기록만)
+   HWSTD = 옛 이름·라이브러리 이름 → [새 종목명, 그 이름이 뜻하는 도구, 브랜드] — 기록 원문·키는 그대로, 보는 쪽만(HW-01 §1-5)
+   HWALIAS = 검색 별칭(순서·띄어쓰기 무시 검색과 함께) */
+const HWEX={
+ '인클라인 벤치프레스':{t:['바벨','스미스']},'인클라인 덤벨 프레스':{t:['덤벨']},'인클라인 체스트 프레스 머신':{t:['머신']},'인클라인 덤벨 플라이':{t:['덤벨']},'로우 투 하이 케이블 플라이':{t:['케이블']},'디클라인 푸시업':{t:['맨몸']},
+ '벤치프레스':{t:['바벨','스미스']},'덤벨 벤치프레스':{t:['덤벨']},'체스트 프레스 머신':{t:['머신']},'펙덱 플라이':{t:['머신']},'덤벨 플라이':{t:['덤벨']},'케이블 크로스오버':{t:['케이블']},'덤벨 플로어 프레스':{t:['덤벨']},'푸시업':{t:['맨몸']},'니 푸시업':{t:['맨몸']},'케이블 체스트 프레스':{t:['케이블']},
+ '디클라인 벤치프레스':{t:['바벨','스미스']},'디클라인 덤벨 프레스':{t:['덤벨']},'디클라인 체스트 프레스 머신':{t:['머신']},'하이 투 로우 케이블 플라이':{t:['케이블']},'딥스':{t:['맨몸']},'딥스 머신':{t:['머신']},'어시스트 딥스':{t:['머신'],r:1},'벤치 딥스':{t:['맨몸']},
+ '랫풀다운':{t:['머신']},'어시스트 풀업':{t:['머신'],r:1},'풀업':{t:['맨몸']},'친업':{t:['맨몸']},'스트레이트 암 풀다운':{t:['케이블']},'덤벨 풀오버':{t:['덤벨']},'풀오버 머신':{t:['머신']},
+ '벤트오버 로우':{t:['바벨','스미스']},'T바 로우':{t:['바벨']},'체스트 서포티드 T바 로우 머신':{t:['머신']},'시티드 로우':{t:['머신']},'시티드 케이블 로우':{t:['케이블']},'하이 로우':{t:['머신']},'원암 덤벨 로우':{t:['덤벨']},'체스트 서포티드 덤벨 로우':{t:['덤벨']},'인버티드 로우':{t:['맨몸']},'타월 로우':{t:['맨몸'],x:1},
+ '덤벨 슈러그':{t:['덤벨']},'바벨 슈러그':{t:['바벨','스미스']},'컨벤셔널 데드리프트':{t:['바벨']},
+ '오버헤드 프레스':{t:['바벨','스미스']},'숄더 프레스 머신':{t:['머신']},'덤벨 숄더 프레스':{t:['덤벨']},'아놀드 프레스':{t:['덤벨']},'파이크 푸시업':{t:['맨몸']},
+ '사이드 레터럴 머신':{t:['머신']},'사이드 레터럴':{t:['덤벨','케이블']},'린 어웨이 레터럴':{t:['덤벨','케이블']},'Y-레이즈':{t:['맨몸','덤벨']},'업라이트 로우':{t:['바벨','스미스','케이블']},
+ '리어 델트 플라이':{t:['머신']},'케이블 리어 델트 플라이':{t:['케이블']},'벤트오버 레터럴':{t:['덤벨']},'덤벨 리어 델트 로우':{t:['덤벨']},'페이스풀':{t:['케이블']},'T-레이즈':{t:['맨몸','덤벨']},'W-레이즈':{t:['맨몸','덤벨']},
+ '바벨 컬':{t:['바벨']},'덤벨 컬':{t:['덤벨']},'해머 컬':{t:['덤벨','케이블']},'케이블 컬':{t:['케이블']},'바이셉스 컬 머신':{t:['머신']},'리버스 컬':{t:['바벨','케이블']},'프리처 컬':{t:['바벨','케이블']},'인버티드 친업':{t:['맨몸']},
+ '트라이셉스 푸시다운':{t:['케이블']},'케이블 오버헤드 트라이셉스 익스텐션':{t:['케이블']},'덤벨 오버헤드 트라이셉스 익스텐션':{t:['덤벨']},'라잉 트라이셉스 익스텐션':{t:['바벨']},'트라이셉스 익스텐션 머신':{t:['머신']},'트라이셉스 킥백':{t:['덤벨','케이블']},'다이아몬드 푸시업':{t:['맨몸']},'클로즈 그립 벤치프레스':{t:['바벨','스미스']},
+ '스쿼트':{t:['바벨','스미스','맨몸']},'프론트 스쿼트':{t:['바벨','스미스']},'고블릿 스쿼트':{t:['덤벨']},'핵스쿼트':{t:['머신']},'브이 스쿼트':{t:['머신']},'펜듈럼 스쿼트':{t:['머신']},'스쿼트 프레스':{t:['머신']},'레그프레스':{t:['머신']},'시티드 레그프레스':{t:['머신']},'레그 익스텐션':{t:['머신']},
+ '불가리안 스플릿 스쿼트':{t:['덤벨','맨몸','스미스']},'워킹 런지':{t:['덤벨','맨몸']},'리버스 런지':{t:['덤벨','맨몸']},
+ '루마니안 데드리프트':{t:['바벨','스미스']},'덤벨 루마니안 데드리프트':{t:['덤벨']},'라잉 레그컬':{t:['머신']},'시티드 레그컬':{t:['머신']},'덤벨 레그컬':{t:['덤벨']},'슬라이딩 레그컬':{t:['맨몸']},'싱글레그 RDL':{t:['덤벨','맨몸']},
+ '힙 쓰러스트':{t:['바벨','스미스','덤벨']},'힙 쓰러스트 머신':{t:['머신']},'케이블 글루트 킥백':{t:['케이블']},'싱글레그 힙 쓰러스트':{t:['맨몸','덤벨']},'글루트 브릿지':{t:['맨몸','바벨']}};
+const HWSTD={
+ '인클라인 체스트 프레스':['인클라인 체스트 프레스 머신','머신'],'인클라인 프레스 머신':['인클라인 체스트 프레스 머신','머신'],
+ '체스트 프레스':['체스트 프레스 머신','머신'],'디클라인 체스트 프레스':['디클라인 체스트 프레스 머신','머신'],
+ '어시스트 풀업 머신':['어시스트 풀업','머신'],'어시스트 딥스 머신':['어시스트 딥스','머신'],
+ '시티드 로우 머신':['시티드 로우','머신'],'수평 로우':['시티드 로우','머신'],'하이로우':['하이 로우','머신'],
+ '바벨 로우':['벤트오버 로우','바벨'],'원암 로우':['원암 덤벨 로우','덤벨'],'T바 로우 머신':['체스트 서포티드 T바 로우 머신','머신'],
+ '숄더 프레스':['숄더 프레스 머신','머신'],'바벨 오버헤드 프레스':['오버헤드 프레스','바벨'],'스미스 오버헤드 프레스':['오버헤드 프레스','스미스'],
+ '케이블 사이드 레터럴':['사이드 레터럴','케이블'],'덤벨 사이드 레터럴':['사이드 레터럴','덤벨'],'케이블 린 어웨이 레터럴':['린 어웨이 레터럴','케이블'],
+ '리어 델트 머신':['리어 델트 플라이','머신'],'리어델트 플라이':['리어 델트 플라이','머신'],'리어 델트 플라이 머신':['리어 델트 플라이','머신'],'케이블 어깨 후면':['케이블 리어 델트 플라이','케이블'],
+ '머신 바이셉스 컬':['바이셉스 컬 머신','머신'],'이두 머신':['바이셉스 컬 머신','머신'],'머신 컬':['바이셉스 컬 머신','머신'],'머신 프리처 컬':['바이셉스 컬 머신','머신'],
+ '덤벨컬':['덤벨 컬','덤벨'],'바벨컬':['바벨 컬','바벨'],'EZ바 컬':['바벨 컬','바벨'],'케이블 해머 컬':['해머 컬','케이블'],'로프 해머 컬':['해머 컬','케이블'],
+ '케이블 푸시다운':['트라이셉스 푸시다운','케이블'],'케이블 트라이셉스 익스텐션':['트라이셉스 푸시다운','케이블'],'삼두 머신':['트라이셉스 익스텐션 머신','머신'],
+ '덤벨 오버헤드 익스텐션':['덤벨 오버헤드 트라이셉스 익스텐션','덤벨'],'덤벨 킥백':['트라이셉스 킥백','덤벨'],'케이블 킥백 삼두':['트라이셉스 킥백','케이블'],
+ '바벨 스쿼트':['스쿼트','바벨'],'스미스 스쿼트':['스쿼트','스미스'],'에어 스쿼트':['스쿼트','맨몸'],'덤벨 고블릿 스쿼트':['고블릿 스쿼트','덤벨'],'브이스쿼트':['브이 스쿼트','머신'],'펜듈럼':['펜듈럼 스쿼트','머신'],
+ 'HS 시티드 레그프레스':['시티드 레그프레스','머신','해머스트렝스'],'HS/너틸러스 시티드 레그컬':['시티드 레그컬','머신'],'레그컬':['시티드 레그컬','머신'],
+ '바벨 힙 쓰러스트':['힙 쓰러스트','바벨'],'덤벨 힙 쓰러스트':['힙 쓰러스트','덤벨'],'케이블 킥백':['케이블 글루트 킥백','케이블'],
+ '데드리프트':['컨벤셔널 데드리프트','바벨'],'바벨 데드리프트':['컨벤셔널 데드리프트','바벨']};
+const HWALIAS={'덤벨 벤치프레스':['덤벨프레스','덤벨 프레스'],'케이블 컬':['케이블 바이셉스 컬'],'해머 컬':['로프 해머 컬'],'케이블 리어 델트 플라이':['리버스 플라이','케이블 리버스 플라이'],
+ '바이셉스 컬 머신':['이두 머신','머신 컬'],'트라이셉스 익스텐션 머신':['삼두 머신'],'트라이셉스 푸시다운':['푸시다운','푸쉬다운'],'시티드 로우':['수평 로우'],'숄더 프레스 머신':['숄더 프레스'],
+ '체스트 프레스 머신':['체스트 프레스'],'인클라인 체스트 프레스 머신':['인클라인 체스트 프레스'],'디클라인 체스트 프레스 머신':['디클라인 체스트 프레스'],'펙덱 플라이':['펙덱','버터플라이'],
+ '스쿼트':['바벨 스쿼트','에어 스쿼트','백 스쿼트'],'벤트오버 로우':['바벨 로우'],'오버헤드 프레스':['밀리터리 프레스','OHP'],'루마니안 데드리프트':['RDL'],'컨벤셔널 데드리프트':['데드리프트']};
 function hwStd(raw){raw=String(raw||'').trim();if(!raw)return{n:'',t:'',b:''};const m=raw.match(/^(.*?)(\s*(?:[①-⑳]|· 다른 기구))?$/),core=m[1].trim(),suf=m[2]||'';
   const x=HWSTD[core];if(x)return{n:x[0]+suf,t:x[1]||'',b:x[2]||''};
-  /* 사전에 없는 이름(AI 코치·직접 입력): 이름 속 도구 단어만 떼어 내요 */
+  const E=HWEX[core];if(E)return{n:core+suf,t:E.t[0],b:''};
+  /* 사전에 없는 이름(직접 입력·AI 코치): 이름은 고치지 않고(HW-11 §11-2 ④) 이름 속 도구 단어로 도구만 짐작해요 */
   const tm=core.match(/(^|\s)(덤벨|바벨|케이블|스미스|EZ ?바|이지바)(\s|$)|(^|\s)머신(\s|$)/);if(!tm)return{n:raw,t:'',b:''};
-  const t=tm[2]?(/EZ|이지/.test(tm[2])?'바벨':tm[2]):'머신',n=core.replace(/(^|\s)(덤벨|바벨|케이블|스미스|EZ ?바|이지바|머신)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
-  return{n:(n||core)+suf,t,b:''}}
+  return{n:raw,t:tm[2]?(/EZ|이지/.test(tm[2])?'바벨':tm[2]):'머신',b:''}}
 const hwDN=raw=>hwStd(raw).n||String(raw||'');
-/* 고르는 목록용: 기본 이름 + 도구(같은 이름이 둘이면 구분되게) */
-const hwDNT=raw=>{const o=hwStd(raw);return o.t?o.n+' · '+o.t:(o.n||String(raw||''))};
+const hwBase=raw=>hwStd(raw).n.replace(/\s*(?:[①-⑳]|· 다른 기구)$/,'');
+/* 고르는 목록용: 도구를 바꿔 끼우는 종목(사이드 레터럴 등)은 같은 이름이 둘일 수 있어 도구를 붙여요 */
+const hwDNT=raw=>{const o=hwStd(raw),E=HWEX[hwBase(raw)];return E&&E.t.length>1&&o.t?o.n+' · '+o.t:(o.n||String(raw||''))};
+const hwExOf=k=>HWEX[hwBase(NAMES[k])]||null;
+const hwRev=k=>{const E=hwExOf(k);return !!(E&&E.r)};
+/* v151: 이름 앞 종류 칩(HW-31 §4 T1 — 20px·11px). 도구가 하나면 각진 표시, 바꿀 수 있으면 알약 [바벨 ▾] → 종류 단계 */
+function hwKC(k,dv,ro){try{const A=hwAllowU(k),S=hwStd(NAMES[k]);let t=dv&&dv.gear?hwToolOf(gRes(k,dv.gear)):'';if(!t)t=S.t||'';if(!t&&A.length===1)t=A[0];
+  if(!t||!(hwExOf(k)||S.t))return '';
+  if(ro||A.length<2)return '<span class="hw-kc">'+esc(t)+'</span>';
+  return '<button type="button" class="hw-kc pl" data-hw="ktool" data-k="'+k+'" aria-label="'+esc(hwDN(NAMES[k]))+' 종류 '+esc(t)+' · 바꾸기">'+esc(t)+'<i aria-hidden="true">▾</i></button>'}catch(e){return ''}}
+/* v151: 기구 칩(브랜드·기구 이름)은 고른 종류가 머신·케이블·스미스일 때만 — 덤벨·맨몸·바벨은 종류 칩이 보여 줌(EZ바 종목은 v152 그립 전까지 바 종류 칩 유지) */
+function hwGCShow(k,dv){try{if(!hwMach(k))return false;if(dv&&dv.gneed)return true;const t=dv&&dv.gear?hwToolOf(gRes(k,dv.gear)):(hwStd(NAMES[k]).t||'');
+  if(t==='머신'||t==='케이블'||t==='스미스')return true;if(t==='바벨')return hwBarAsk(k);if(t==='덤벨'||t==='맨몸')return false;
+  return hwAllowU(k).some(x=>x==='머신'||x==='케이블'||x==='스미스')}catch(e){return hwMach(k)}}
+/* v151: 검색 — 순서·띄어쓰기 무시 + 별칭·옛 이름(HW-11 §11-2 ③) */
+const HWALS=(()=>{const M={};for(const a in HWSTD){const c=HWSTD[a][0];(M[c]=M[c]||[]).push(a)}for(const c in HWALIAS)(M[c]=M[c]||[]).push(...HWALIAS[c]);return M})();
+function hwSrch(n,q){q=String(q||'').trim();if(!q)return true;const N=x=>String(x||'').replace(/\s+/g,'').toLowerCase(),toks=q.split(/\s+/).map(N).filter(Boolean);
+  return [n].concat(HWALS[hwBase(n)]||[]).some(x=>{const v=N(x);return v.includes(N(q))||toks.every(t=>v.includes(t))})}
 /* 이 종목의 기본 기구 값(도구만, 머신은 제조사를 알 때만) */
 function hwDefG(k){const o=hwStd(NAMES[k]);if(!o.t)return'';return hwJoinG(o.t,o.b||'','')}
 /* 종목별 가능 도구 — 기본 이름 기준. 불가능한 도구는 빼고 '다른 도구 보기'로만. 기본 도구는 맨 앞 */
-function hwAllow(k){const S=hwStd(NAMES[k]),L=hwAllow0(S.n.replace(/\s*[①-⑳]\s*$/,'').replace(/\s*·\s*다른 기구$/,''));if(S.t){const i=L.indexOf(S.t);if(i>0)L.splice(i,1);if(i!==0)L.unshift(S.t)}return L}
+function hwAllow(k){const S=hwStd(NAMES[k]),b=hwBase(NAMES[k]),E=HWEX[b],L=E?E.t.slice():hwAllow0(b);if(S.t){const i=L.indexOf(S.t);if(i>0)L.splice(i,1);if(i!==0)L.unshift(S.t)}return L}
 function hwAllow0(n){
   /* 순서 = 기본값 우선순위. 종목 이름에 도구가 있으면 그게 기본. 불가능한 도구는 빼고 '다른 도구 보기'로만 */
   const T=[
@@ -2504,13 +2541,50 @@ const hwMach=k=>{const A=hwAllowU(k);if(A.length===1&&(A[0]==='덤벨'||A[0]==='
 function hwAwayVar(k){return hwAllow(k).some(t=>t==='머신'||t==='케이블'||t==='스미스')}
 /* v120: 케이블도 제조사·기구 이름을 받음(재홍). 형식 '케이블 · 제조사 · 기구 이름 · 손잡이'(각각 선택), '스미스 · 제조사 · 기구 이름', 머신은 예전처럼 '제조사 · 기구 이름'(접두 없음) */
 const HWHANDLES=['로프','스트레이트 바','V바','맥그립'],HWHAND_OLD=['일자바'];
-function hwBarAsk(k){return /컬|익스텐션|업라이트|스컬|프리처|라잉|EZ|이지바/.test(NAMES[k]||'')}
+function hwBarAsk(k){return hwGO(k,'바벨').length>0}
 function hwPartsG(g){g=String(g||'').trim();if(!g)return{t:'',b:'',h:''};let p=g.split(' · ').map(x=>x.trim());
   if(HWTOOLS.indexOf(p[0])<0)return{t:'머신',b:g,h:''};const t=p[0];p=p.slice(1);let h='';
   if(t==='케이블'&&p.length&&(HWHANDLES.indexOf(p[p.length-1])>=0||HWHAND_OLD.indexOf(p[p.length-1])>=0))h=p.pop();
   if(t==='바벨'){h=p.join(' · ');p=[]}
   return{t,b:p.join(' · '),h}}
 function hwJoinG(t,b,h){if(!t)return'';if(t==='머신')return b||'';return[t].concat(b?[b]:[],h?[h]:[]).join(' · ')}
+/* v152 M-113 그립(HW-12 §9): 그립 = 종목 안 변형. 기구 비교 경로에서 손잡이·바 종류를 떼고, 그립은 entries[종목].gp(분리 필드)로 저장 — 옛 기록은 읽을 때 기구 문자열 끝 손잡이·바에서 해석(원문 불변, HW-01) */
+const HWGSEP='␟';
+const HWGRIP={'클로즈 그립 벤치프레스':{'바벨':['스트레이트바','EZ바'],d:{'바벨':'스트레이트바'}},
+ '바벨 컬':{'바벨':['스트레이트바','EZ바'],d:{'바벨':'스트레이트바'}},
+ '라잉 트라이셉스 익스텐션':{'바벨':['스트레이트바','EZ바'],d:{'바벨':'스트레이트바'}},
+ '리버스 컬':{'바벨':['스트레이트바','EZ바'],'케이블':['스트레이트바','EZ바'],d:{'바벨':'스트레이트바'}},
+ '프리처 컬':{'바벨':['스트레이트바','EZ바'],'케이블':['스트레이트바','EZ바'],d:{'바벨':'스트레이트바'}},
+ '업라이트 로우':{'바벨':['스트레이트바','EZ바'],'케이블':['스트레이트바','로프'],d:{'바벨':'스트레이트바'}},
+ '트라이셉스 푸시다운':{'케이블':['로프','스트레이트바','V바','EZ바','리버스(스트레이트바 언더)']},
+ '케이블 오버헤드 트라이셉스 익스텐션':{'케이블':['로프','스트레이트바','EZ바']},
+ '케이블 컬':{'케이블':['스트레이트바','EZ바','D핸들(한 팔)']},
+ '스트레이트 암 풀다운':{'케이블':['스트레이트바','로프','EZ바']},
+ '랫풀다운':{'머신':['와이드바','언더핸드','V바','뉴트럴 와이드바','맥그립']},
+ '시티드 케이블 로우':{'케이블':['V바','와이드바','맥그립','로프','D핸들(한 팔)']},
+ '벤트오버 로우':{'바벨':['오버핸드','언더핸드'],'스미스':['오버핸드','언더핸드'],d:{'바벨':'오버핸드','스미스':'오버핸드'}},
+ 'T바 로우':{'바벨':['V핸들','와이드 핸들']}};
+const hwGpN=x=>String(x||'').replace(/\s+/g,'').toLowerCase();
+function hwGpCanon(x){x=String(x||'').trim();if(!x)return '';const n=hwGpN(x);if(n==='스트레이트바'||n==='일자바'||n==='straightbar')return '스트레이트바';if(n==='ez바'||n==='이지바'||n==='ezbar')return 'EZ바';if(n==='v바')return 'V바';return x}
+function hwGB(g){g=String(g==null?'':g);const S=hwPartsG(g);if((S.t==='케이블'||S.t==='바벨')&&S.h)return hwJoinG(S.t,S.b,'');return g}
+function hwGE(k){try{return HWGRIP[hwBase(NAMES[k])]||null}catch(e){return null}}
+function hwGOany(k){return !!hwGE(k)}
+function hwGpTool(k,g){const t=g?hwToolOf(g):'';if(t)return t;try{const o=hwStd(NAMES[k]);if(o.t)return o.t}catch(e){}try{return hwAllowU(k)[0]||''}catch(e){return ''}}
+function hwGO(k,t){const E=hwGE(k);return E&&E[t]?E[t]:[]}
+function hwGDef(k,t){const E=hwGE(k);return E&&E.d&&E.d[t]||''}
+function hwGpOf(k,e){if(!e||!hwGOany(k))return '';if(e.gp)return hwGpCanon(e.gp);const raw=String(e.gear||'').trim();if(!raw)return '';const S=hwPartsG(raw);return S.h&&(S.t==='케이블'||S.t==='바벨')?hwGpCanon(S.h):''}
+/* 오늘 카드의 처음 그립: 그 날 저장된 기록 → 같은 종류로 한 가장 최근 그립 → 기본값 → 미정('') */
+function hwGpInit(k,gear,date,day){if(!hwGOany(k))return '';const t=hwGpTool(k,gRes(k,gear||''));if(!hwGO(k,t).length)return '';
+  try{const s=sessionFor(date,day);if(s&&s.entries&&s.entries[k]){const x=hwGpOf(k,s.entries[k]);if(x)return x}}catch(e){}
+  const L=sessions.filter(s=>s.date<date&&s.entries&&s.entries[k]&&entrySets(s.entries[k]).length).sort((a,b)=>a.date<b.date?1:-1);
+  for(const s of L){const e=s.entries[k];if(hwGpTool(k,gRes(k,e.gear||''))!==t)continue;const x=hwGpOf(k,e);if(x)return x}
+  return hwGDef(k,t)}
+/* 같은 그립 기록끼리(HW-21 §1). 그립 미정 기록은 이어 붙일 그립(기본값, 없으면 가장 최근에 고른 그립)에 붙어요. G='\u0000' = 미정 기록만 */
+function hwGpTarget(k,r,t){const a=r.filter(x=>x.gp);return hwGDef(k,t)||(a.length?a[a.length-1].gp:'')}
+function hwGpFilt(k,r,G,t){if(!r.length)return r;if(G==='\u0000')return r.filter(x=>!x.gp);if(!r.some(x=>x.gp))return r;const T=hwGpTarget(k,r,t),g=G||T;return r.filter(x=>x.gp?hwGpN(x.gp)===hwGpN(g):hwGpN(g)===hwGpN(T))}
+/* 반대 판정 종목(HW-21 §4-1) 기록 탭: 날짜별 가장 낮은 보조를 부하(−보조)로 */
+function hwRevH(k,H){if(!hwRev(k))return H;return H.map(x=>Object.assign({},x,{weight:-Math.min(...x.sets.map(s=>s.w))}))}
+
 /* 칩·알림에 보여줄 라벨: 최세분 값('케이블 · 로프'→'로프'). 예전 제조사 표기는 그대로 */
 /* v141: 칩에는 긴 제조사 이름을 짧게(HW-12 §6) — 시트·기록은 원래 이름 */
 const HWBR_CHIP={'hammer strength':'Hammer','arsenal strength':'Arsenal'};
@@ -2523,7 +2597,7 @@ function hwChipLbl(k,g){g=String(g||'').trim();if(!g)return'';const S=hwPartsG(g
   if(S.t==='스미스')return S.b?'스미스 · '+BP(S.b.split(' · ')[0]):'스미스';
   if(S.t==='바벨')return S.h||'바벨';return S.t}
 /* 증량 판단에 쓸 기구: undefined = 전체 기록, null = 기록 없음(원정에서 아직 기구를 안 고름), 문자열 = 그 기구 */
-function hwGF(k,dv){if(!hwMach(k))return undefined;if(dv&&dv.gneed)return null;return gRes(k,dv&&dv.gear||'')}
+function hwGF(k,dv){if(!hwMach(k))return undefined;if(dv&&dv.gneed)return null;const g=gRes(k,dv&&dv.gear||'');if(dv&&hwGOany(k)&&hwGO(k,hwGpTool(k,g)).length){if(dv.gp===undefined)dv.gp=hwGpInit(k,dv.gear,state.logDate,state.mode);return g+HWGSEP+(dv.gp||'')}return g}
 /* v122: 같은 종목에 평소 헬스장 기구 기록이 2개 이상이면 섞이지 않게 고르기 전엔 세트 체크를 막아요(시안 K4) */
 function hwG0(k,date,day){if(!hwMach(k))return{gear:'',gf:undefined};
   {const aw0=awayOf(date,day);if(!aw0&&window.hwMultiG&&hwMultiG(k,date).length>=2)return{gear:'',gf:null,need:true,multi:true}}
@@ -2543,12 +2617,16 @@ let FAV=[];try{FAV=JSON.parse(localStorage.getItem('liftlog.fav.v1')||'[]')||[]}
 /* v114n: 같은 종목인데 키가 나뉜 기록(upper_press_1/2 등)을 이름 기준으로 이어서 봐요. 기록 원문은 그대로, 보는 쪽만 묶음.
    이름 비교는 띄어쓰기·괄호·①②③ 무시. '· 다른 기구'로 따로 둔 이름은 묶지 않음 */
 const hwNK=s=>String(s||'').replace(/\s+/g,'').replace(/[()①②③④⑤]/g,'').toLowerCase();
-(function(){const _h=history;history=function(key,before,gf){const own=_h(key,before,gf),nm=NAMES[key];if(gf===null)return own;if(!nm||/다른 기구/.test(nm))return own;const n=hwNK(nm),have=new Set(own.map(x=>x.date)),add=[];
+/* v151 M-113: 이어 보기 키 = 새 종목명(옛 이름은 사전으로 새 이름에), 도구를 바꿔 끼우는 종목은 이름이 뜻하는 도구까지 — 칩마다 따로 쌓임(HW-11 §8) */
+const hwJK=s=>{const b=hwBase(s),E=HWEX[b],o=hwStd(s);return hwNK(b||s)+(E&&E.t.length>1?'|'+(o.t||E.t[0]):'')};
+(function(){const _h=history;history=function(key,before,gf){const own=_h(key,before,gf),nm=NAMES[key];if(gf===null)return own;if(!nm||/다른 기구/.test(nm))return own;const n=hwJK(nm),have=new Set(own.map(x=>x.date)),add=[];
   for(const s of sessions){if(before&&s.date>=before)continue;if(have.has(s.date))continue;const E=s.entries||{};
-    for(const ek in E){if(ek===key)continue;const e=E[ek];if(!e)continue;const en=e.name||NAMES[ek]||'';if(/다른 기구/.test(en)||hwNK(en)!==n)continue;const sets=entrySets(e);if(!sets.length)continue;
+    for(const ek in E){if(ek===key)continue;const e=E[ek];if(!e)continue;const en=e.name||NAMES[ek]||'';if(/다른 기구/.test(en)||hwJK(en)!==n)continue;const sets=entrySets(e);if(!sets.length)continue;
       if(gf!==undefined){const gn=gearNorm(gf||''),eg=gearNorm(gRes(ek,e.gear||'')),st2=/^(케이블|바벨|스미스|덤벨|맨몸) · ./.test(String(gf||''));if(gn===''?(eg!==''||!!s.away):(eg!==gn&&!(eg===''&&!s.away&&!st2)))continue}
-      add.push({date:s.date,sets,weight:Math.max(...sets.map(x=>x.w)),reps:sets.map(x=>x.r),cond:s.cond,gear:e.gear||'',via:ek});break}}
+      add.push({date:s.date,sets,weight:Math.max(...sets.map(x=>x.w)),reps:sets.map(x=>x.r),cond:s.cond,gear:e.gear||'',via:ek,gp:hwGpOf(ek,e)});break}}
   return add.length?own.concat(add).sort((a,b)=>a.date<b.date?-1:1):own}})();
+/* v152: gf = 기구 + HWGSEP + 그립 → 같은 그립 기록끼리 */
+(function(){const _h=history;history=function(key,before,gf){let G;if(typeof gf==='string'&&gf.indexOf(HWGSEP)>=0){const p=gf.split(HWGSEP);gf=p[0];G=p[1]}const r=_h(key,before,gf);if(G===undefined||!hwGOany(key))return r;return hwGpFilt(key,r,G,hwGpTool(key,gf))}})();
 
 const REPS={db_lateral:20};const tgt=k=>REPS[k]||10;
 /* v137: 신호 횟수 = round(기준 × 1.2), 최소 기준 +2 (HW-21 §4) */
@@ -2655,7 +2733,7 @@ const HW_RMAX=30;
 /* v137: 판단 → 세트 표 자동 채움(무게 = 지난번, 횟수 = 자동값 a:1, 칩 비교 기준 p·aw, 증량 세트 u·그 세트 기준 bb) */
 function hwAutoSets(a){return a.sets.map((w,i)=>({w:w!=null?fmt(w):'',r:a.reps[i]!=null?String(a.reps[i]):'',t:false,c:false,a:1,p:a.prev[i]!=null?a.prev[i]:null,aw:w!=null?w:null,ar:a.reps[i],u:a.up[i]?1:0,bb:a.bases[i]}))}
 /* 증량 세트: 무게를 올리면 그 세트 기준 횟수로, 되돌리면 원래 자동값으로 */
-function hwRepSwap(k,s){if(!s||!s.a||s.aw==null)return;const w=parseFloat(s.w);if(!Number.isFinite(w))return;if(Math.abs(w-s.aw)<0.01)s.r=String(s.ar);else if(s.u&&w>s.aw)s.r=String(s.bb||tgt(k))}
+function hwRepSwap(k,s){if(!s||!s.a||s.aw==null)return;const w=parseFloat(s.w);if(!Number.isFinite(w))return;if(Math.abs(w-s.aw)<0.01)s.r=String(s.ar);else if(s.u&&(hwRev(k)?w<s.aw:w>s.aw))s.r=String(s.bb||tgt(k))}
 const hwSameW=s=>!!s&&s.aw!=null&&Number.isFinite(parseFloat(s.w))&&Math.abs(parseFloat(s.w)-s.aw)<0.01;
 function hwChip(s){if(!s||s.p==null||!hwSameW(s)||String(s.r).trim()===''||parseInt(s.r,10)>HW_RMAX)return '';const d=parseInt(s.r,10)-s.p;if(!d||!Number.isFinite(d))return '';return '<i class="hw-dch'+(s.a&&!isChk(s)?' s':'')+'" aria-hidden="true">'+(d>0?'+'+d:'−'+(-d))+'</i>'}
 const hwUpHi=s=>!!(s&&s.u&&!isChk(s)&&hwSameW(s));
@@ -2968,8 +3046,8 @@ function renderRoutine(){
       if(isDone(dv)&&!dv.edit&&!dropPend(dv)){h+=lockedCard(k,n,it,cycle,dv,doneN);continue}
       const prog=dv.sets.some(isChk)&&dv.sets.some(x=>!isChk(x))||dropPend(dv);
       if(k!==openK&&!dv.edit&&!prog&&!(pairOf(k)&&pairOf(k)===openK)){const chk=dv.sets.filter(isChk).length,miss=dv.sets.some((s,i)=>state.missing.has('w-'+k+'-'+i)||state.missing.has('r-'+k+'-'+i));
-        h+='<button id="card-'+k+'" class="card pend'+(miss?' has-miss':'')+'" data-open="'+k+'" aria-label="'+esc(n)+' 펼치기"><span class="pd-n">'+idx+'</span><span class="pd-m"><strong>'+esc(n)+(typeof it.k==='object'?' <i class="ab">'+cycle+'</i>':'')+(edited(state.logDate,state.mode,k,dv)?EDC:'')+'</strong><small>'+(()=>{let l='';try{if(hwMach(k)&&dv&&!dv.gneed){const r=gRes(k,dv.gear||'');l=hwChipLbl(k,r?canonGear(r):'')}}catch(e){}return l?esc(l)+' · ':''})()+dv.sets.length+'세트 × '+tgt(k)+'회'+(a.weight!=null?' · '+(isLb(k)?fmt(r05(toLb(a.weight)))+'lb':fmt(a.weight)+'kg'):' · 첫 기록')+'</small></span>'+(chk?'<span class="status k-hold">'+chk+'/'+it.sets+'</span>':'')+CHEV+'</button>';continue}
-      h+='<article id="card-'+k+'" class="card open'+(dv.sets.some((s,i)=>state.missing.has('w-'+k+'-'+i)||state.missing.has('r-'+k+'-'+i))?' has-miss':'')+'"><div class="card-top"><div class="card-name"><strong>'+esc(n)+(typeof it.k==='object'?' <i class="ab" title="'+cycle+'주 머신">'+cycle+'</i>':'')+(!dv.edit&&edited(state.logDate,state.mode,k,dv)?EDC:'')+'</strong></div>'+(dv.edit?'<span class="status k-edit">수정 중</span>':'')+'</div>';/* v128: 판단 칩 → 판단 말풍선(hwJudge) */
+        h+='<button id="card-'+k+'" class="card pend'+(miss?' has-miss':'')+'" data-open="'+k+'" aria-label="'+esc(n)+' 펼치기"><span class="pd-n">'+idx+'</span><span class="pd-m"><strong>'+hwKC(k,dv,true)+esc(n)+(typeof it.k==='object'?' <i class="ab">'+cycle+'</i>':'')+(edited(state.logDate,state.mode,k,dv)?EDC:'')+'</strong><small>'+(()=>{let l='';try{if(hwGCShow(k,dv)&&dv&&!dv.gneed){const r=gRes(k,dv.gear||'');l=hwPendLbl(k,dv,r?canonGear(r):'')}}catch(e){}return l?esc(l)+' · ':''})()+dv.sets.length+'세트 × '+tgt(k)+'회'+(a.weight!=null?' · '+(isLb(k)?fmt(r05(toLb(a.weight)))+'lb':fmt(a.weight)+'kg'):' · 첫 기록')+'</small></span>'+(chk?'<span class="status k-hold">'+chk+'/'+it.sets+'</span>':'')+CHEV+'</button>';continue}
+      h+='<article id="card-'+k+'" class="card open'+(dv.sets.some((s,i)=>state.missing.has('w-'+k+'-'+i)||state.missing.has('r-'+k+'-'+i))?' has-miss':'')+'"><div class="card-top"><div class="card-name">'+hwKC(k,dv,past)+'<strong>'+esc(n)+(typeof it.k==='object'?' <i class="ab" title="'+cycle+'주 머신">'+cycle+'</i>':'')+(!dv.edit&&edited(state.logDate,state.mode,k,dv)?EDC:'')+'</strong></div>'+(dv.edit?'<span class="status k-edit">수정 중</span>':'')+'</div>';/* v128: 판단 칩 → 판단 말풍선(hwJudge) */
       let gcIn='';{const gb=!/덤벨|바벨/.test(pick(it.n,cycle)),bs=(past||pairOf(k)?'':'<button class="cx-b" type="button" aria-label="슈퍼세트로 묶기" data-ssx="'+k+'">'+LINKI+'<span>슈퍼</span></button>')+(past||dv.drops?'':'<button class="cx-b" type="button" aria-label="드롭세트 하기" data-drx="'+k+'">'+DROPI+'<span>드롭</span></button>');
         /* v96: C안 — 세트 줄 = 세트 수 · 기구 메모(왼쪽) + 종목 바꾸기(오른쪽 끝). 첫 세트 체크 뒤에도 바꿀 수 있고, 입력한 값이 있으면 확인 시트 */
         if(dv.gear===undefined)dv.gear=lastGear(k,date)||'';
@@ -2979,10 +3057,10 @@ function renderRoutine(){
         /* v97: 왼쪽에 보일 게 없으면(덤벨·바벨 등) 세트 줄을 만들지 않고 종목 바꾸기를 슈퍼·드롭 줄 오른쪽 끝으로 */
         const swIn=!mt&&swB?swB.replace('class="cx-s','class="cx-s cx-s-in'):'';
         if(mt)h+='<div class="cx-sr"><div class="cx-meta">'+mt+'</div>'+swB+'</div>';
-        gcIn=!bs&&hwMach(k)?hwGearChip(k,dv):'';if(bs||swIn||gcIn)h+='<div class="cx'+(gcIn?' hw-cxg':'')+'">'+(bs||gcIn)+swIn+'</div>'}
-      h+='<div class="hint">'+(hwMach(k)||a.last?'<div class="gx-r">'+(hwMach(k)&&!gcIn?hwGearChip(k,dv):'')+(a.last?(()=>{const cg=((dv&&dv.gear!==undefined)?dv.gear:lastGear(k,date))||'',g=a.last.gear&&a.last.gear!==cg?a.last.gear:'';return '<span class="lr"><em>지난 '+short(a.last.date)+(a.lastIv?'<u class="hw-lv"> · '+esc(a.lastIv)+'</u>':'')+'</em><b>'+a.last.sets.map(s=>'<i>'+wL(s)+'×'+s.r+'</i>').join(' ')+'</b>'+'</span>'})():'')+'</div>':'')+((window.hwForceUI&&hwForceUI(k,dv,date))||((window.hwGQ&&hwGQ(k,dv))||hwJudge(a)))+'</div>';
+        gcIn='';if(bs||swIn||gcIn)h+='<div class="cx'+(gcIn?' hw-cxg':'')+'">'+(bs||gcIn)+swIn+'</div>'}
+      h+='<div class="hint">'+(hwGCShow(k,dv)||a.last?'<div class="gx-r">'+(hwGCShow(k,dv)?hwGearChip(k,dv):'')+(a.last?(()=>{const cg=((dv&&dv.gear!==undefined)?dv.gear:lastGear(k,date))||'',g=a.last.gear&&a.last.gear!==cg?a.last.gear:'';return '<span class="lr"><em>지난 '+short(a.last.date)+(a.lastIv?'<u class="hw-lv"> · '+esc(a.lastIv)+'</u>':'')+'</em><b>'+a.last.sets.map(s=>'<i>'+wL(s)+'×'+s.r+'</i>').join(' ')+'</b>'+'</span>'})():'')+'</div>':'')+((window.hwForceUI&&hwForceUI(k,dv,date))||((window.hwGQ&&hwGQ(k,dv))||hwJudge(a)))+'</div>';
       if(dv.gear===undefined)dv.gear=lastGear(k,date)||'';lbSync(k,dv);
-      h+='<div class="sets"><div class="set-h">'+(window.hwScH?hwScH(k,dv,past):'<span>세트</span>')+'<span class="ut-h">무게<button type="button" class="ut1" data-unit="'+k+'" data-u="'+(isLb(k)?'kg':'lb')+'" aria-label="무게 단위 '+(isLb(k)?'lb':'kg')+', 눌러서 '+(isLb(k)?'kg':'lb')+'로 바꾸기">'+(isLb(k)?'lb':'kg')+'</button></span><span>반복</span><span id="cnt-'+k+'">'+doneN+'/'+dv.sets.length+'</span></div>';
+      h+='<div class="sets"><div class="set-h">'+(window.hwScH?hwScH(k,dv,past):'<span>세트</span>')+'<span class="ut-h">'+(hwRev(k)?'보조':'무게')+'<button type="button" class="ut1" data-unit="'+k+'" data-u="'+(isLb(k)?'kg':'lb')+'" aria-label="무게 단위 '+(isLb(k)?'lb':'kg')+', 눌러서 '+(isLb(k)?'kg':'lb')+'로 바꾸기">'+(isLb(k)?'lb':'kg')+'</button></span><span>반복</span><span id="cnt-'+k+'">'+doneN+'/'+dv.sets.length+'</span></div>';
       (dv.wu||[]).forEach((x,i)=>{h+='<div class="set-row wu"><span class="no">W</span>'+
         '<span class="uw"><input class="kg" type="number" inputmode="decimal" step="0.5" min="0" id="wuw-'+k+'-'+i+'" data-wk="'+k+'" data-wf="w" data-wi="'+i+'" value="'+esc(isLb(k)?(x.lb||''):x.w)+'" placeholder="'+uOf(k)+'" aria-label="'+esc(n)+' 워밍업 '+(i+1)+' 무게"><i class="uw-u" aria-hidden="true">'+uOf(k)+'</i></span>'+
         '<span class="uw"><input class="rep" type="number" inputmode="numeric" min="0" max="30" id="wur-'+k+'-'+i+'" data-wk="'+k+'" data-wf="r" data-wi="'+i+'" value="'+esc(x.r)+'" placeholder="10" aria-label="'+esc(n)+' 워밍업 '+(i+1)+' 반복"><i class="uw-u" aria-hidden="true">회</i></span>'+
@@ -4032,7 +4110,7 @@ async function saveSession(btn,force){
     return}
   state.missing.clear();
   for(const it of PROGRAM[day].items){const k=pick(it.k,cycle),sets=[];if(d[k].skip)continue;
-    for(const s of d[k].sets){const w=parseFloat(s.w),r=parseInt(s.r,10);if(Number.isFinite(w)&&Number.isFinite(r)&&r>=0&&isChk(s)){const o=s.lb!=null&&s.lb!==''?{w,r,lb:parseFloat(s.lb)}:{w,r};if(s.aw!=null&&Math.abs(w-s.aw)>=0.01)o.we=1;if(s.u&&s.aw!=null&&w>s.aw+0.01)o.ai=1;sets.push(o)}}
+    for(const s of d[k].sets){const w=parseFloat(s.w),r=parseInt(s.r,10);if(Number.isFinite(w)&&Number.isFinite(r)&&r>=0&&isChk(s)){const o=s.lb!=null&&s.lb!==''?{w,r,lb:parseFloat(s.lb)}:{w,r};if(s.aw!=null&&Math.abs(w-s.aw)>=0.01)o.we=1;if(s.u&&s.aw!=null&&(hwRev(k)?w<s.aw-0.01:w>s.aw+0.01))o.ai=1;sets.push(o)}}
     const warmup=(d[k].wu||[]).map(x=>Object.assign({w:parseFloat(x.w),r:parseInt(x.r,10)},x.lb!=null&&x.lb!==''?{lb:parseFloat(x.lb)}:{})).filter(x=>Number.isFinite(x.w)&&Number.isFinite(x.r)&&x.r>0);
     const drops=(d[k].drops||[]).filter(x=>x.c).map(x=>Object.assign({w:parseFloat(x.w),r:parseInt(x.r,10)},x.lb!=null&&x.lb!==''?{lb:parseFloat(x.lb)}:{})).filter(x=>Number.isFinite(x.w)&&Number.isFinite(x.r));
     const gr=canonGear(gRes(k,d[k].gear||''));if(sets.length)entries[k]=Object.assign({name:NAMES[k],sets,weight:Math.max(...sets.map(x=>x.w)),reps:sets.map(x=>x.r)},warmup.length?{warmup}:{},drops.length?{drops}:{},gr?{gear:gr}:{},window.hwIvSave?window.hwIvSave(k,d[k]):{})}
@@ -5913,7 +5991,7 @@ body.pf-on{overflow:hidden}
 /* v114 (2026-11-16 재홍 확정 — 문서 'claude/하드웍 v114 묶음 확정')
    A 종목 건너뛰기 · B 기구별 기록(기구 칩) · C 오타 대응 · D 기구 합치기(연결 표) · E 원정 운동 · F 캘린더 일요일 시작 · G 문구·버전 */
 (function(){
-const HW_VER='v149';window.HW_VER=HW_VER;
+const HW_VER='v152';window.HW_VER=HW_VER;
 const CHEVD='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const CHR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const PINI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
@@ -5948,7 +6026,7 @@ function hwKnown(g){const n=gN(g);if(allGears().has(n))return true;return sessio
 function lastLine(r){if(!r)return'';const ss=entrySets(r.e);return short(r.s.date)+' · '+setSummary(ss)}
 
 /* ---------- B 기구 칩 ---------- */
-window.hwGearChip=function(k,dv){if(dv&&dv.gneed)return '';const g=dv?hwGDisp(k,dv.gear):'',lbl=hwChipLbl(k,g);
+window.hwGearChip=function(k,dv){if(dv&&dv.gneed)return '';const g=dv?hwGDisp(k,dv.gear):'',lbl=(x=>x==='바벨'?'바 종류':x)(hwChipLbl(k,g));
   {const x=hwNmOf(gRes(k,dv&&dv.gear||'')),q=hwGQ(k,dv)?' gq-on':'';if(x){const bl=hwBrChip(hwBrEn(x.br)),nn=!x.nm&&hwNNget(k,x.br);
     return '<button type="button" class="gear-chip hw-gc'+q+'" data-hw="gear" data-k="'+k+'" aria-label="'+esc(NAMES[k]||'')+' 브랜드 · '+esc(bl)+'"><span class="hw-gl">'+esc(bl)+'</span>'+CHEVD+'</button>'+
       '<button type="button" class="gear-chip hw-gc hw-gn'+(x.nm?'':nn?' hw-nn':' em')+q+'" data-hw="'+(x.nm?'gnlist':'gname')+'" data-k="'+k+'" aria-label="'+esc(NAMES[k]||'')+' 기구 이름'+(x.nm?' · '+esc(x.nm):'')+'"><span class="hw-gl">'+esc(x.nm||'기구 이름')+'</span>'+CHEVD+'</button>'}}
@@ -5969,7 +6047,7 @@ const CHEVL='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke=
 function hwGearSheet(k,ctx){GS=Object.assign({k,mode:'live'},ctx||{});
   const cur=curGear(),A=hwAllowU(k),cs=hwPartsG(cur),dv0=GS.mode==='live'?curDraft(k):null;
   const away=!!(dv0&&dv0.gneed&&!dv0.gmulti)||(()=>{try{return!!awayOf(state.logDate,state.mode)}catch(e){return false}})();
-  const subTools=t=>t==='머신'||t==='스미스'||t==='케이블'||(t==='바벨'&&hwBarAsk(k));
+  const subTools=t=>t==='머신'||t==='스미스'||t==='케이블';
   if(!GS.step){const t0=cs.t||hwToolOf(lastGear(k,'9999-12-31'));GS.tool=A.indexOf(t0)>=0?t0:(A.length===1?A[0]:'');GS.step=GS.tool&&subTools(GS.tool)?(GS.tool==='케이블'?'cable':GS.tool==='바벨'?'bar':(hwUsedB(k,GS.tool).length?'brand':'find')):'tool';if(GS.step==='tool'&&A.length===1){GS.tool=A[0]}}
   if(GS.cb===undefined){GS.cb=cs.t===GS.tool?cs.b:'';GS.ch=cs.t===GS.tool?cs.h:''}
   if(GS.sel===undefined)GS.sel=cs.t===GS.tool?cs.b:null;
@@ -5998,9 +6076,8 @@ function hwGearSheet(k,ctx){GS=Object.assign({k,mode:'live'},ctx||{});
   else if(GS.step==='cable'){const U=hwUsedB(k,'케이블');if(GS.cb&&!U.some(o=>gN(o.b)===gN(GS.cb)))U.unshift({b:GS.cb,away:false});
     title=hwGTitle(backT,'어떤 기구로 기록할까요?','');
     h='<div class="hw-gs3">'+(U.length?'<p class="hw-blh">쓴 기구</p>':'')+'<div class="hw-picks hw-gl2">'+U.map(o=>hwBRow(o.b,gN(GS.cb||'')===gN(o.b),o.away?'다른 헬스장':'','data-hw="gcb" data-b="'+esc(o.b)+'"',cs.t==='케이블'&&!!cs.b&&gN(cs.b)===gN(o.b))).join('')+
-      (U.length?'<button type="button" class="hw-find hw-find2" data-hw="gfind"><span><b>다른 기구로 기록하기</b><small>지금 기록은 그대로, 새 기구는 따로 쌓여요</small></span>'+CHR+'</button>':'<button type="button" class="hw-find" data-hw="gfind">브랜드 찾기'+CHR+'</button>')+'</div><div class="hw-div"></div>'+
-      '<p class="hw-blh">손잡이</p><p class="sw-c hw-bcap">손잡이마다 기록을 따로 이어가요.</p><div class="gear-sug hw-bl">'+HWHANDLES.concat(['']).map(x=>'<button type="button" class="gear-chip hw-bc" data-hw="gch" data-v="'+x+'" aria-pressed="'+((GS.ch||'')===x)+'">'+(x||'나누지 않기')+'</button>').join('')+'</div></div>';
-    acts=[done(()=>{const g=GS;if(!g)return;hwSplitAsk(hwJoinG('케이블',g.cb||'',g.ch||''))})]}
+      (U.length?'<button type="button" class="hw-find hw-find2" data-hw="gfind"><span><b>다른 기구로 기록하기</b><small>지금 기록은 그대로, 새 기구는 따로 쌓여요</small></span>'+CHR+'</button>':'<button type="button" class="hw-find" data-hw="gfind">브랜드 찾기'+CHR+'</button>')+'</div></div>';
+    acts=[done(()=>{const g=GS;if(!g)return;hwSplitAsk(hwJoinG('케이블',g.cb||'',''))})]}
   else if(GS.step==='bar'){const sel=GS.bsel!==undefined?GS.bsel:(cs.t==='바벨'?cs.h:null);
     title=hwGTitle(backT,'어떤 바예요?','');
     h='<div class="hw-gs3"><div class="hw-picks hw-gl2">'+[['스트레이트 바','곧은 바'],['EZ바','구부러진 바 · 컬·익스텐션에 많이 써요']].map(([b,d])=>'<button type="button" class="sw-o" data-hw="gbar" data-v="'+b+'" aria-pressed="'+(sel===b)+'"><span><b>'+b+(cs.t==='바벨'&&cs.h===b?'<em class="hw-cur">현재</em>':'')+'</b>'+(d?'<small>'+d+'</small>':'')+'</span><i aria-hidden="true">'+CHECK+'</i></button>').join('')+'</div>'+
@@ -6101,7 +6178,7 @@ function hwNameSheet(k,ctx){GS=Object.assign(GS&&GS.k===k?GS:{k,mode:'live'},ctx
 function hwConfSheet(k,g){GS=g;g.step='conf';const br=g.br,recs=hwBrOnlyRecs(k,br,state.logDate);
   if(!g.cf){g.cf=new Set(recs.map(s=>s.date+'_'+s.day))}
   const show=g.cfAll?recs:recs.slice(0,3),dv=curDraft(k),cs=dv?(dv.sets||[]).filter(isChk):[],cs0=cs[0];
-  const row=s=>{const id=s.date+'_'+s.day,on=g.cf.has(id);return'<button type="button" class="hw-cfr'+(on?'':' off')+'" data-hw="gcft" data-id="'+id+'" aria-pressed="'+on+'"><i class="hw-cb" aria-hidden="true"></i><span>'+hwMd(s.date)+' '+hwWd(s.date)+'</span><b>'+esc(hwSetSum(entrySets(s.entries[k])))+'</b></button>'};
+  const row=s=>{const id=s.date+'_'+s.day,on=g.cf.has(id);return'<button type="button" class="hw-cfr'+(on?'':' off')+'" data-hw="gcft" data-id="'+id+'" aria-pressed="'+on+'"><i class="hw-cfc" aria-hidden="true"></i><span>'+hwMd(s.date)+' '+hwWd(s.date)+'</span><b>'+esc(hwSetSum(entrySets(s.entries[k])))+'</b></button>'};
   const body='<div class="hw-gs3"><p class="sw-c hw-bcap">아닌 날은 제외해 주세요</p><div class="hw-cfl">'+(cs0?'<div class="hw-cfr hw-cft"><span>오늘</span><b>'+esc(fmt(+cs0.w)+'×'+cs0.r)+'</b></div>':'')+show.map(row).join('')+(!g.cfAll&&recs.length>3?'<button type="button" class="hw-cfm" data-hw="gcfmore">외 '+(recs.length-3)+'개 ›</button>':'')+'</div><p class="sw-c hw-bcap">제외한 날은 기구 이름 없이 그대로 남아요</p></div>';
   const no=()=>{GS=g;track('gear_name_link',{n:0,of:recs.length});hwSetGear(g.nmFull)};
   const yes=()=>{const ids=recs.map(s=>s.date+'_'+s.day).filter(id=>g.cf.has(id));if(!ids.length){toast('맞는 날을 골라 주세요');hwConfSheet(k,g);return}
@@ -6406,6 +6483,7 @@ setTimeout(verCheck,1500);document.addEventListener('visibilitychange',()=>{if(d
 /* ---------- 누르기 ---------- */
 const H={
   gear:b=>hwGearSheet(b.dataset.k,{mode:'live'}),
+  ktool:b=>hwGearSheet(b.dataset.k,{mode:'live',step:'tool'}),
   gback:()=>{if(!GS)return;const g=GS;if(g.step==='conf'){hwNameSheet(g.k,g);return}if(g.step==='find'&&g.fromStep){g.step=g.fromStep;g.fromStep=null}else{g.step='tool'}hwGearSheet(g.k,g)},
   gsel:b=>{if(!GS)return;GS.sel=b.dataset.b||'';hideSheet();hwSplitAsk(hwJoinG(GS.tool,GS.sel,''))},
   gqname:b=>{const k=b.dataset.k,dv=curDraft(k),x=dv&&hwNmOf(gRes(k,dv.gear||''));if(!x)return;GS={k,mode:'live',br:x.br,nmFrom:'q7'};const v=b.dataset.v||'';
@@ -6501,6 +6579,59 @@ const H={
   paplf:b=>{const i=document.getElementById('hwPPl');if(i)i.value=b.dataset.g;PAS.place=b.dataset.g}
 };
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hw]');if(!b||!H[b.dataset.hw])return;e.preventDefault();e.stopPropagation();try{H[b.dataset.hw](b)}catch(err){console.error(err)}},true);
+/* v152(M-113 2차): 그립 칩·그립 질문·그립 시트·저장(HW-12 §9, HW-20 §4 N6, HW-31 §4·§8) */
+(function(){
+  const toolOf=(k,dv)=>hwGpTool(k,dv&&dv.gear?gRes(k,dv.gear):'');
+  const gopts=(k,dv)=>hwGO(k,toolOf(k,dv));
+  const gripOn=(k,dv)=>!!dv&&!dv.gneed&&gopts(k,dv).length>0;
+  const curGp=(k,dv)=>{if(dv.gp===undefined)dv.gp=hwGpInit(k,dv.gear,state.logDate,state.mode);return dv.gp||''};
+  /* 이 종목에서 쓴 그립(최근 순) — 직접 입력한 그립도 다음부터 고를 수 있게 */
+  const usedG=(k,t)=>{const o=[];sessions.slice().sort((a,b)=>a.date<b.date?1:-1).forEach(s=>{const e=s.entries&&s.entries[k];if(!e)return;if(hwGpTool(k,gRes(k,e.gear||''))!==t)return;const g=hwGpOf(k,e);if(g&&!o.some(x=>hwGpN(x)===hwGpN(g)))o.push(g)});return o};
+  /* 칩 줄: 머신·케이블·스미스 = 브랜드·기구 이름, 그립 열이 있으면 + 그립 칩 */
+  window.hwGCShow=hwGCShow=function(k,dv){try{if(!hwMach(k))return false;if(dv&&dv.gneed)return true;const t=dv&&dv.gear?hwToolOf(gRes(k,dv.gear)):(hwStd(NAMES[k]).t||'');
+    if(t==='머신'||t==='케이블'||t==='스미스')return true;if(t&&hwGO(k,t).length)return true;if(t)return false;
+    return hwAllowU(k).some(x=>x==='머신'||x==='케이블'||x==='스미스')}catch(e){return hwMach(k)}};
+  const GC=window.hwGearChip;
+  window.hwGearChip=function(k,dv){let h='';const t=dv&&dv.gear?hwToolOf(gRes(k,dv.gear)):'';
+    if(!dv||dv.gneed||!t||t==='머신'||t==='케이블'||t==='스미스')h=GC.apply(this,arguments);
+    if(gripOn(k,dv)){const g=curGp(k,dv);h+='<button type="button" class="gear-chip hw-gc hw-gp'+(g?'':' hw-gpn')+'" data-hw="gpsheet" data-k="'+k+'" aria-label="'+esc(hwDN(NAMES[k]||''))+' 그립'+(g?' · '+esc(g):' 선택')+'"><span class="hw-gl">'+esc(g||'그립')+'</span>'+CHEVD+'</button>'}
+    return h};
+  window.hwPendLbl=function(k,dv,g){const t=g?hwToolOf(g):'',L=[];if(t==='머신'||t==='케이블'||t==='스미스'){const x=hwChipLbl(k,g);if(x)L.push(x)}if(dv&&gripOn(k,dv)){const p=curGp(k,dv);if(p)L.push(p)}return L.join(' · ')};
+  /* 그립 질문(N6) — 다른 기구 질문이 없을 때, 그립 미정이면. 공통 틀은 v148이 다시 짬 */
+  const GQ=window.hwGQ;
+  window.hwGQ=hwGQ=function(k,dv){const r=GQ.apply(this,arguments);if(r)return r;try{
+    if(!dv||dv.gneed||dv.gqOff||state.logDate!==TODAY||!gripOn(k,dv)||curGp(k,dv))return '';
+    const chk=(dv.sets||[]).filter(isChk).length;if(chk<1||chk>=(dv.sets||[]).length||chk>3)return '';
+    const o=hwGQS();if((o.s||0)>=2||(o.m[k]||0)>=2)return '';
+    const t=toolOf(k,dv),U=usedG(k,t),last=U[0]||'',C=[];if(last)C.push(last);gopts(k,dv).forEach(g=>{if(C.length<2&&!C.some(x=>hwGpN(x)===hwGpN(g)))C.push(g)});
+    return '<div class="gq-bub" role="status"><div class="gq-shine"><div class="gq-m"><i aria-hidden="true">✦</i><span><b>어떤 그립으로 했어요?</b><small>그립마다 기록을 따로 이어가요</small></span></div><div class="gq-a">'+
+      C.map(g=>'<button type="button" class="gq-s hw-qa" data-hw="gpick" data-k="'+k+'" data-g="'+esc(g)+'">'+esc(g)+(g===last?'<em class="hw-lt">지난번</em>':'')+'</button>').join('')+
+      '<button type="button" class="gq-s hw-qa hw-qo" data-hw="gpsheet" data-k="'+k+'">그 외 ›</button><button type="button" class="gq-l" data-hw="gqlater" data-k="'+k+'">다음에</button></div></div></div>'}catch(e){return ''}};
+  /* 그립을 정한 뒤 무게칸 다시 채우기(HW-12 §1 — v136과 같은 동작) */
+  function refill(k,dv){const it=itemOf(k);if(!it)return;const{cycle}=weekInfo(state.logDate),a=advise(k,dv.sets.length,incOf(it,cycle),state.logDate,hwGF(k,dv));let src=null;
+    dv.sets.forEach((s,i)=>{if(isChk(s)||s.t){if(String(s.w).trim()!=='')src=s;return}if(String(s.r).trim()!==''&&!s.a)return;if(src){s.w=src.w;if(src.lb!=null)s.lb=src.lb;else delete s.lb;return}const A=hwAutoSets(a);if(A[i]){Object.assign(s,A[i]);delete s.lb}})}
+  let GPS=null;
+  window.hwGripSheet=function(k,o){o=o||{};let t=o.t||'',cur='';
+    if(o.mode!=='rk'){const dv=curDraft(k);if(!dv)return;t=toolOf(k,dv);cur=curGp(k,dv)}
+    if(!t)t=hwGpTool(k,'');GPS={k,mode:o.mode||'live',ids:o.ids||null,t};
+    const L=hwGO(k,t).slice();usedG(k,t).forEach(g=>{if(!L.some(x=>hwGpN(x)===hwGpN(g)))L.push(g)});
+    const row=g=>{const on=!!cur&&hwGpN(cur)===hwGpN(g);return '<button type="button" class="sw-o" data-hw="gpick" data-k="'+k+'" data-g="'+esc(g)+'" aria-pressed="'+on+'"><span><b>'+esc(g)+(on?'<em class="hw-cur">현재</em>':'')+'</b></span><i aria-hidden="true">'+CHECK+'</i></button>'};
+    showSheet(hwGTitle('','어떤 그립이에요?',''),'<div class="hw-gs3"><div class="hw-picks hw-gl2">'+L.map(row).join('')+'</div>'+
+      '<button type="button" class="hw-tlink hw-ctr" data-hw="gptype" data-k="'+k+'">＋ 직접 입력</button>'+
+      '<div class="hw-gpin" id="hwGpBox" hidden><input id="hwGpIn" maxlength="20" autocomplete="off" placeholder="예: 와이드 로프" aria-label="그립 이름"><button type="button" class="gq-p" data-hw="gpsave" data-k="'+k+'">완료</button></div><p class="sw-c hw-gpsg" id="hwGpSg" hidden></p></div>',[]);
+    try{track('grip_sheet',{rk:GPS.mode==='rk'?1:0})}catch(e){}};
+  function apply(k,g){g=hwGpCanon(g);if(!g)return;const o=GPS||{mode:'live'};hideSheet();
+    if(o.mode==='rk'){if(window.hwRkGripGo)window.hwRkGripGo(g,o.ids);GPS=null;return}
+    const dv=curDraft(k);if(!dv)return;const same=hwGpN(dv.gp||'')===hwGpN(g);dv.gp=g;dv.gpSet=1;hwGQAns(k);if(!same)refill(k,dv);schedPersist();render();
+    try{track('grip_set',{live:1})}catch(e){}GPS=null}
+  H.gpsheet=b=>hwGripSheet(b.dataset.k,{mode:'live'});
+  H.gpick=b=>apply(b.dataset.k,b.dataset.g);
+  H.gptype=b=>{const x=document.getElementById('hwGpBox');if(x){x.hidden=false;b.hidden=true;const i=document.getElementById('hwGpIn');if(i){i.focus();i.oninput=()=>{const v=i.value.trim(),sg=document.getElementById('hwGpSg');if(!sg)return;const k=b.dataset.k,L=hwGO(k,GPS&&GPS.t||'').concat(usedG(k,GPS&&GPS.t||'')),m=v&&L.find(g=>hwGpN(g)!==hwGpN(v)&&hwPK&&hwPK(g)===hwPK(v));sg.hidden=!m;if(m)sg.innerHTML='비슷한 그립이 있어요 · <button type="button" class="hw-tlink" data-hw="gpick" data-k="'+k+'" data-g="'+esc(m)+'">'+esc(m)+'</button>'}}}};
+  H.gpsave=b=>{const i=document.getElementById('hwGpIn');const v=i?i.value.trim():'';if(!v){toast('그립 이름을 적어 주세요');return}apply(b.dataset.k,v)};
+  /* 종류를 바꾸면(예: 리버스 컬 바벨 → 케이블) 그 종류의 그립으로 다시 정해요 */
+  const SG=hwSetGear;hwSetGear=function(g){try{if(GS&&GS.mode!=='past'){const dv=curDraft(GS.k);if(dv&&hwGpTool(GS.k,gRes(GS.k,dv.gear||''))!==hwGpTool(GS.k,gRes(GS.k,g||''))){dv.gp=undefined;delete dv.gpSet}}}catch(e){}return SG.apply(this,arguments)};
+})();
+
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='hwGIn'){if(GS)GS.typed=t.value;hwSug(t)}else if(t.id==='hwPl')AWS.place=String(t.value||'').trim();else if(t.id==='hwRIn'){const er=document.getElementById('hwRErr');if(er)er.hidden=true}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const id=e.target&&e.target.id;
   if(id==='hwGIn'){e.preventDefault();hideSheet();hwGearTyped.call(null);}else if(id==='hwRIn'){e.preventDefault();rnSubmit()}else if(id==='hwPl'){e.preventDefault();e.target.blur()}});
@@ -6598,14 +6729,14 @@ function csubSave(){try{localStorage.setItem(CSUBK,JSON.stringify(CSUB))}catch(e
 try{if(typeof db!=='undefined'&&db)db.doc('plans/exsub').onSnapshot(x=>{if(x.exists){const d=x.data();if(d&&d.map&&typeof d.map==='object'){CSUB=d.map;try{localStorage.setItem(CSUBK,JSON.stringify(CSUB))}catch(e){}}}},()=>{})}catch(e){}
 (()=>{const o=subName;subName=function(n,part){const v=CSUB[pfN(n)];if(v&&v.p===vMain(part)&&(PARTSUB[v.p]||[]).includes(v.s))return v.s;return o(n,part)}})();
 /* 후보: 라이브러리 + 내 루틴 종목 + 기록에 있는 종목(직접 적은 이름 포함). 같은 이름은 하나로 */
-function pfAll(tier){const out=[],seen=new Map(),add=(n,p,s)=>{n=String(n||'').trim();p=vMain(coPart(p||''));if(/ · 다른 기구$|\(다른 기구\)$/.test(n))return;if(!n||!PARTS5.includes(p))return;const k=pfN(n);if(seen.has(k))return;seen.set(k,1);out.push({n,p,s:s||vSub({name:n,part:p}),e:pfEq(n)})};
+function pfAll(tier){const out=[],seen=new Map(),add=(n,p,s)=>{n=String(n||'').trim();if(HWSTD[n]||HWEX[n])n=hwBase(n);if(HWEX[n]&&HWEX[n].x)return;p=vMain(coPart(p||''));if(/ · 다른 기구$|\(다른 기구\)$/.test(n))return;if(!n||!PARTS5.includes(p))return;const k=pfN(n);if(seen.has(k))return;seen.set(k,1);out.push({n,p,s:s||vSub({name:n,part:p}),e:pfEq(n)})};
   PARTS5.forEach(p=>(PARTSUB[p]||[]).forEach(s=>{const X=SUBLIB[s]||{};[].concat(tier&&X[tier]||[],X.big||[],X.gen||[],X.home||[],X.bw||[]).forEach(n=>add(n,p,s))}));
   ORDER.forEach(id=>(PROGRAM[id]&&PROGRAM[id].items||[]).forEach(it=>['A','B'].forEach(c=>add(NAMES[pick(it.k,c)]||pick(it.n,c),it.part))));
   for(const id in DSWAP){const w=DSWAP[id];(w&&w.add||[]).forEach(a=>add(a.n,a.part))}
   return out}
 /* 기록: 종목별 가장 최근 기록(가장 무거운 세트) + 장소별로 해본 적 있는지 */
 function pfHist(){const H={},place=x=>{const a=x?x.place:'';return a?'a:'+pfN(a):'home'};
-  sessions.forEach(s=>{const pl=place(awayOf(s.date,s.day));for(const ek in (s.entries||{})){const e=s.entries[ek];if(!e)continue;const ss=entrySets(e);if(!ss.length)continue;const n=e.name||NAMES[ek];if(!n)continue;const k=pfN(n),h=H[k]||(H[k]={d:'',w:0,r:0,pl:new Set()});h.pl.add(pl);
+  sessions.forEach(s=>{const pl=place(awayOf(s.date,s.day));for(const ek in (s.entries||{})){const e=s.entries[ek];if(!e)continue;const ss=entrySets(e);if(!ss.length)continue;const n=e.name||NAMES[ek];if(!n)continue;const k=pfN(hwBase(n)||n),h=H[k]||(H[k]={d:'',w:0,r:0,pl:new Set()});h.pl.add(pl);
     if(s.date>h.d){const b=ss.reduce((a,x)=>x.w>a.w||(x.w===a.w&&x.r>a.r)?x:a,ss[0]);h.d=s.date;h.w=b.w;h.r=b.r}}});
   return{H,cur:place(awayOf(state.logDate||TODAY,state.mode))}}
 const pfHTxt=h=>{if(!h||!h.d)return'';const[,m,d]=h.d.split('-').map(Number);return'최근 '+m+'/'+d+' · '+(h.w>0?h.w+'kg':'맨몸')+' × '+h.r+'회'};
@@ -6636,8 +6767,8 @@ function pfMv(n){n=String(n||'');for(const[l,r]of PFMV)if(r.test(n))return l;ret
 const STARI=f=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></svg>';
 const SRCHI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 /* cfg: {ctx:'swap'|'add'|'plan', title, btn, part, sub, cur, excl:[names], pick, zero:Set(sub), env:fn, onDone(name,part), onClose} */
-window.hwPF=function(cfg){const tier=CO&&CO.profile?vTier(CO.profile):null,bad=[...vBadSet(CO&&CO.profile||{})],ex=new Set((cfg.excl||[]).map(pfN));
-  const all=pfAll(tier).filter(o=>(cfg.ctx!=='swap'||!PARTS5.includes(cfg.part)||o.p===cfg.part)&&!bad.some(b=>o.n.includes(b))&&(!ex.has(pfN(o.n))||pfN(o.n)===pfN(cfg.cur)));
+window.hwPF=function(cfg){const tier=CO&&CO.profile?vTier(CO.profile):null,bad=[...vBadSet(CO&&CO.profile||{})],ex=new Set((cfg.excl||[]).map(pfN).concat((cfg.excl||[]).map(x=>pfN(hwBase(x)||x))));
+  const all=pfAll(tier).filter(o=>(cfg.ctx!=='swap'||!PARTS5.includes(cfg.part)||o.p===cfg.part)&&!bad.some(b=>o.n.includes(b))&&(!ex.has(pfN(o.n))||pfN(o.n)===pfN(cfg.cur)||pfN(o.n)===pfN(hwBase(cfg.cur||''))));
   PFS=Object.assign({pt:PARTS5.includes(cfg.part)?cfg.part:'전체',eq:'전체',q:'',pick:cfg.pick||null,custom:cfg.custom||'',typing:!!cfg.custom,all,hist:pfHist(),gap:cfg.ctx==='add'?pfGap():{},picks:(cfg.picks||[]).slice(),multi:!!cfg.multi,cPart:null,cSub:null,favSnap:new Set(FAV.map(pfN)),favKeep:new Set(),lockPart:cfg.ctx==='swap'&&PARTS5.includes(cfg.part)},cfg);
   let el=document.getElementById('hwpf');if(!el){el=document.createElement('div');el.id='hwpf';el.className='pf';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','pfT');document.body.appendChild(el);pfBind(el)}
   el.hidden=false;el.classList.toggle('multi',!!PFS.multi);document.body.classList.add('pf-on');
@@ -6659,15 +6790,15 @@ function pfOwn(el){const c=PFS,cp=c.lockPart?c.part:c.cPart,subs=cp?(PARTSUB[cp]
   c.cPart=cp;pfOwnOk()}
 function pfOwnOk(){const b=document.querySelector('#hwpf [data-pf="ownok"]');if(b&&PFS)b.disabled=!pfCustomOk(PFS)}
 function pfClose(){const el=document.getElementById('hwpf');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('pf-on');PFS=null}
-function pfRender(){const c=PFS,el=document.getElementById('hwpf');if(!c||!el)return;const q=c.q.trim(),pt=c.pt,eq=c.eq,fav=new Set(FAV.map(pfN)),H=c.hist.H;
+function pfRender(){const c=PFS,el=document.getElementById('hwpf');if(!c||!el)return;const q=c.q.trim(),pt=c.pt,eq=c.eq,fav=new Set(FAV.map(pfN).concat(FAV.map(x=>pfN(hwBase(x)||x)))),H=c.hist.H;
   const pr=el.querySelector('#pfPt');pr.hidden=!!c.lockPart;pr.innerHTML=['전체'].concat(PARTS5).map(p=>'<button type="button" class="pf-c" role="radio" aria-checked="'+(pt===p)+'" aria-pressed="'+(pt===p)+'" data-pfpt="'+p+'">'+p+'</button>').join('');
   el.querySelector('#pfEq').innerHTML=PFEQ.map(e=>'<button type="button" role="radio" aria-checked="'+(eq===e)+'" aria-pressed="'+(eq===e)+'" data-pfeq="'+e+'">'+e+'</button>').join('');
   const hl=s=>{const t=esc(s);if(!q)return t;const i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?t:esc(s.slice(0,i))+'<em class="pf-hl">'+esc(s.slice(i,i+q.length))+'</em>'+esc(s.slice(i+q.length))};
-  const match=o=>!q||o.n.toLowerCase().includes(q.toLowerCase())||pfN(o.n).includes(pfN(q));
+  const match=o=>!q||o.n.toLowerCase().includes(q.toLowerCase())||pfN(o.n).includes(pfN(q))||hwSrch(o.n,q);
   const inPart=o=>pt==='전체'||o.p===pt;
   const L=c.all.filter(o=>inPart(o)&&match(o)&&(eq==='전체'||eq==='즐겨찾기'||o.e===eq));
   const recs=eq!=='즐겨찾기'?pfRecs(L):[],recSet=new Set(recs.map(r=>pfN(r.o.n)));
-  const row=(o,sub,o2)=>{o2=o2||{};const cur=pfN(o.n)===pfN(c.cur),f=fav.has(pfN(o.n)),sel=c.multi?c.picks.some(x=>pfN(x)===pfN(o.n)):c.pick&&pfN(c.pick)===pfN(o.n);
+  const row=(o,sub,o2)=>{o2=o2||{};const cur=pfN(o.n)===pfN(c.cur)||pfN(o.n)===pfN(hwBase(c.cur||'')),f=fav.has(pfN(o.n)),sel=c.multi?c.picks.some(x=>pfN(x)===pfN(o.n)):c.pick&&pfN(c.pick)===pfN(o.n);
     return '<div class="pf-rw"><button type="button" class="pf-st" data-pfst="'+esc(o.n)+'" aria-pressed="'+f+'" aria-label="'+esc(o.n)+' 즐겨찾기">'+STARI(f)+'</button>'+
       '<button type="button" class="pf-r" data-pfp="'+esc(o.n)+'" data-part="'+esc(o.p)+'" aria-pressed="'+!!sel+'"'+(cur?' disabled':'')+'><span class="pf-m"><b>'+hl(o.n)+(o2.chip?'<em class="pf-chip">추천</em>':'')+'</b>'+(cur?'<small>지금 하는 종목</small>':sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+(eq==='전체'||eq==='즐겨찾기'?'<span class="pf-e">'+esc(o.e)+'</span>':'')+'<i aria-hidden="true">'+CHECK+'</i></button></div>'};
   let h='';
@@ -6793,7 +6924,7 @@ function addConfirm2(a){const P=PROGRAM[state.mode],lab=P?P.label:'루틴',xa=st
     if(sub){const p=document.createElement('p');p.className='hw-osub';p.textContent=sub.textContent;top.after(p);after=p}
     const gear=c.querySelector('.hw-gc'),req=c.querySelector('.hw-req'),gx=c.querySelector('.hint .gx-r'),lr=gx&&gx.querySelector('.lr');
     /* v128: 기구 칩 = 이름 바로 뒤(자리 없으면 이름 아래), 지난 기록 = 이름 아래 한 줄 + 같은 세트 묶기 */
-    const nm=top.querySelector(':scope>.card-name');if(nm&&(gear||req)){const eb=document.createElement('div');eb.className='hw-nm';nm.before(eb);eb.appendChild(nm);if(gear)c.querySelectorAll('.hw-gc').forEach(x=>eb.appendChild(x));if(req)eb.appendChild(req)}
+    const nm=top.querySelector(':scope>.card-name');if(nm&&(gear||req)){const eb=document.createElement('div');eb.className='hw-nm';nm.before(eb);eb.appendChild(nm);const cr=document.createElement('div');cr.className='hw-crow';if(gear)c.querySelectorAll('.hw-gc').forEach(x=>cr.appendChild(x));if(req)cr.appendChild(req);top.after(cr);if(after===top)after=cr}
     if(lr){const bx=lr.querySelector('b');if(bx){const it=[...bx.querySelectorAll(':scope>i')],g=[];it.forEach(x=>{const t=x.textContent;if(g.length&&g[g.length-1].t===t)g[g.length-1].n++;else g.push({t,n:1})});
         bx.innerHTML=g.map(o=>'<i>'+esc(o.t)+(o.n>1?'<u class="hw-xg">×'+o.n+'</u>':'')+'</i>').join(' ')}
       const m=document.createElement('div');m.className='hw-last';m.appendChild(lr);after.after(m)}
@@ -7268,7 +7399,7 @@ document.getElementById('toast').addEventListener('click',e=>{if(!e.target.close
 .set-row input.rep.hw-over{border-color:var(--red)!important;background:var(--red-soft)!important;box-shadow:0 0 0 1px var(--red) inset;color:var(--red)!important}
 .set-row input.rep:focus:placeholder-shown+.hw-dch{display:none}
 </style>
-<!--HW-VER:v149-->
+<!--HW-VER:v152-->
 <!-- v142: 단위 고른 적 없는 종목은 마지막 기록 단위(lb)를 따름 · kg로 바꾸면 'kg'로 저장(HW-11 §8-1) -->
 <!-- v140: 개편 2차(M-314) — 도구 줄 의도 버튼(켜짐 파랑·상시 반짝임 / 꺼짐 회색·다시 켜기)·알아차림 토스트·[○○ 아니에요]·되돌린·미룬 기록 기준 무게(M-217·218)·무게 찾는 날 미루기·처음 켜질 때 도구 줄 스크롤(M-311)·지난 기록 줄 의도 이름(M-220)·세트별 문구(M-223). 저장 entries.iv('s:'·'u:'·'o:' + 이름, 'd') -->
 <!-- v139: +N 칩을 반복칸 안 오른쪽 가운데로(M-313, 재홍 19:38) — 무게 62·반복 72, 숫자 왼쪽 6, 칩 오른쪽 3 -->
@@ -7333,21 +7464,21 @@ document.getElementById('toast').addEventListener('click',e=>{if(!e.target.close
   /* 표시 멈춤(M-211): 그 모양을 2번 연속 되돌렸으면(또는 멈춘 채 저장된 기록이 가장 최근이면) 멈춤. 다시 켜서 표시된 기록이 끼면 풀림 */
   function ivOff(k,dv,L){let H=[];try{H=history(k,state.logDate,hwGF(k,dv))}catch(e){}let c=0;
     for(let i=H.length-1;i>=0;i--){const v=H[i].iv||'';if(v==='o:'+L)return true;if(v==='u:'+L){if(++c>=2)return true;continue}if(v==='s:'+L)return false}return false}
-  function todaySets(dv){const T=[];dv.sets.forEach(s=>{if(!isChk(s))return;const w=parseFloat(s.w),r=parseInt(s.r,10);if(!Number.isFinite(w))return;const o={w,r:Number.isFinite(r)?r:0};
-    if(s.aw!=null&&Math.abs(w-s.aw)>=0.01)o.we=1;if(s.u&&s.aw!=null&&w>s.aw+0.01)o.ai=1;T.push(o)});return T}
+  function todaySets(dv,k){const T=[];dv.sets.forEach(s=>{if(!isChk(s))return;const w=parseFloat(s.w),r=parseInt(s.r,10);if(!Number.isFinite(w))return;const o={w,r:Number.isFinite(r)?r:0};
+    if(s.aw!=null&&Math.abs(w-s.aw)>=0.01)o.we=1;if(s.u&&s.aw!=null&&(k&&hwRev(k)?w<s.aw-0.01:w>s.aw+0.01))o.ai=1;T.push(o)});return T}
   /* 오늘 상태: none · on(켜짐) · off(멈춘 모양, 회색) · defer(무게 찾는 날, 표시 없음) */
   function ivCtx(k,dv){if(!dv||!Array.isArray(dv.sets)||dv.skip||state.mode==='run'||state.logDate!==TODAY)return null;const it=itemOf(k);if(!it)return null;if(hwMach(k)&&dv.gneed)return null;
     if(!dv.ivTouched){const se=savedEntry(k);if(se&&typeof se.iv==='string'&&se.iv.slice(0,2)==='u:'&&!dv.ivU)dv.ivU=se.iv.slice(2)}
     const{cycle}=weekInfo(state.logDate);let a;try{a=advise(k,dv.sets.length,incOf(it,cycle),state.logDate,hwGF(k,dv))}catch(e){return null}
-    const T=todaySets(dv);if(T.length<2)return{a,r:null,L:null,mode:'none',kept:false};
+    window.__hwIvRev=hwRev(k);const T=todaySets(dv,k);if(T.length<2)return{a,r:null,L:null,mode:'none',kept:false};
     const pv=a.last&&a.last.sets.length>=T.length?a.last.sets.slice(0,T.length):null;
-    const r=hwClassify(T,pv,a.cls||null),L=r.label||null;let mode='none';
+    const NG=x=>x&&hwRev(k)?x.map(s=>Object.assign({},s,{w:-s.w})):x,r=hwClassify(NG(T),NG(pv),a.cls||null),L=r.label||null;let mode='none';
     if(L&&dv.ivU!==L&&!dv.ivU){if(a.kind==='first'||dv.gqSeen)mode='defer';else if(ivOff(k,dv,L)&&!(dv.ivOn&&dv.ivOn[L]))mode='off';else mode='on'}
     return{a,r,L,mode,kept:!!r.kept}}
   function ivToast(L,kept){if(kept)return['지난번 '+L+'를 이어 가요',L+'로 기록할게요'];
-    if(L==='역피라미드')return['세트마다 무게를 내리고 있네요','역피라미드로 기록할게요'];
+    if(L==='역피라미드')return[window.__hwIvRev?'세트마다 보조를 늘리고 있네요':'세트마다 무게를 내리고 있네요','역피라미드로 기록할게요'];
     if(L==='백오프')return['무거운 첫 세트 뒤 무게를 내렸어요','지난번처럼 백오프로 기록할게요'];
-    return['세트마다 무게를 올리고 있네요','피라미드로 기록할게요']}
+    return[window.__hwIvRev?'세트마다 보조를 줄이고 있네요':'세트마다 무게를 올리고 있네요','피라미드로 기록할게요']}
   /* 도구 줄 버튼 그리기(상태 변화 없음) */
   function ivPaint(k,c,x){c=c||document.getElementById('card-'+k);if(!c||!c.classList.contains('open'))return;const dv=curDraft(k);x=x||ivCtx(k,dv);
     let b=c.querySelector('.hw-ivb'),sep=c.querySelector('.hw-ivs');
@@ -7567,7 +7698,7 @@ function dispG(g){if(!g)return'기구 선택 전';const o=gp(g);if(!HASBR(o.t))r
 function rowG(g){if(!g)return'기구 선택 전';const o=gp(g);if(HASBR(o.t))return o.br?o.t+' · '+brChip(o.br):(o.h?o.t+' · '+o.h:o.t);return o.h?o.t+' · '+o.h:o.t}
 /* ---------- 기록 모으기 ---------- */
 function recs(k){const out=[];for(const s of sessions){const e=s.entries&&s.entries[k];if(!e)continue;const st=entrySets(e);if(!st.length)continue;const raw=String(e.gear||'').trim(),gr=raw?gRes(k,raw):'';
-  out.push({s,k,id:s.date+'_'+s.day,date:s.date,e,sets:st,w:Math.max(...st.map(x=>x.w)),r:st.map(x=>x.r),raw,g:gr,n:gearNorm(gr),away:!!s.away})}
+  out.push({s,k,id:s.date+'_'+s.day,date:s.date,e,sets:st,w:Math.max(...st.map(x=>x.w)),r:st.map(x=>x.r),raw,g:gr,n:gearNorm(gr),gp:hwGpOf(k,e),away:!!s.away})}
   return out.sort((a,b)=>a.date<b.date?1:-1)}
 function keysAll(){return Object.keys(NAMES).filter(k=>sessions.some(s=>s.entries&&s.entries[k]&&entrySets(s.entries[k]).length))}
 function buckets(k){const m=new Map();for(const r of recs(k)){const id=r.n||'__none';if(!m.has(id))m.set(id,{id,g:r.g,o:gp(r.g),recs:[]});m.get(id).recs.push(r)}return[...m.values()]}
@@ -7575,7 +7706,7 @@ const exName=k=>{try{return hwDN(NAMES[k])}catch(e){return NAMES[k]}};
 /* 종목 상태(최근 4주): 증량·그대로·내림·정체 — 같은 기구끼리(HW-12 §1), 코칭과 같은 history() 규칙(HW-20) */
 const STC={};
 function exStat(k){if(STC[k])return STC[k];const R=recs(k);if(!R.length)return null;const g=R[0].g;let gf;try{gf=hwMach(k)?g:undefined}catch(e){gf=undefined}
-  const H=history(k,undefined,gf);if(!H.length)return null;const cur=H[H.length-1];if(cur.date<W4){return STC[k]={k,in4:false}}
+  const H=hwRevH(k,history(k,undefined,gf));if(!H.length)return null;const cur=H[H.length-1];if(cur.date<W4){return STC[k]={k,in4:false}}
   const pre=H.filter(x=>x.date<W4),base=pre.length?pre[pre.length-1]:H[0],dv=cur.weight-base.weight;let s=dv>0.01?'up':dv<-0.01?'down':'flat';
   if(s==='flat'&&H.length>=3){try{const a=advise(k,cur.sets.length,undefined,undefined,gf);if(a&&a.kind==='stall')s='stall'}catch(e){}}
   let since=cur.date;for(let i=H.length-2;i>=0;i--){if(Math.abs(H[i].weight-cur.weight)>0.01)break;since=H[i].date}
@@ -7600,8 +7731,8 @@ function spark(w,s){if(w.length<2)return'<span class="rk-sp"></span>';const lo=M
   const c=s==='up'?'#3D7CFD':s==='stall'?'var(--red)':'#6A6C72';return'<svg class="rk-sp" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><polyline fill="none" stroke="'+c+'" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" points="'+w.map((v,i)=>(i*(W-4)/(w.length-1)+2).toFixed(1)+','+y(v).toFixed(1)).join(' ')+'"/></svg>'}
 function toolChipEx(k){const B=buckets(k).filter(b=>b.g),T=[...new Set(B.map(b=>b.o.t))];let t=T[0];if(!t){try{t=hwStd(NAMES[k]).t}catch(e){}}if(!t)return'';return t+(T.length>1?' 외 '+(T.length-1):'')}
 function exRow(st,hl){const k=st.k;let n=esc(exName(k));if(hl)n=n.replace(esc(hl),'<mark>'+esc(hl)+'</mark>');const c=toolChipEx(k),w=st.H.filter(x=>x.date>=addDaysSafe(TODAY,-83)).map(x=>x.weight);
-  const stx=st.s==='up'?'↑ '+fmt(st.dv)+'kg':st.s==='down'?'↓ '+fmt(-st.dv)+'kg':st.s==='stall'?'정체':'그대로';
-  return'<button class="rk-row" data-rk="ex" data-k="'+k+'"><span class="rk-m"><b>'+(c?'<i class="rk-tc">'+esc(c)+'</i>':'')+n+'</b><small>최근 '+md(st.cur.date)+'</small></span>'+spark(w.length>1?w:st.H.map(x=>x.weight).slice(-6),st.s)+'<span class="rk-v"><b>'+fmt(st.cur.weight)+'<em>kg</em></b><span class="rk-'+st.s+'">'+stx+'</span></span></button>'}
+  const rv=hwRev(k),stx=st.s==='up'?(rv?'↓ 보조 ':'↑ ')+fmt(st.dv)+'kg':st.s==='down'?(rv?'↑ 보조 ':'↓ ')+fmt(-st.dv)+'kg':st.s==='stall'?'정체':'그대로';
+  return'<button class="rk-row" data-rk="ex" data-k="'+k+'"><span class="rk-m"><b>'+(c?'<i class="rk-tc">'+esc(c)+'</i>':'')+n+'</b><small>최근 '+md(st.cur.date)+'</small></span>'+spark(w.length>1?w:st.H.map(x=>x.weight).slice(-6),st.s)+'<span class="rk-v"><b>'+fmt(Math.abs(st.cur.weight))+'<em>kg</em></b><span class="rk-'+st.s+'">'+stx+'</span></span></button>'}
 /* ---------- 앞 화면 ---------- */
 function looseList(){const L=[];for(const k of keysAll()){let m=false;try{m=hwMach(k)}catch(e){}if(!m)continue;const n=recs(k).filter(r=>!r.raw&&!r.away).length;if(n)L.push([k,n])}return L}
 function front(){const L=exList(),by=p=>L.filter(x=>partOf(x.k)===p),R=P5.map(p=>{const g=by(p),u=g.filter(x=>x.s==='up').length;return{p,g,u,r:g.length?u/g.length:0}});
@@ -7615,12 +7746,12 @@ function front(){const L=exList(),by=p=>L.filter(x=>partOf(x.k)===p),R=P5.map(p=
   /* 최근 PR · 정체 종목 */
   let pr=null;for(const st of L){const H=st.H;let mx2=-1;H.forEach((x,i)=>{if(i>0&&x.weight>mx2+0.01&&x.date>=W4&&(!pr||x.date>pr.d||(x.date===pr.d&&x.weight>pr.w)))pr={k:st.k,d:x.date,w:x.weight,dv:x.weight-mx2,H};mx2=Math.max(mx2,x.weight)})}
   const stl=L.filter(x=>x.s==='stall').sort((a,b)=>b.wk-a.wk);
-  o+='<div class="rk-duo">'+(pr?'<button class="rk-cd g" data-rk="ex" data-k="'+pr.k+'"><small>최근 PR</small><strong>'+fmt(pr.w)+'<em>kg</em></strong><span class="rk-cn">'+esc(exName(pr.k))+'</span><span class="rk-mt">'+md(pr.d)+' · 지난 최고 +'+fmt(pr.dv)+'kg</span></button>':'<div class="rk-cd"><small>최근 PR</small><strong>–</strong><span class="rk-mt">최근 4주 신기록이 없어요</span></div>')+
+  o+='<div class="rk-duo">'+(pr?'<button class="rk-cd g" data-rk="ex" data-k="'+pr.k+'"><small>최근 PR</small><strong>'+fmt(Math.abs(pr.w))+'<em>kg</em></strong><span class="rk-cn">'+esc(exName(pr.k))+'</span><span class="rk-mt">'+md(pr.d)+' · '+(hwRev(pr.k)?'보조 −':'지난 최고 +')+fmt(pr.dv)+'kg</span></button>':'<div class="rk-cd"><small>최근 PR</small><strong>–</strong><span class="rk-mt">최근 4주 신기록이 없어요</span></div>')+
    '<button class="rk-cd r" data-rk="stall"><small>정체 종목</small><strong>'+stl.length+'<em>개</em></strong>'+stl.slice(0,2).map(x=>'<span class="rk-sl"><span>'+esc(exName(x.k))+'</span><b>'+x.wk+'주째</b></span>').join('')+(stl.length>2?'<span class="rk-mt">외 '+(stl.length-2)+'개</span>':'')+'</button></div>';
   const LO=looseList(),ln=LO.reduce((a,x)=>a+x[1],0);
   if(ln)o+='<button class="rk-fix" data-rk="loose"><span class="rk-m"><b>기구를 고르지 않은 기록 '+ln+'개</b><small>고르면 같은 기구 기록과 이어서 비교해요</small></span><span class="rk-go">고르기 ›</span></button>';
-  const ups=L.filter(x=>x.s==='up').map(x=>({x,pc:x.dv/Math.max(1,x.base.weight)})).sort((a,b)=>b.pc-a.pc).slice(0,3);
-  if(ups.length)o+='<div class="rk-st"><h3>많이 증량한 종목</h3><span>4주 증가율</span></div><div class="rk-tri">'+ups.map((u,i)=>'<button class="rk-tcd" data-rk="ex" data-k="'+u.x.k+'"><span class="rk-tn">'+(i+1)+'</span><b>'+esc(exName(u.x.k))+'</b><strong>+'+Math.round(u.pc*100)+'%</strong><small>'+fmt(u.x.base.weight)+' → '+fmt(u.x.cur.weight)+'kg</small></button>').join('')+'</div>';
+  const ups=L.filter(x=>x.s==='up').map(x=>({x,pc:x.dv/Math.max(1,Math.abs(x.base.weight))})).sort((a,b)=>b.pc-a.pc).slice(0,3);
+  if(ups.length)o+='<div class="rk-st"><h3>많이 증량한 종목</h3><span>4주 증가율</span></div><div class="rk-tri">'+ups.map((u,i)=>'<button class="rk-tcd" data-rk="ex" data-k="'+u.x.k+'"><span class="rk-tn">'+(i+1)+'</span><b>'+esc(exName(u.x.k))+'</b><strong>+'+Math.round(u.pc*100)+'%</strong><small>'+fmt(Math.abs(u.x.base.weight))+' → '+fmt(Math.abs(u.x.cur.weight))+'kg</small></button>').join('')+'</div>';
   o+='<div class="rk-st"><h3>부위별 종목</h3></div><section class="rk-card">'+P5.map(p=>{const g=by(p),u=g.filter(x=>x.s==='up').length,s2=g.filter(x=>x.s==='stall').length;return'<button class="rk-row rk-prow" data-rk="part" data-p="'+p+'"><span class="rk-m"><b>'+p+'</b><small>'+g.length+'종목</small></span><span class="rk-pst">'+(u?'<i class="rk-sc up">증량 '+u+'</i>':'')+(s2?'<i class="rk-sc stall">정체 '+s2+'</i>':'')+(!u&&!s2?'<i class="rk-sc flat">'+(g.length?'변화 없음':'기록 없음')+'</i>':'')+'</span>'+CHV+'</button>'}).join('')+'</section>';
   try{if(window.hwGearMgrRow)o+='<div class="rk-gm">'+window.hwGearMgrRow()+'</div>'}catch(e){}
   return o}
@@ -7641,18 +7772,18 @@ function searchView(){const q=RK.q.trim(),L=exList().concat(keysAll().filter(k=>
 /* ---------- 기구 고르기(모아 보기) ---------- */
 function looseView(){const L=looseList();return topBar('기구 고르기')+'<p class="rk-lead">어떤 기구로 했는지 고르면, 같은 기구 기록과 이어서 비교해요</p><section class="rk-card">'+(L.length?L.map(([k,n])=>'<button class="rk-row" data-rk="ex" data-k="'+k+'" data-lf="__none"><span class="rk-m"><b>'+esc(exName(k))+'</b><small>기구를 고르지 않은 기록 '+n+'개</small></span>'+CHV+'</button>').join(''):'<p class="rk-empty">고를 기록이 없어요</p>')+'</section>'}
 /* ---------- 종목 상세 ---------- */
-function exView(){const k=RK.k,B=buckets(k),vis=B.filter(b=>b.g),none=B.find(b=>!b.g);
+function exView(){let GR='';const k=RK.k,B=buckets(k),vis=B.filter(b=>b.g),none=B.find(b=>!b.g);
   if(!vis.length&&!none)return topBar(esc(exName(k)))+'<p class="rk-empty">기록이 없어요</p>';
   let cur=vis.find(b=>b.id===RK.dg)||vis.slice().sort((a,b)=>a.recs[0].date<b.recs[0].date?1:-1)[0];RK.dg=cur?cur.id:null;
   const all=B.flatMap(b=>b.recs).sort((a,b)=>a.date<b.date?1:-1);
   let h=topBar(esc(exName(k)),'<span class="rk-ptag">'+partOf(k)+'</span>');
-  if(cur){const tools=TORD.filter(t=>vis.some(b=>b.o.t===t)),sib=vis.filter(b=>b.o.t===cur.o.t);let gf;try{gf=hwMach(k)?cur.g:undefined}catch(e){}
-    const H=history(k,undefined,gf),last=H[H.length-1],cut=RK.dp==='1m'?addDaysSafe(TODAY,-30):RK.dp==='3m'?addDaysSafe(TODAY,-91):'0',HP=H.filter(x=>x.date>=cut),dv=HP.length>1?HP[HP.length-1].weight-HP[0].weight:0;
-    h+='<section class="rk-dcard"><div class="rk-dtop"><div><p>최근 최고 무게</p><strong>'+fmt(last?last.weight:cur.recs[0].w)+'<em>kg</em></strong></div>'+(dv>0?'<span class="rk-dpill">↑ '+fmt(dv)+'kg</span>':'')+'</div>'+
+  if(cur){const tools=TORD.filter(t=>vis.some(b=>b.o.t===t)),sib=vis.filter(b=>b.o.t===cur.o.t);let gf;try{gf=hwMach(k)?cur.g:undefined}catch(e){}GR=gripRow(k,cur);if(GR&&gf!==undefined)gf=gf+HWGSEP+(RK.gpf==='__none'?'\u0000':(RK.gpf||''));
+    const H=hwRevH(k,history(k,undefined,gf)),last=H[H.length-1],cut=RK.dp==='1m'?addDaysSafe(TODAY,-30):RK.dp==='3m'?addDaysSafe(TODAY,-91):'0',HP=H.filter(x=>x.date>=cut),dv=HP.length>1?HP[HP.length-1].weight-HP[0].weight:0;
+    h+='<section class="rk-dcard"><div class="rk-dtop"><div><p>'+(hwRev(k)?'최근 가장 낮은 보조':'최근 최고 무게')+'</p><strong>'+fmt(Math.abs(last?last.weight:hwRev(k)?Math.min(...cur.recs[0].sets.map(x=>x.w)):cur.recs[0].w))+'<em>kg</em></strong></div>'+(dv>0?'<span class="rk-dpill">'+(hwRev(k)?'↓ 보조 ':'↑ ')+fmt(dv)+'kg</span>':'')+'</div>'+
      '<div class="rk-gsw" role="tablist" aria-label="도구">'+tools.map(t=>'<button role="tab" data-rk="dt" data-t="'+t+'" aria-selected="'+(t===cur.o.t)+'">'+t+'</button>').join('')+'</div>'+
      (HASBR(cur.o.t)?'<div class="rk-gsw2" role="tablist" aria-label="'+cur.o.t+' 브랜드">'+sib.map(b=>'<button role="tab" data-rk="dg" data-g="'+esc(b.id)+'" aria-selected="'+(b.id===cur.id)+'">'+esc(lbl2(b,sib))+'</button>').join('')+'</div>'+
       '<div class="rk-ginfo'+(cur.o.mn?'':' emp')+'"><span><small>기구 이름</small>'+(cur.o.mn?esc(cur.o.mn):'<em>없음</em>')+'</span><button data-rk="edit">정보 수정</button></div>':'')+
-     '<div class="rk-ch" id="rkCh"><svg role="img" aria-label="'+esc(dispG(cur.g))+' 무게 추이. 점을 누르면 날짜와 무게가 보여요"></svg></div>'+
+     GR+'<div class="rk-ch" id="rkCh"><svg role="img" aria-label="'+esc(dispG(cur.g))+' 무게 추이. 점을 누르면 날짜와 무게가 보여요"></svg></div>'+
      '<div class="rk-dfoot"><span class="rk-dmeta"><i></i>최고 무게 갱신</span><span class="rk-per">'+[['1m','1개월'],['3m','3개월'],['all','전체']].map(([x,l])=>'<button data-rk="dp" data-p="'+x+'" aria-pressed="'+(RK.dp===x)+'">'+l+'</button>').join('')+'</span></div></section>';
     RK._H=HP}
   else RK._H=null;
@@ -7660,8 +7791,8 @@ function exView(){const k=RK.k,B=buckets(k),vis=B.filter(b=>b.g),none=B.find(b=>
   const LFT=RK.lf.startsWith('t:')?RK.lf.slice(2):(B.find(b=>b.id===RK.lf)||{o:{}}).o.t||'';
   if(RK.lf!=='all'&&RK.lf!=='__none'&&!RK.lf.startsWith('t:')&&!B.some(b=>b.id===RK.lf))RK.lf=LFT?'t:'+LFT:'all';
   if(RK.lf==='__none'&&!none)RK.lf='all';
-  const list=RK.lf==='all'?all:RK.lf==='__none'?(none?none.recs:[]):RK.lf.startsWith('t:')?all.filter(r=>r.g&&gp(r.g).t===LFT):(B.find(b=>b.id===RK.lf)||{recs:[]}).recs;
-  RK._list=list.map(r=>r.id);
+  let list=RK.lf==='all'?all:RK.lf==='__none'?(none?none.recs:[]):RK.lf.startsWith('t:')?all.filter(r=>r.g&&gp(r.g).t===LFT):(B.find(b=>b.id===RK.lf)||{recs:[]}).recs;
+  if(GR&&RK.gpf)list=list.filter(r=>RK.gpf==='__none'?!r.gp:(r.gp?hwGpN(r.gp)===hwGpN(RK.gpf):hwGpN(RK.gpf)===hwGpN(RK._gpT||'')));RK._list=list.map(r=>r.id);
   h+='<div class="rk-st sm" id="rkRecs"><h3>기록 <span>'+all.length+'</span></h3></div><div class="rk-fl" role="tablist">'+[['all','전체',all.length]].concat(none?[['__none','기구 선택 전',none.recs.length]]:[]).concat(TORD.filter(t=>vis.some(b=>b.o.t===t)).map(t=>['t:'+t,t,vis.filter(b=>b.o.t===t).reduce((a,b)=>a+b.recs.length,0)])).map(([x,l,c])=>'<button role="tab" data-rk="lf" data-f="'+esc(x)+'" aria-selected="'+(RK.lf===x||(x.startsWith('t:')&&LFT===x.slice(2)))+'" class="'+(x==='__none'?'nt':'')+'">'+l+' <b>'+c+'</b></button>').join('')+'</div>';
   if(LFT){const G=vis.filter(b=>b.o.t===LFT);if(G.length>1)h+='<div class="rk-fl2" role="tablist">'+[['t:'+LFT,LFT+' 전체',G.reduce((a,b)=>a+b.recs.length,0)]].concat(G.map(b=>[b.id,lbl2(b,G),b.recs.length])).map(([x,l,c])=>'<button role="tab" data-rk="lf" data-f="'+esc(x)+'" aria-selected="'+(RK.lf===x)+'">'+esc(l)+' <b>'+c+'</b></button>').join('')+'</div>'}
   if(none&&RK.lf==='all')h+='<button class="rk-nbn" data-rk="lf" data-f="__none"><span><b>기구를 고르지 않은 기록이 '+none.recs.length+'개 있어요</b><small>고르면 같은 기구 기록과 이어서 비교해요</small></span><i>고르기 ›</i></button>';
@@ -7675,7 +7806,7 @@ function chart(){const sv=document.querySelector('#rkCh svg');if(!sv)return;cons
   const t=d=>new Date(d+'T00:00:00').getTime(),x0=t(R[0].date),x1=t(R[R.length-1].date),ws=R.map(x=>x.weight),lo=Math.min(...ws),hi=Math.max(...ws),pad=Math.max(2.5,(hi-lo)*.25);
   const X=d=>p.l+(t(d)-x0)/(x1-x0||1)*(W-p.l-p.r),Y=w=>p.t+(hi+pad-w)/((hi+pad)-(lo-pad))*(Hh-p.t-p.b);
   let g='<defs><linearGradient id="rkDa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D7CFD" stop-opacity=".28"/><stop offset="1" stop-color="#3D7CFD" stop-opacity="0"/></linearGradient></defs>';
-  [hi,lo].forEach(v=>{g+='<line x1="'+p.l+'" x2="'+(W-p.r+6)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2C2D31" stroke-dasharray="2 4"/><text x="'+(W-2)+'" y="'+(Y(v)+4)+'" fill="#878A93" font-size="12" text-anchor="end">'+fmt(v)+'</text>'});
+  [hi,lo].forEach(v=>{g+='<line x1="'+p.l+'" x2="'+(W-p.r+6)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2C2D31" stroke-dasharray="2 4"/><text x="'+(W-2)+'" y="'+(Y(v)+4)+'" fill="#878A93" font-size="12" text-anchor="end">'+fmt(Math.abs(v))+'</text>'});
   [...new Set(R.map(x=>x.date.slice(0,7)))].forEach(m=>{const d=m+'-01';if(t(d)>=x0&&t(d)<=x1&&X(d)-p.l>34)g+='<text x="'+X(d)+'" y="'+(Hh-4)+'" fill="#878A93" font-size="12" text-anchor="middle">'+(+m.slice(5))+'월</text>'});
   g+='<text x="'+p.l+'" y="'+(Hh-4)+'" fill="#878A93" font-size="12">'+md(R[0].date)+'</text>';const pts=R.map(x=>X(x.date)+','+Y(x.weight));
   g+='<path d="M'+X(R[0].date)+' '+(Hh-p.b)+' L'+pts.join(' L')+' L'+X(R[R.length-1].date)+' '+(Hh-p.b)+'Z" fill="url(#rkDa)"/><polyline fill="none" stroke="#3D7CFD" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="'+pts.join(' ')+'"/>';
@@ -7685,7 +7816,7 @@ function chart(){const sv=document.querySelector('#rkCh svg');if(!sv)return;cons
   sv.innerHTML=g;const box=sv.parentNode;let tip=box.querySelector('.rk-tip');if(!tip){tip=document.createElement('div');tip.className='rk-tip';box.appendChild(tip)}tip.classList.remove('on');
   const show=e=>{const rc=sv.getBoundingClientRect(),mx2=e.clientX-rc.left;let kk=0,bd=1e9;R.forEach((x,i)=>{const d=Math.abs(X(x.date)-mx2);if(d<bd){bd=d;kk=i}});const x=R[kk],cx=X(x.date),cy=Y(x.weight);
     const sl=sv.querySelector('#rkSl'),sc=sv.querySelector('#rkSc');sl.setAttribute('x1',cx);sl.setAttribute('x2',cx);sl.setAttribute('opacity',1);sc.setAttribute('cx',cx);sc.setAttribute('cy',cy);sc.setAttribute('opacity',1);
-    tip.innerHTML='<b>'+fmt(x.weight)+'kg × '+x.reps.join('·')+'</b><small>'+(+x.date.slice(5,7))+'월 '+(+x.date.slice(8))+'일'+(x.gear?'':' · 기구 선택 전')+'</small>';tip.classList.add('on');const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(cx,tw/2),W-tw/2)+'px';tip.style.top=Math.max(0,cy-58)+'px'};
+    tip.innerHTML='<b>'+(hwRev(RK.k)?'보조 ':'')+fmt(Math.abs(x.weight))+'kg × '+x.reps.join('·')+'</b><small>'+(+x.date.slice(5,7))+'월 '+(+x.date.slice(8))+'일'+(x.gear?'':' · 기구 선택 전')+'</small>';tip.classList.add('on');const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(cx,tw/2),W-tw/2)+'px';tip.style.top=Math.max(0,cy-58)+'px'};
   const hide=()=>{const a=sv.querySelector('#rkSl'),b=sv.querySelector('#rkSc');if(a)a.setAttribute('opacity',0);if(b)b.setAttribute('opacity',0);tip.classList.remove('on')};
   sv.onpointerdown=e=>show(e);sv.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)show(e)};sv.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};sv.onpointerup=e=>{if(e.pointerType!=='mouse')setTimeout(hide,1600)};sv.style.touchAction='pan-y'}
 /* ---------- 화면 조립 ---------- */
@@ -7698,12 +7829,22 @@ function renderRecTab(){let h='';
   return'<div class="rk">'+h+'</div>'}
 function after(){if(state.main!=='cal'||RK.seg!=='ex')return hideBar();if(RK.v==='ex'){chart();bar()}else hideBar();if(RK.v==='search'){const i=document.getElementById('rkQ');if(i&&!i._b){i._b=1;i.addEventListener('input',()=>{RK.q=i.value;const r=document.getElementById('rkRes');const tmp=document.createElement('div');tmp.innerHTML=searchView();r.innerHTML=tmp.querySelector('#rkRes').innerHTML});if(RK._focus){RK._focus=0;setTimeout(()=>i.focus(),60)}}}}
 function rer(top){render();if(top)window.scrollTo(0,0)}
-function go(v,o){RK.back.push({v:RK.v,k:RK.k,part:RK.part,lf:RK.lf,dg:RK.dg,y:window.scrollY});Object.assign(RK,{v},o||{});RK.sel.clear();rer(true)}
+function go(v,o){RK.back.push({v:RK.v,k:RK.k,part:RK.part,lf:RK.lf,dg:RK.dg,y:window.scrollY});RK.gpf=null;Object.assign(RK,{v},o||{});RK.sel.clear();rer(true)}
 function back(){const b=RK.back.pop();RK.sel.clear();if(!b){RK.v='front';rer(true);return}Object.assign(RK,{v:b.v,k:b.k,part:b.part,lf:b.lf,dg:b.dg});render();window.scrollTo(0,b.y||0)}
 /* 하단 고르기 막대 */
 function bar(){let b=document.getElementById('rkBar');if(!RK.sel.size){hideBar();return}if(!b){b=document.createElement('div');b.id='rkBar';b.className='rk-bar';document.body.appendChild(b)}
-  const ids=[...RK.sel],fromNone=ids.every(id=>{const r=recOf(id);return r&&!r.raw});b.innerHTML='<button id="rkGo">'+ids.length+'개 기록 기구 '+(fromNone?'고르기':'수정하기')+'</button>';b.hidden=false;document.getElementById('rkGo').onclick=()=>gearSheet(ids)}
+  const ids=[...RK.sel],fromNone=ids.every(id=>{const r=recOf(id);return r&&!r.raw});const gpm=RK.gpf==='__none'&&ids.every(id=>{const r=recOf(id);return r&&!r.gp});b.innerHTML='<button id="rkGo">'+ids.length+'개 기록 '+(gpm?'그립 고르기':'기구 '+(fromNone?'고르기':'수정하기'))+'</button>';b.hidden=false;document.getElementById('rkGo').onclick=()=>{if(gpm){const r=recOf(ids[0]);window.hwGripSheet(RK.k,{mode:'rk',t:r&&r.g?gp(r.g).t:'',ids})}else gearSheet(ids)}}
 function hideBar(){const b=document.getElementById('rkBar');if(b)b.hidden=true}
+/* v152: 그립 줄(HW-31 §11-2) — 그립이 있는 종목·그립 기록이 있을 때만. '미정 N' → 체크 → [그립 고르기] → 확인 → [되돌리기] */
+function gripRow(k,cur){const t=cur.o.t;if(!hwGO(k,t).length&&!cur.recs.some(r=>r.gp)){RK.gpf=null;return ''}const R=cur.recs,c=new Map();let none=0;R.forEach(r=>{if(r.gp)c.set(r.gp,(c.get(r.gp)||0)+1);else none++});
+  if(!c.size){RK.gpf=null;return ''}const L=[...c.keys()];RK._gpT=hwGpTarget(k,R.slice().reverse(),t);if(RK.gpf!=='__none'&&!L.includes(RK.gpf))RK.gpf=(R.find(r=>r.gp)||{}).gp;if(RK.gpf==='__none'&&!none)RK.gpf=L[0];
+  return '<div class="rk-gsw rk-gpw" role="tablist" aria-label="그립"><span class="rk-gpl">그립</span>'+L.map(g=>'<button role="tab" data-rk="gpf" data-g="'+esc(g)+'" aria-selected="'+(RK.gpf===g)+'">'+esc(g)+'</button>').join('')+(none?'<button role="tab" data-rk="gpf" data-g="__none" aria-selected="'+(RK.gpf==='__none')+'">미정 '+none+'</button>':'')+'</div>'}
+function setGrip(ids,g){if(!canSave())return;const k=RK.k;try{window.HW_SAFE&&HW_SAFE.snap(true)}catch(e){}const prev=[];
+  ids.forEach(id=>{const r=recOf(id);if(!r)return;const s=r.s;prev.push([s,s.entries]);const E=JSON.parse(JSON.stringify(s.entries));if(E[k].gp&&!Object.prototype.hasOwnProperty.call(E[k],'gp0'))E[k].gp0=E[k].gp;E[k].gp=g;s.entries=E;db.collection('sessions').doc(s.date+'_'+s.day).update({entries:E}).catch(()=>{})});
+  try{track('grip_set',{rk:1,n:ids.length})}catch(e){}RK.sel.clear();RK.gpf=g;rer(false);
+  toast('기록을 수정했어요',{label:'되돌리기',fn:()=>{prev.forEach(([s,E])=>{s.entries=E;db.collection('sessions').doc(s.date+'_'+s.day).update({entries:E}).catch(()=>{})});rer(false)}})}
+window.hwRkGripGo=function(g,ids){ids=ids||[...RK.sel];if(!ids.length)return;cf({eb:'그립 고르기',title:'기록 '+ids.length+'개를<br>'+esc(g)+josaRo(g)+' 정할까요?',sub:'고른 기록만 수정돼요. 기록 원문의 무게·횟수는 그대로예요',body:'',btn:'정하기',go:()=>setGrip(ids,g)})};
+
 const recOf=id=>recs(RK.k).find(r=>r.id===id);
 /* ---------- 시트·확인 화면 ---------- */
 function sheetOpen(title,body,acts,after2){showSheet(title,'<div class="rk-sh">'+body+'</div>',acts||[{id:'rkSx',label:'닫기',grow:1,fn:()=>hideSheet()}]);if(after2)setTimeout(()=>after2(document.getElementById('sheet')),0)}
@@ -7776,6 +7917,7 @@ function sortSheet(){sheetOpen('정렬',Object.entries(SL).map(([k,l])=>'<button
 document.getElementById('app').addEventListener('click',e=>{if(state.main!=='cal')return;const t=e.target.closest('[data-rk]');if(!t)return;const a=t.dataset.rk;
   if(a==='seg'){RK.seg=t.dataset.s;RK.v='front';RK.back=[];RK.sel.clear();rer(true);return}
   if(a==='back'){back();return}
+  if(a==='gpf'){RK.gpf=t.dataset.g;RK.sel.clear();rer(false);return}
   if(a==='search'){RK._focus=1;go('search');return}
   if(a==='part'){go('part',{part:t.dataset.p,ft:'all'});return}
   if(a==='stall'){go('part',{part:'전체',ft:'flat'});return}
@@ -7826,9 +7968,9 @@ window.hwRkGo=(o)=>{state.main='cal';RK.seg='ex';RK.sel.clear();Object.assign(RK
 .hw-cfl{display:flex;flex-direction:column;gap:2px;border-radius:12px;background:var(--fill);padding:6px 12px}
 .hw-cfr{display:flex;align-items:center;gap:10px;min-height:40px;border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;padding:0;text-align:left}
 .hw-cfr span{color:var(--ink-3)}.hw-cfr b{margin-left:auto;font-weight:700}
-.hw-cb{flex:none;width:22px;height:22px;border-radius:6px;background:#3D7CFD;display:grid;place-items:center}
-.hw-cb::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.hw-cfr.off .hw-cb{background:transparent;border:1.5px solid var(--ink-3)}.hw-cfr.off .hw-cb::after{display:none}
+.hw-cfc{flex:none;box-sizing:border-box;width:22px;height:22px;min-height:0;padding:0;border-radius:6px;background:#3D7CFD;display:grid;place-items:center}
+.hw-cfc::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.hw-cfr.off .hw-cfc{background:transparent;border:1.5px solid var(--ink-3)}.hw-cfr.off .hw-cfc::after{display:none}
 .hw-cfr.off span,.hw-cfr.off b{color:var(--ink-3);text-decoration:line-through}
 .hw-cft{border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:2px}.hw-cft span,.hw-cft b{color:var(--accent-ink)}
 .hw-cfm{border:0;background:transparent;color:var(--accent-ink);font:600 13px inherit;font-family:inherit;min-height:36px}
@@ -7866,6 +8008,23 @@ window.hwRkGo=(o)=>{state.main='cal';RK.seg='ex';RK.sel.clear();Object.assign(RK
 .gq-a.v148.gq-pick>.gq-l{order:50!important;grid-column:1;justify-self:start}
 .gq-a.v148.gq-pick>.gq-r>.hw-qo{order:51!important;grid-column:2;justify-self:end}
 </style>
+<style id="hw-v152">/* v152: 그립 칩(선택 칩 회색, 미정 = 회색 점선 — HW-31 §4), 기록 탭 그립 줄(HW-31 §11-2), 그립 직접 입력 */
+.gear-chip.hw-gc.hw-gpn{border:1px dashed #6B6D73!important;background:transparent!important;color:var(--ink-2,#C2C4C8)!important}
+.gear-chip.hw-gc.hw-gpn svg{color:var(--ink-3)!important}
+.rk-gpw{align-items:center}.rk-gpw .rk-gpl{flex:none;font-size:12px;font-weight:600;color:var(--ink-3,#878A93);margin-right:2px}
+.hw-gpin{display:flex;gap:8px;margin-top:12px}.hw-gpin[hidden]{display:none}
+.hw-gpin input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#333438);background:var(--fill,#2E2F33);color:var(--ink,#fff);font:inherit;font-size:16px}
+.hw-gpin input:focus{outline:none;border-color:#3D7CFD}
+.hw-gpin .gq-p{flex:none;height:44px;padding:0 16px;border-radius:12px;border:0;background:#fff;color:#1B1C1E;font:inherit;font-weight:700}
+.hw-gpsg{margin:8px 0 0;font-size:13px;color:var(--ink-3)}.hw-gpsg .hw-tlink{display:inline;padding:0;height:auto;min-height:0}
+</style>
+<script id="hw-v152js">/* v152: 저장 — entries[종목].gp(HW-12 §6 분리 필드) */
+(function(){
+  /* 저장: entries[종목].gp — 다시 저장할 때 원래 그립을 잃지 않게 */
+  const IS=window.hwIvSave;
+  window.hwIvSave=function(k,d){const o=Object.assign({},IS?IS(k,d):{});try{if(hwGOany(k)){let g=d&&d.gp;if(g===undefined){const s=sessionFor(state.logDate,state.mode),e=s&&s.entries&&s.entries[k];g=e?hwGpOf(k,e):''}if(g)o.gp=hwGpCanon(g)}}catch(e){}return o};
+})();
+</script>
 <script id="hw-v148js">
 /* v148: 질문 말풍선(hwGQ·hwForceUI) 결과를 공통 틀로 다시 짠다. 판단 말풍선(.hw-jd)은 건드리지 않음 */
 (function(){
@@ -7891,5 +8050,34 @@ window.hwRkGo=(o)=>{state.main='cal';RK.seg='ex';RK.sel.clear();Object.assign(RK
   window.hwGQ=function(k,dv){return fix(G.apply(this,arguments),k,dv)};
   window.hwForceUI=function(k,dv,date){return fix(F.apply(this,arguments),k,dv)};
 })();
+</script>
+<style id="hw-v151">
+/* v151(2026-11-25 재홍 '적용해줘'): M-113 종목명 1차 — 이름 앞 종류 칩(20px·11px, HW-31 §4), 기구 칩 줄 = 종목명 아래 한 줄 */
+.hw-kc{display:inline-flex;align-items:center;gap:2px;flex:none;box-sizing:border-box;height:20px;padding:0 6px;border:1px solid #6B6D73;border-radius:6px;background:none;color:#C2C4C8;font-size:11px;font-weight:600;line-height:1;font-family:inherit;margin:0 6px 0 0;vertical-align:2px;position:relative;white-space:nowrap}
+.hw-kc.pl{border-radius:999px;cursor:pointer}.hw-kc.pl i{font-style:normal;font-size:9px;line-height:1}
+.hw-kc.pl::after{content:'';position:absolute;inset:-8px -4px}
+.card.open .card-name{display:block;min-width:0;text-align:left}.card.open .card-name>strong{display:inline}.card.open .card-name>.hw-kc{vertical-align:3px}
+.hw-crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;min-width:0}
+.hw-crow .hw-gc{flex:none;height:28px;max-width:min(150px,100%);min-width:0}
+.card.open:has(.gq-bub:not(.hw-jd)) .hw-crow{display:none}
+.rk-tc{font-size:11px!important;font-weight:600!important}
+@media (prefers-reduced-motion:reduce){.hw-kc{transition:none}}
+</style>
+<script id="hw-v151js">
+/* v151: 반대 판정 종목(어시스트 풀업·어시스트 딥스 — HW-21 §4-1). 판정 엔진은 그대로 두고 부하 = −보조로 바꿔 넣은 뒤 화면 값만 되돌려요 */
+(function(){const A=advise;
+  advise=function(key,n,inc,before,gf){if(!hwRev(key))return A.apply(this,arguments);
+    const H=history;let orig=null;const ng=v=>v==null||v===''?v:-(+v);
+    history=function(k,b,g){const r=H.apply(this,arguments);if(k!==key)return r;if(!orig)orig=r;return r.map(e=>Object.assign({},e,{sets:e.sets.map(x=>Object.assign({},x,{w:ng(x.w),lb:x.lb!=null&&x.lb!==''?ng(x.lb):x.lb})),weight:ng(e.weight)}))};
+    let r;try{r=A.apply(this,arguments)}finally{history=H}
+    r.sets=(r.sets||[]).map(v=>v==null?v:-v);const ws=r.sets.filter(v=>v!=null);r.weight=ws.length?Math.min(...ws):null;
+    if(r.last&&orig){const o=orig.find(e=>e.date===r.last.date);if(o)r.last=o}
+    const fx=t=>String(t||'').replace(/-(?=\d)/g,'').replace(/−(?=\d)/g,'');r.head=fx(r.head);r.why=fx(r.why);
+    if(r.kind==='up'){r.label='보조 줄이기';r.head=r.head.replace(/한 칸 올려서 무게를 입력해요|한 칸 올려요/,'보조를 한 칸 줄여요').replace('더 작은 칸이 있으면 그걸로 올려요','더 작은 칸이 있으면 그만큼만 줄여요')}
+    else if(r.kind==='back'){r.label='이전 보조';r.head=r.head.replace(/([\d.]+(?:kg|lb))로 돌아가/,'$1 보조로 돌아가');r.why=r.why.replace(/^([\d.]+(?:kg|lb)) 첫 세트/,'$1 보조 첫 세트')}
+    else if(r.kind==='stall'){r.head='보조를 조금 늘려 다시 쌓아 봐요';r.why=r.why.replace('같은 무게','같은 보조')}
+    r.why=r.why.replace('새 무게','새 보조');r.note=r.head||r.label;r.rev=true;return r};
+})();
+try{if(typeof render==='function')render()}catch(e){}
 </script>
 </body></html>
