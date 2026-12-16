@@ -1222,7 +1222,7 @@ details[open] .co-chev{transform:rotate(180deg)}
 .tl-n{position:relative;z-index:1;width:44px;height:28px;border-radius:8px;background:var(--fill-2);color:var(--ink-2);display:grid;place-items:center;font-size:12px;line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 0 0 4px var(--fill)}
 .tl-m{display:flex;flex-direction:column;gap:2px;min-width:0}.tl-m b{font-size:15px;line-height:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl-m small{font-size:12px;line-height:16px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-c{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:4px 2px 4px 8px;border-radius:8px;background:transparent;color:var(--ink-3);white-space:nowrap}.tl-c.td,.tl-c.nx{padding-right:8px}
-.tl-c.ok{background:transparent;color:var(--green);padding-right:2px;display:inline-flex;align-items:center;gap:3px}.tl-c.ok svg{width:14px;height:14px}.tl-c.td{background:var(--cta);color:#fff}.tl-c.nx{background:rgba(61,124,253,.18);color:var(--accent-ink)}.tl-c.up{background:transparent;color:#2FD3B5;padding-right:2px}
+.tl-c.ok{background:transparent;color:var(--green);padding-right:2px;display:inline-flex;align-items:center;gap:3px}.tl-c.ok svg{width:14px;height:14px}.tl-c.td{background:var(--cta);color:#fff}.tl-c.nx{background:rgba(61,124,253,.18);color:var(--accent-ink)}.tl-c.up{background:transparent;color:var(--accent-ink);padding-right:2px}
 .tl-r.done{min-height:44px;padding-top:4px;padding-bottom:4px}.tl-r.done .tl-n{background:var(--fill);color:var(--ink-4);box-shadow:0 0 0 4px var(--fill),inset 0 0 0 1px var(--line)}.tl-r.done .tl-m b{color:var(--ink-3);font-size:14px;font-weight:600}.tl-r.done .tl-m small{display:none}
 .tl-r.td{background:linear-gradient(135deg,rgba(49,102,254,.17) 0%,rgba(127,200,254,.13) 100%),var(--surface);isolation:isolate;animation:recBreath 2.8s ease-in-out infinite}
 .tl-r.td .tl-n{background:var(--cta);color:#fff;box-shadow:none}
@@ -2022,7 +2022,7 @@ button.ro.done .ro-t b{color:var(--ink)}
 .mr-rt.rx-rt .mr-add{height:44px;border-top:1px solid #2E2F33;font-size:14px}
 .mrx-bulk{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 40px);min-height:52px;margin:4px 20px 12px;padding:0 16px;border:0;border-radius:16px;background:#26272A;color:var(--ink-2);font:inherit;font-size:15px;text-align:left;cursor:pointer}
 .mrx-bulk:active{background:#2C2D31}.mrx-bulk svg{flex:none;width:18px;height:18px;color:var(--ink-3)}
-.rx-al em.mr-d{margin-left:3px;font-style:normal;font-size:12px;font-weight:700;color:#2FD3B5}.rx-al em.mr-d.dn{color:#FFB15C}
+.rx-al em.mr-d{margin-left:3px;font-style:normal;font-size:12px;font-weight:700;color:var(--accent-ink)}.rx-al em.mr-d.dn{color:#FFB15C}
 .mr-cta{height:52px;border-radius:12px}
 /* v79: 내 루틴 확인 화면 */
 .mr{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);font-family:var(--font);letter-spacing:-.01em;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
@@ -2096,7 +2096,7 @@ body.mr-on .toast{z-index:70;bottom:calc(152px + env(safe-area-inset-bottom,0px)
 .mr-vc{flex:none;display:flex;align-items:center;gap:3px;padding:0 4px;height:26px;white-space:nowrap}
 .mr-vc span{font-size:12px;color:var(--ink-3)}.mr-vc b{font-size:13px;font-weight:600}
 .mr-vs>svg{flex:none;margin-left:auto;color:var(--ink-2)}
-.mr-d{font-style:normal;font-size:12px;font-weight:700;color:#2FD3B5}
+.mr-d{font-style:normal;font-size:12px;font-weight:700;color:var(--accent-ink)}
 .mr-vp{display:flex;flex-direction:column;gap:8px;padding:6px 14px 14px;border:1px solid #3A3B40;border-radius:14px;background:var(--fill)}
 .mr-vph{display:flex;align-items:center;justify-content:space-between;min-height:36px;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 .mr-vph b{font-size:14px;font-weight:700}.mr-vph svg{color:var(--ink-2)}
@@ -2105,13 +2105,13 @@ body.mr-on .toast{z-index:70;bottom:calc(152px + env(safe-area-inset-bottom,0px)
 .mr-bar{position:relative;height:6px;border-radius:3px;background:#3A3B40}
 .mr-bar i,.mr-lg i{position:absolute;top:0;bottom:0;border-radius:3px}
 .mr-bar i.b{left:0;background:var(--accent)}
-.mr-bar i.up{background:#2FD3B5;margin-left:2px}
-.mr-bar i.dn{border:1px dashed #2FD3B5;box-sizing:border-box;margin-left:2px}
+.mr-bar i.up{background:var(--accent-ink);margin-left:2px}
+.mr-bar i.dn{border:1px dashed var(--accent-ink);box-sizing:border-box;margin-left:2px}
 .mr-vn{display:flex;justify-content:flex-end;align-items:baseline;gap:4px}.mr-vn b{font-size:13px;font-weight:600}
 .mr-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-3)}
 .mr-lg span{display:flex;align-items:center;gap:5px}
 .mr-lg i{position:static;display:inline-block;width:10px;height:6px;border-radius:2px}
-.mr-lg i.b{background:var(--accent)}.mr-lg i.up{background:#2FD3B5}.mr-lg i.dn{border:1px dashed #2FD3B5;box-sizing:border-box}
+.mr-lg i.b{background:var(--accent)}.mr-lg i.up{background:var(--accent-ink)}.mr-lg i.dn{border:1px dashed var(--accent-ink);box-sizing:border-box}
 .mr-vb{height:44px;margin-top:4px;border:0;border-radius:10px;background:var(--fill-2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .mr-pp{margin-bottom:12px}
 .co-pc .co-ch p{display:block}
@@ -2180,7 +2180,7 @@ button.btn2,.qw .btn2,.co-btn.lg,button.mr-cta,.hh-cta{height:52px;border-radius
 /* v99: 구분점이 부모 span 규칙(.li.rec span 세로 flex 등)에 덮여 줄바꿈되던 문제 */
 span.tsep{display:inline!important;flex:none!important;gap:0!important;min-width:0!important;color:var(--ink-4)!important;font-size:inherit!important;line-height:inherit!important;margin:0 5px!important;font-weight:700!important}.tbar,.hh .tbar{display:inline;background:none;padding:0;border:0;color:var(--ink-4);margin:0 8px;opacity:.6;font-size:inherit}
 .mg-ib{all:unset;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;line-height:18px;cursor:pointer;margin:-6px -8px;padding:6px 8px;border-radius:8px}.mg-ib:active{background:var(--fill-2)}.mg-ib dd{margin:0;display:inline-flex;align-items:center;gap:2px;font-weight:600;color:var(--ink)}.mg-ib dd i{display:grid;color:var(--ink-4)}.mg-ib dd i svg{width:16px;height:16px}.mg-ib dt{color:var(--ink-3)}
-.mg-dl{margin:2px 0 0;display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:18px;color:var(--ink-3)}.mg-dl b{flex:none;font-size:14px;font-weight:700}.mg-dl b.up{color:#2FD3B5}.mg-dl b.dn{color:#FFA938}.mg-dl b.flat{color:var(--ink-2)}.mg-dl span{min-width:0}
+.mg-dl{margin:2px 0 0;display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:18px;color:var(--ink-3)}.mg-dl b{flex:none;font-size:14px;font-weight:700}.mg-dl b.up{color:var(--green)}.mg-dl b.dn{color:#FFA938}.mg-dl b.flat{color:var(--ink-2)}.mg-dl span{min-width:0}
 
 /* v91: 스크롤 시 상·하단 바 숨김(아래로 숨김 · 위로 다시) */
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12;pointer-events:none}
@@ -2205,7 +2205,7 @@ body.bars-off .wrap>.brand:not(.co-brand){transform:translateY(calc(-100% - env(
 .pwa-st{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:22px;color:var(--ink)}
 .pwa-st b,.pwa-warn b{font-weight:700;font-size:inherit!important;line-height:inherit!important;color:inherit;display:inline}
 .mv-ok{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--ink-2)}
-.mv-ok b{color:#2FD3B5;font-weight:700}
+.mv-ok b{color:var(--green);font-weight:700}
 /* v100: 상단 로고 줄을 화면 끝까지(사진 히어로처럼 좌우 -20px) — 좌우에 사진·내용이 비쳐 보이던 문제 */
 .wrap>.brand:not(.co-brand){margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important}
 </style>
@@ -2948,7 +2948,24 @@ function cycleView(){/* v77: 이번 주 — 번호 유지, 완료는 칩 + 흐�
 function coachBlock(label,body,chips){return'<div class="hc"><div class="hc-l"><span class="hc-ic" aria-hidden="true">✦</span><b>'+label+'</b></div><p class="hc-b">'+body+'</p>'+
   (chips&&chips.length?'<div class="hc-o"><span>루틴 순서</span><div class="hc-ch">'+chips.map((c,i)=>(i?'<i aria-hidden="true">→</i>':'')+'<em class="'+(i?'':'on')+'">'+c+'</em>').join('')+'</div></div>':'')+'</div>'}
 function planChips(){return[]}/* v89: 홈 코칭의 루틴 순서 칩 삭제 — 이번 주 줄과 중복 */
-function upTip(id,date){const P=PROGRAM[id];if(!P)return'';const{cycle}=weekInfo(date);for(const it of P.items){const k=pick(it.k,cycle),a=advise(k,it.sets,incOf(it,cycle),date);if(a.kind==='up')return esc(hwDN(NAMES[k]))+josa(hwDN(NAMES[k]),'은','는')+' <b>한 칸</b> 올려 봐요.'}return''}
+/* v169 M-201: 홈 문구는 종목 카드와 같은 판정(advise + 카드와 같은 기구 기준)을 요약만 해요(HW-20 §2) */
+function hwJSum(id,date,only){const P=PROGRAM[id];if(!P)return null;const{cycle}=weekInfo(date),R={up:[],red:[],first:0,n:0};
+  for(const it of P.items){const k=pick(it.k,cycle);if(only&&only.indexOf(k)<0)continue;let gf;
+    try{const D=drafts[date+'_'+id];if(D&&D[k]&&D[k].gear!==undefined)gf=hwGF(k,D[k]);else{const g=hwG0(k,date,id);if(g.need)continue;gf=g.gf}}catch(e){gf=undefined}
+    let a;try{a=advise(k,it.sets,incOf(it,cycle),date,gf)}catch(e){continue}if(!a)continue;R.n++;const nm=hwDN(NAMES[k]);
+    if(a.kind==='up')R.up.push(nm);else if(a.kind==='stall'||a.kind==='back')R.red.push(nm);else if(a.kind==='first')R.first++}
+  return R}
+function hwNmList(L){return L.length<=2?L.join('·'):L.slice(0,2).join('·')+' 외 '+(L.length-2)+'개'}
+/* 저장 전 요약에서도 '다음 판정'을 내도록 — 오늘 기록을 잠깐 넣고 계산한 뒤 원래대로(저장값은 건드리지 않음) */
+function hwNextJ(day,date,entries){const i=sessions.findIndex(x=>x.date===date&&x.day===day),E={};Object.keys(entries||{}).forEach(k=>{if(entries[k]&&entries[k].sets&&entries[k].sets.length)E[k]=Object.assign({},(i>=0&&sessions[i].entries&&sessions[i].entries[k])||{},{sets:entries[k].sets})});
+  const keep=i>=0?sessions[i]:null,tmp=Object.assign({},keep||{date,day},{entries:Object.assign({},keep&&keep.entries||{},E)});
+  if(i>=0)sessions[i]=tmp;else sessions.push(tmp);
+  try{return hwJSum(day,addDays(date,1),Object.keys(E))}catch(e){return null}finally{const j=sessions.indexOf(tmp);if(j>=0){if(keep)sessions[j]=keep;else sessions.splice(j,1)}}}
+function upTip(id,date){const R=hwJSum(id,date);if(!R||!R.n)return'';const T=[];
+  if(R.up.length){const n=hwNmList(R.up);T.push('<b>'+esc(n)+'</b>'+josa(n,'은','는')+' 한 칸 올려 봐요.')}
+  if(R.red.length){const n=hwNmList(R.red);T.push('<b>'+esc(n)+'</b>'+josa(n,'은','는')+' 무게를 조금 낮춰 다시 쌓아요.')}
+  if(!T.length)T.push(R.first===R.n?'처음 하는 종목은 여유 있는 무게로 시작해요.':'지난번보다 횟수를 늘려 봐요.');return T.join(' ')}
+function upTip_v168(id,date){const P=PROGRAM[id];if(!P)return'';const{cycle}=weekInfo(date);for(const it of P.items){const k=pick(it.k,cycle),a=advise(k,it.sets,incOf(it,cycle),date);if(a.kind==='up')return esc(hwDN(NAMES[k]))+josa(hwDN(NAMES[k]),'은','는')+' <b>한 칸</b> 올려 봐요.'}return''}
 /* v89: 오늘 체크 — 공복 체중 + 오늘 식단 목표 (홈에서 매일 할 일) */
 const SCALEI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 9a5 5 0 0 1 7 0M12 9.5l1.2-1.6"/></svg>';
 const BOWLI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM8 7.5c0-1.5 1-2 1-3.5M12 7.5c0-1.5 1-2 1-3.5M16 7.5c0-1.5 1-2 1-3.5"/></svg>';
@@ -2979,8 +2996,10 @@ function homeHero(){const[,mo,d]=TODAY.split('-').map(Number),o=recordsOn(TODAY)
   if(o.s.length||o.r){const s=o.s[o.s.length-1];
     const wkAll=ORDER.every(id=>weekDone(TODAY)[id]);t=(wkAll?'이번 주 루틴 완료!'+EMO('week'):'오늘 운동 완료!'+EMO('day'));
     if(s){const S=celFromSession(s),P=PROGRAM[s.day];sub=esc(P.label)+(s.dur?' · '+Math.max(1,Math.round(s.dur/60000))+'분':'')+(s.cond?' · 컨디션 <b class="c-'+s.cond+'">'+CONDL[s.cond]+'</b>':'')+(o.r?' · 러닝 '+fmt(o.r.km)+'km':'');
-      let b='수고했어요!';if(S.prs.length)b+=' <b>'+esc(S.prs[0].n)+'</b> 신기록이에요.';
-      b+=S.ups.length?' 모든 세트를 채운 <b>'+esc(S.ups.slice(0,2).join('·'))+'</b>'+josa(S.ups.slice(0,2).join('·'),'은','는')+' 다음에 무게를 올려요.':' 다음엔 같은 무게로 목표 반복을 채워 봐요.';
+      let b='수고했어요!';if(S.prs.length)b+=' <b>'+esc(hwDN(S.prs[0].n))+'</b> 신기록이에요.';
+      if(S.ups.length){const n=hwNmList(S.ups);b+=' 다음엔 <b>'+esc(n)+'</b>'+josa(n,'을','를')+' 한 칸 올려요.'}
+      if(S.reds&&S.reds.length){const n=hwNmList(S.reds);b+=' <b>'+esc(n)+'</b>'+josa(n,'은','는')+' 다음에 무게를 조금 낮춰 다시 쌓아요.'}
+      if(!S.ups.length&&!(S.reds&&S.reds.length))b+=' 다음엔 같은 무게로 횟수를 늘려 봐요.';
       coach=coachBlock('오늘의 피드백',b+nextLine(),planChips(A,true))}
     else{sub='러닝 '+fmt(o.r.km)+'km · '+mmss(o.r.sec/o.r.km)+'/km'+(o.r.cond?' · 컨디션 <b class="c-'+o.r.cond+'">'+CONDL[o.r.cond]+'</b>':'');
       coach=coachBlock('오늘의 피드백','수고했어요! '+fmt(o.r.km)+'km를 평균 '+mmss(o.r.sec/o.r.km)+'/km로 달렸어요.'+nextLine(),planChips(A,true))}
@@ -2992,8 +3011,8 @@ function homeHero(){const[,mo,d]=TODAY.split('-').map(Number),o=recordsOn(TODAY)
     else{const P=PROGRAM[a];t=nm+(live?P.label+' 진행 중이에요'+EMO('live'):'오늘은 '+P.label+' 차례예요'+EMO('work'));sub=esc(P.title)+'<span class="tbar">|</span>'+durText(a);
       let b='';const last=sortedSessions().filter(x=>x.date<TODAY).pop();
       if(!hist)b='첫 운동이에요. 10회째에 1~2회 더 할 수 있는 무게로 가볍게 시작해 기록을 남겨 주세요. 다음부터는 기록을 보고 무게를 정해 드려요.';
-      else{if(last&&PROGRAM[last.day]&&last.date>=addDays(TODAY,-7)){const g=daysBetween(last.date,TODAY)-1,L=PROGRAM[last.day].label;b=dowOf(last.date)+'요일 '+L+(g>0?' 이후 '+g+'일 쉬었어요.':'을 했어요.');const rw=A&&A.today&&A.today.why[1];if(rw)b+=' '+rw+'.'}else b='오랜만이에요! 오늘은 <b>'+esc(P.title)+'</b>부터 다시 시작해요.';
-        const tip=upTip(a,TODAY);b+=' '+(tip||'지난번 무게 그대로 목표 반복을 채워 봐요.')}
+      else{if(last&&PROGRAM[last.day]&&last.date>=addDays(TODAY,-7)){const g=daysBetween(last.date,TODAY)-1,L=PROGRAM[last.day].label;b=dowOf(last.date)+'요일 '+L+(g>0?' 이후 '+g+'일 쉬었어요.':josa(L,'을','를')+' 했어요.');const rw=A&&A.today&&A.today.why[1];if(rw)b+=' '+rw+'.'}else b='오랜만이에요! 오늘은 <b>'+esc(P.title)+'</b>부터 다시 시작해요.';
+        const tip=upTip(a,TODAY);if(tip)b+=' '+tip}
       coach=coachBlock('오늘의 코칭',b,hist?planChips(A):ORDER.map((x,i)=>(i?'':'오늘 ')+PROGRAM[x].label).concat(['러닝']));
       cta='<button class="hh-cta" type="button" data-advgo="'+a+'">'+P.label+(live?' 이어서 하기':' 시작하기')+CHEVR+'</button>'}}
   const im=(o.s.length||(a0!=='run'&&a0!=='rest'))?'gym':'run';
@@ -3218,12 +3237,12 @@ function celRender(){if(!CEL)return;const el=$cel();let h='';
     h=celFw()+'<div class="cel-top"><button class="cel-x" type="button" data-celx aria-label="닫고 홈으로">'+CXI+'</button></div><div class="cel-m">'+
       '<div class="cel-hero pop"><span class="cel-ok">'+CHECK+'</span><h1 id="celT">'+esc(P.label)+' 완료!</h1><p>'+short(S.date)+'('+dowOf(S.date)+') · '+esc(P.title)+' · '+n+'종목</p></div>'+
       '<div class="cel-st r1"><div><span>운동 시간</span><b>'+(S.dur!=null?Math.max(1,Math.round(S.dur/60000))+'분':'–')+'</b></div><div><span>총 볼륨</span><b>'+won(S.vol)+'<small>kg</small></b>'+(dp!=null?'<em class="'+(dp>=0?'g':'r')+'">지난번보다 '+(dp>0?'+':dp<0?'−':'±')+Math.abs(dp)+'%</em>':'<em>첫 기록</em>')+'</div><div><span>목표 달성</span><b>'+S.ten+'<small> / '+S.tot+'세트</small></b></div></div>'+
-      (S.prs.length?'<div class="cel-pr r2"><span class="cel-tr">'+TROPHYI+'</span><span><b>신기록 '+S.prs.length+'개</b><small>'+S.prs.slice(0,2).map(p=>esc(p.n)+' 추정 1RM '+fmt(Math.round(p.v*2)/2)+'kg').join(' · ')+'</small></span></div>':'')+
+      (S.prs.length?'<div class="cel-pr r2"><span class="cel-tr">'+TROPHYI+'</span><span><b>신기록 '+S.prs.length+'개</b><small>'+S.prs.slice(0,2).map(p=>esc(hwDN(p.n))+' 추정 1RM '+fmt(Math.round(p.v*2)/2)+'kg').join(' · ')+'</small></span></div>':'')+
       hwCelSkip(S)+celWeekLine(S.date,S.day)+'</div><div class="cel-ft"><button class="cel-p" type="button" data-celhome>홈으로</button><button class="cel-s" type="button" data-celdet>기록 자세히 보기</button></div>'}
   else if(CEL.kind==='w'){const S=CEL.S,P=PROGRAM[S.day],E=S.entries||{},prn=new Set(S.prs.map(p=>p.n));
     h='<div class="cel-hd"><button class="cel-x" type="button" data-celback aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="celT">'+short(S.date)+' '+esc(P.label)+' 기록</h1></div><div class="cel-d">'+
       '<div class="cel-g"><div><span>운동 시간</span><b>'+(S.dur!=null?Math.max(1,Math.round(S.dur/60000))+'분':'–')+'</b></div><div><span>총 볼륨</span><b>'+won(S.vol)+'kg</b></div><div><span>목표 달성</span><b>'+S.ten+' / '+S.tot+'세트</b></div><div><span>컨디션</span><b class="c-'+(S.cond||'')+'">'+(S.cond?CONDL[S.cond]:'–')+'</b></div></div>'+
-      '<section><h2>다음에 무게를 올려요</h2><div class="cel-li">'+(S.ups.length?S.ups.map(n=>'<div><span>'+esc(n)+'</span><b class="g">증량</b></div>').join(''):'<div><span class="m">모든 세트에서 목표 반복을 채운 종목이 생기면 다음에 무게가 올라가요</span></div>')+'</div></section>'+
+      '<section><h2>다음에 무게를 올려요</h2><div class="cel-li">'+(S.ups.length?S.ups.map(n=>'<div><span>'+esc(n)+'</span><b class="g">증량</b></div>').join(''):'<div><span class="m">모든 세트가 목표 횟수의 약 1.2배(10회면 12회)에 닿으면 증량 차례예요</span></div>')+'</div></section>'+
       '<section><h2>종목별 기록</h2><div class="cel-li">'+Object.keys(E).map(k=>{const ss=E[k].sets||[],ws=[...new Set(ss.map(x=>x.w))];const pt=PARTS[k]?vMain(coPart(PARTS[k])):'';return'<div class="cr2"><span class="cr-n">'+(pt?'<i class="pp cr-pp" style="'+pcSt(pt)+'">'+pt+'</i>':'')+esc(hwDN(NAMES[k]||E[k].name||k))+(prn.has(NAMES[k])?' <i class="cel-prt">PR</i>':'')+'</span><span class="m">'+(ws.length===1?fmt(ws[0])+'kg × '+ss.map(x=>x.r).join(', '):ss.map(x=>fmt(x.w)+'×'+x.r).join(', '))+'</span></div>'}).join('')+'</div></section></div>'+
       '<div class="cel-ft row">'+(DL?'<button class="cel-s2" type="button" data-celimg>이미지로 공유</button>':'')+'<button class="cel-p" type="button" data-celhome>홈으로</button></div>'}
   else{const R=CEL.R,pace=R.sec/R.km,prev=runs.filter(x=>x.date<R.date&&x.km>0).sort((a,b)=>a.date<b.date?1:-1)[0],dp=prev?Math.round(pace-prev.sec/prev.km):null;
@@ -4245,10 +4264,11 @@ function sessionSummary(day,date,cycle,entries){
   const keys=Object.keys(entries);let vol=0,ten=0,tot=0;const prs=[],ups=[];
   for(const k of keys){const ss=entries[k].sets;ss.forEach(s=>{vol+=s.w*s.r;tot++;if(s.r>=tgt(k))ten++});
     const b=bestE1(k,date),top=Math.max(...ss.map(s=>e1(s.w,s.r)));if(b>0&&top>b+0.05)prs.push({n:NAMES[k],v:top});
-    const it=PROGRAM[day].items.find(x=>pick(x.k,cycle)===k);if(it&&ss.length>=it.sets&&ss.every(s=>s.r>=tgt(k)))ups.push(NAMES[k])}
+    }
+  let reds=[];try{const J=hwNextJ(day,date,entries);if(J){ups.push(...J.up);reds=J.red}}catch(e){}/* v169 M-201: 옛 기준(목표 10회 채움) → 다음 운동 카드 판정과 같은 기준 */
   const prevs=sessions.filter(s=>s.day===day&&s.date<date).sort((a,b)=>a.date<b.date?1:-1),prev=prevs.find(s=>s.cycle===cycle)||prevs[0];
   let pv=null,cv=0;if(prev){const pe=prev.entries||{},common=keys.filter(k=>pe[k]);if(common.length){pv=0;for(const k of common){for(const s of entrySets(pe[k]))pv+=s.w*s.r;for(const s of entries[k].sets)cv+=s.w*s.r}}}
-  return{day,date,vol,cv,ten,tot,prs,ups,pv,prevCycle:prev&&prev.cycle,dur:elapsed(date+'_'+day)}}
+  return{day,date,vol,cv,ten,tot,prs,ups,reds,pv,prevCycle:prev&&prev.cycle,dur:elapsed(date+'_'+day)}}
 function showSummary(S){const P=PROGRAM[S.day],dpct=S.pv?Math.round((S.cv-S.pv)/S.pv*100):null;
   let h='<div class="sum"><div class="stats">'+
     '<div class="stat"><span>운동 시간</span><b>'+(S.dur!=null?Math.max(1,Math.round(S.dur/60000))+'분':'–')+'</b><em>'+(S.dur!=null?'일시정지 시간 제외':'오늘 기록에서만 재요')+'</em></div>'+
@@ -4256,9 +4276,9 @@ function showSummary(S){const P=PROGRAM[S.day],dpct=S.pv?Math.round((S.cv-S.pv)/
     '<div class="stat"><span>목표 달성</span><b>'+S.ten+' / '+S.tot+'세트</b></div>'+
     '<div class="stat"><span>신기록</span><b>'+S.prs.length+'종목</b></div></div>';
   const rows=[];
-  if(S.prs.length)rows.push('<div class="li"><strong>신기록</strong><span>'+S.prs.map(p=>esc(p.n)+' 추정 1RM '+fmt(Math.round(p.v*2)/2)+'kg').join(' · ')+'</span></div>');
+  if(S.prs.length)rows.push('<div class="li"><strong>신기록</strong><span>'+S.prs.map(p=>esc(hwDN(p.n))+' 추정 1RM '+fmt(Math.round(p.v*2)/2)+'kg').join(' · ')+'</span></div>');
   if(S.cond)rows.unshift('<div class="li"><strong>컨디션 '+CONDL[S.cond]+'</strong><span>'+(S.cond==='bad'?'오늘 10회를 못 채운 세트는 다음 목표 무게를 내리지 않고, 정체 판단에서도 빼요':CONDS[S.cond])+'</span></div>');
-  rows.push('<div class="li"><strong>다음에 증량할 종목 '+S.ups.length+'개</strong><span>'+(S.ups.length?S.ups.map(esc).join(' · '):'모든 세트 10회를 채운 종목이 생기면 다음 기록에서 무게가 올라가요')+'</span></div>');
+  rows.push('<div class="li"><strong>다음에 증량할 종목 '+S.ups.length+'개</strong><span>'+(S.ups.length?S.ups.map(esc).join(' · '):'모든 세트가 목표 횟수의 약 1.2배(10회면 12회)에 닿으면 증량 차례예요')+'</span></div>');
   if(S.skip&&S.skip.length)rows.push('<div class="li"><strong>건너뛴 종목 '+S.skip.length+'개</strong><span>'+S.skip.map(esc).join(' · ')+' · 다음엔 직전 기록 기준으로 알려줘요</span></div>');
   h+='<div class="list-card">'+rows.join('')+'</div></div>';
   showSheet(short(S.date)+' '+P.label+' 저장했어요',h,(DL?[{id:'rcpt',label:'이미지 내보내기',grow:1,fn:()=>openReceipt(S.day,S.date)}]:[]).concat([{id:'ok',label:'확인',primary:true,grow:DL?1.6:1,fn:()=>{}}]))}
@@ -5995,7 +6015,7 @@ body.pf-on{overflow:hidden}
 /* v114 (2026-11-16 재홍 확정 — 문서 'claude/하드웍 v114 묶음 확정')
    A 종목 건너뛰기 · B 기구별 기록(기구 칩) · C 오타 대응 · D 기구 합치기(연결 표) · E 원정 운동 · F 캘린더 일요일 시작 · G 문구·버전 */
 (function(){
-const HW_VER='v167';window.HW_VER=HW_VER;
+const HW_VER='v170';window.HW_VER=HW_VER;
 const CHEVD='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const CHR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const PINI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
@@ -6031,10 +6051,10 @@ function lastLine(r){if(!r)return'';const ss=entrySets(r.e);return short(r.s.dat
 
 /* ---------- B 기구 칩 ---------- */
 window.hwGearChip=function(k,dv){if(dv&&dv.gneed)return '';const g=dv?hwGDisp(k,dv.gear):'',lbl=(x=>x==='바벨'?'바 종류':x)(hwChipLbl(k,g));
-  {const x=hwNmOf(gRes(k,dv&&dv.gear||'')),q=hwGQ(k,dv)?' gq-on':'';if(x){const bl=hwBrChip(hwBrEn(x.br)),nn=!x.nm&&hwNNget(k,x.br);
-    return '<button type="button" class="gear-chip hw-gc'+q+'" data-hw="gear" data-k="'+k+'" aria-label="'+esc(NAMES[k]||'')+' 브랜드 · '+esc(bl)+'"><span class="hw-gl">'+esc(bl)+'</span>'+CHEVD+'</button>'+
-      '<button type="button" class="gear-chip hw-gc hw-gn'+(x.nm?'':nn?' hw-nn':' em')+q+'" data-hw="'+(x.nm?'gnlist':'gname')+'" data-k="'+k+'" aria-label="'+esc(NAMES[k]||'')+' 기구 이름'+(x.nm?' · '+esc(x.nm):'')+'"><span class="hw-gl">'+esc(x.nm||'기구 이름')+'</span>'+CHEVD+'</button>'}}
-  return '<button type="button" class="gear-chip hw-gc'+(lbl?'':' em')+(hwGQ(k,dv)?' gq-on':'')+'" data-hw="gear" data-k="'+k+'" aria-label="'+esc(NAMES[k]||'')+' 기구'+(lbl?' · '+esc(lbl):' 선택')+'"><span class="hw-gl">'+(lbl?esc(lbl):'기구 선택')+'</span>'+CHEVD+'</button>'};
+  {const x=hwNmOf(gRes(k,dv&&dv.gear||''));if(x){const bl=hwBrChip(hwBrEn(x.br)),nn=!x.nm&&hwNNget(k,x.br);
+    return '<button type="button" class="gear-chip hw-gc" data-hw="gear" data-k="'+k+'" aria-label="'+esc(NAMES[k]||'')+' 브랜드 · '+esc(bl)+'"><span class="hw-gl">'+esc(bl)+'</span>'+CHEVD+'</button>'+
+      '<button type="button" class="gear-chip hw-gc hw-gn'+(x.nm?'':nn?' hw-nn':' em')+'" data-hw="'+(x.nm?'gnlist':'gname')+'" data-k="'+k+'" aria-label="'+esc(NAMES[k]||'')+' 기구 이름'+(x.nm?' · '+esc(x.nm):'')+'"><span class="hw-gl">'+esc(x.nm||'기구 이름')+'</span>'+CHEVD+'</button>'}}
+  return '<button type="button" class="gear-chip hw-gc'+(lbl?'':' em')+'" data-hw="gear" data-k="'+k+'" aria-label="'+esc(NAMES[k]||'')+' 기구'+(lbl?' · '+esc(lbl):' 선택')+'"><span class="hw-gl">'+(lbl?esc(lbl):'기구 선택')+'</span>'+CHEVD+'</button>'};
 let GS=null;/* {k,mode:'live'|'past',id} */
 function curGear(){if(!GS)return'';if(GS.mode==='live'){const dv=curDraft(GS.k);return dv&&!dv.gneed?gRes(GS.k,dv.gear||''):''}const s=sessions.find(x=>x.date+'_'+x.day===GS.id),e=s&&s.entries&&s.entries[GS.k];return e?gRes(GS.k,e.gear||''):''}
 /* v122: 기구 시트 = 한 화면에 질문 하나(시안 S1~S5). S1 도구(가능 도구 1개면 건너뜀) → S2 쓴 기구 / S3 제조사 찾기 / S4 케이블 / S5 바 */
@@ -6140,7 +6160,7 @@ function hwNNget(k,br){return!!hwNN()[k+'|'+gN(hwCanonB(br))]}
 function hwNNset(k,br){const o=hwNN();o[k+'|'+gN(hwCanonB(br))]=Date.now();try{localStorage.setItem(NNKEY,JSON.stringify(o))}catch(e){}}
 function hwNeedName(k,dv){if(!dv||!dv.gear||dv.gneed)return false;const x=hwNmOf(gRes(k,dv.gear));return!!(x&&!x.nm&&!hwNNget(k,x.br))}
 /* 이름 후보: ① 이 종목에서 이 브랜드로 쓴 이름(지난번) ② 같은 부위 다른 종목 ③ 기본 목록 라인 */
-function hwNameCands(k,br){const out=[],seen=new Set(),add=(n,o)=>{const key=gN(n);if(!n||seen.has(key))return;seen.add(key);out.push(Object.assign({n},o))};
+function hwNameCands(k,br){const out=[],seen=new Set(),add=(n,o)=>{const key=gN(n);if(!n||seen.has(key)||/^(머신|케이블|스미스|바벨|덤벨|맨몸)$/.test(String(n).trim()))return;/* v169: 옛 기록의 도구 단어는 기구 이름 후보가 아님 */seen.add(key);out.push(Object.assign({n},o))};
   const cb=gN(hwCanonB(br)),P=(typeof gearPart==='function')?gearPart(k):'';
   const S=sessions.slice().sort((a,b)=>a.date<b.date?1:-1);
   S.forEach(s=>{const e=s.entries&&s.entries[k];if(!e||!e.gear)return;const x=hwNmOf(gRes(k,e.gear));if(x&&x.nm&&gN(hwCanonB(x.br))===cb)add(x.nm,{last:true})});
@@ -6221,8 +6241,9 @@ function hwAssignSheet(){if(!GS)return;const k=GS.k,A=hwAllow(k).filter(t=>t!=='
   requestAnimationFrame(()=>{const ok=document.querySelector('[data-sheet=gao]');if(ok)ok.disabled=!GS.asn})}
 function hwAssignGo(){const k=GS&&GS.k,t=GS&&GS.asn;if(!k||!t)return;if(!db||readOnly){toast('지금은 저장할 수 없어요');return}
   const L=sessions.filter(x=>x.entries&&x.entries[k]&&entrySets(x.entries[k]).length&&!x.entries[k].gear);
-  L.forEach(x=>{const E=JSON.parse(JSON.stringify(x.entries));E[k].gear=t;x.entries=E;db.collection('sessions').doc(x.date+'_'+x.day).update({entries:E}).catch(()=>{})});
-  GS.asn=null;toast(L.length+'개 기록을 '+t+josaRo(t)+' 묶었어요');track('gear_changed',{past:1});
+  try{window.HW_SAFE&&HW_SAFE.snap(true)}catch(e){}const prev=[];
+  L.forEach(x=>{prev.push([x,x.entries]);const E=JSON.parse(JSON.stringify(x.entries));if(!Object.prototype.hasOwnProperty.call(E[k],'g0'))E[k].g0=E[k].gear||'';E[k].gear=t;x.entries=E;db.collection('sessions').doc(x.date+'_'+x.day).update({entries:E}).catch(()=>{})});
+  GS.asn=null;toast('기록을 수정했어요',{label:'되돌리기',fn:()=>{prev.forEach(([x,E])=>{x.entries=E;db.collection('sessions').doc(x.date+'_'+x.day).update({entries:E}).catch(()=>{})});render()}});track('gear_changed',{past:1});
   const gs=GS;GS=gs;if(gs.fromMgr){hideSheet();try{hwGearMgr()}catch(e){}return}hwGearSheet(gs.k,gs)}
 /* v124: 제조사 기본 목록 29개(재홍 확정 — Rebar·Stex 포함). [영문, 한글]. 저장값은 예전 기록과 이어지게 한글(DRAX만 영문), 화면은 영문 크게 + 한글 작게 */
 const HWBR=[['Arsenal Strength','아스널 스트렝스'],['Atlantis','아틀란티스'],['Body-Solid','바디솔리드'],['Citadel','시타델'],['Cybex','싸이벡스'],['DRAX','드랙스'],['Eleiko','엘레이코'],['Freemotion','프리모션'],['Gym80','짐80'],['Hammer Strength','해머스트렝스'],['Hoist','호이스트'],['Impulse','임펄스'],['Keiser','카이저'],['Life Fitness','라이프피트니스'],['Matrix','매트릭스'],['Mega Mass','메가매스'],['Nautilus','너틸러스'],['New Tech','뉴텍'],['Panatta','파나타'],['Precor','프리코어'],['Prime','프라임'],['Rebar','리바'],['Rogue','로그'],['Star Trac','스타트랙'],['Stex','스텍스'],['Taeha','태하'],['Technogym','테크노짐'],['Watson','왓슨'],['Ziva','지바']];
@@ -6290,8 +6311,13 @@ function hwSetGear(g){if(!GS)return;const k=GS.k;
   const it=itemOf(k);if(it){const{cycle}=weekInfo(state.logDate),a=advise(k,dv.sets.length,incOf(it,cycle),state.logDate,hwGF(k,dv));
     /* v136: 앞 세트에 유저가 넣은(또는 체크한) 무게가 있으면 그 무게를 이어 채우고, 없을 때만 기구 기록으로 채워요 */let src=null;dv.sets.forEach((s,i)=>{if(isChk(s)||s.t){if(String(s.w).trim()!=='')src=s;return}if(String(s.r).trim()!==''&&!s.a)return;if(src){s.w=src.w;if(src.lb!=null)s.lb=src.lb;else delete s.lb;return}const A=hwAutoSets(a);if(A[i]){Object.assign(s,A[i]);delete s.lb}})}
   schedPersist();render();track('gear_changed',{});const th=GS&&GS.then;if(th){GS.then=null;setTimeout(th,50)}}
-function hwPastGear(id,k,g){const s=sessions.find(x=>x.date+'_'+x.day===id);if(!s||!db||readOnly)return;const E=JSON.parse(JSON.stringify(s.entries||{}));if(!E[k])return;if(g)E[k].gear=g;else delete E[k].gear;
-  s.entries=E;db.collection('sessions').doc(id).update({entries:E}).catch(()=>toast('기구를 저장하지 못했어요'));track('gear_changed',{past:1});setTimeout(()=>openDaySheet(s.date),0)}
+function hwPastGear(id,k,g){const s=sessions.find(x=>x.date+'_'+x.day===id);if(!s||!db||readOnly)return;const E=JSON.parse(JSON.stringify(s.entries||{}));if(!E[k])return;
+  try{window.HW_SAFE&&HW_SAFE.snap(true)}catch(e){}const E0=s.entries;
+  if(!Object.prototype.hasOwnProperty.call(E[k],'g0'))E[k].g0=E[k].gear||'';try{hwGpKeep(k,E[k],g)}catch(e){}if(g)E[k].gear=g;else delete E[k].gear;
+  s.entries=E;db.collection('sessions').doc(id).update({entries:E}).catch(()=>toast('기구를 저장하지 못했어요'));track('gear_changed',{past:1});setTimeout(()=>{openDaySheet(s.date);toast('기록을 수정했어요',{label:'되돌리기',fn:()=>{s.entries=E0;db.collection('sessions').doc(id).update({entries:E0}).catch(()=>{});openDaySheet(s.date)}})},0)}
+/* v169: 기구 문자열에 적힌 옛 손잡이(케이블·바벨)를 기구를 바꾸기 전에 그립 gp로 옮겨요 — 같은 종류로 바꿀 때만(HW-12 §8, M-113 ③). 원문은 g0에 남아요 */
+function hwGpKeep(k,e,g){if(!e||e.gp)return;const gp=(window.hwGpOf?hwGpOf(k,e):'');if(!gp)return;const ot=hwPartsG(String(e.gear||'')).t,nt=hwPartsG(String(g||'')).t;if(ot&&ot===nt)e.gp=gp}
+window.hwGpKeep=hwGpKeep;
 /* 첫 세트를 체크했는데 원정에서 기구를 아직 안 골랐으면 기구 시트를 한 번 열어요 */
 const _ts=toggleSet;toggleSet=function(k,i,force){const dv=curDraft(k),s=dv&&dv.sets&&dv.sets[i];
   if(dv&&dv.gneed&&hwMach(k)&&s&&!isChk(s)){toast('어느 기구인지 먼저 골라 주세요');hwGearSheet(k,{mode:'live',then:()=>_ts(k,i,force)});return}
@@ -6360,7 +6386,7 @@ function mgNo(){if(!MG)return;const key=[gN(MG.a),gN(MG.b)].sort().join('|');GM.
 /* 기록 탭 › 기구 이름 관리 */
 function hwGearMgr(){const m=new Map();sessions.forEach(s=>{for(const x in (s.entries||{})){const r=gRes(x,s.entries[x].gear||'');if(!r)continue;const n=gN(r),o=m.get(n)||{g:canonGear(r),keys:new Set(),c:0};o.keys.add(x);o.c++;m.set(n,o)}});
   const L=[...m.values()].sort((a,b)=>b.c-a.c),SP=hwSplitCands(L),LO=hwLooseAll();
-  const body=(LO.n?'<button type="button" class="hw-hint hw-lo" data-hw="glooseall"><span>도구 표시가 없는 지난 기록 '+LO.n+'개<small>무엇으로 했는지 정하면 기록이 이어져요</small></span><b>정하기 ›</b></button>':'')+(SP.length?'<button type="button" class="hw-hint" data-hw="gsplit"><span>옛 이름 '+SP.length+'개를 브랜드 · 기구명으로 나눌 수 있어요</span><b>정리하기 ›</b></button>':'')+(L.length?'<div class="hw-list">'+L.map(o=>'<button type="button" class="hw-row" data-hw="gdet" data-g="'+esc(o.g)+'"><span class="t">'+esc(o.g)+'<small>'+o.keys.size+'종목 · 기록 '+o.c+'개</small></span>'+CHR+'</button>').join('')+'</div>':'<p class="hw-cap">아직 적어 둔 기구가 없어요. 종목 카드의 기구 칩에서 기구를 고르면 여기에 모여요.</p>');
+  const body=/* v169: '도구 표시가 없는 지난 기록 · 정하기'는 HW-12 §5 [폐기] — 기록 탭 '기구를 고르지 않은 기록 고르기'로 */(SP.length?'<button type="button" class="hw-hint" data-hw="gsplit"><span>옛 이름 '+SP.length+'개를 브랜드 · 기구명으로 나눌 수 있어요</span><b>정리하기 ›</b></button>':'')+(L.length?'<div class="hw-list">'+L.map(o=>'<button type="button" class="hw-row" data-hw="gdet" data-g="'+esc(o.g)+'"><span class="t">'+esc(o.g)+'<small>'+o.keys.size+'종목 · 기록 '+o.c+'개</small></span>'+CHR+'</button>').join('')+'</div>':'<p class="hw-cap">아직 적어 둔 기구가 없어요. 종목 카드의 기구 칩에서 기구를 고르면 여기에 모여요.</p>');
   hwFp('기구 이름 관리',body,'',{});track('gear_mgr',{})}
 /* 도구 표시가 없는 지난 기록(케이블·바벨·덤벨·맨몸이 가능한 종목만 — 머신은 기구를 고르면 이어져서 제외) */
 function hwLooseAll(){const by={};let n=0;sessions.forEach(s=>{for(const x in (s.entries||{})){const e=s.entries[x];if(e.gear||!entrySets(e).length)continue;if(!hwMach(x))continue;const A=hwAllow(x).filter(t=>t!=='머신'&&t!=='스미스');if(!A.length)continue;by[x]=(by[x]||0)+1;n++}});return{n,by}}
@@ -6621,15 +6647,15 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     dv.sets.forEach((s,i)=>{if(isChk(s)||s.t){if(String(s.w).trim()!=='')src=s;return}if(String(s.r).trim()!==''&&!s.a)return;if(src){s.w=src.w;if(src.lb!=null)s.lb=src.lb;else delete s.lb;return}const A=hwAutoSets(a);if(A[i]){Object.assign(s,A[i]);delete s.lb}})}
   let GPS=null;
   window.hwGripSheet=function(k,o){o=o||{};let t=o.t||'',cur='';
-    if(o.mode!=='rk'){const dv=curDraft(k);if(!dv)return;t=toolOf(k,dv);cur=curGp(k,dv)}
-    if(!t)t=hwGpTool(k,'');GPS={k,mode:o.mode||'live',ids:o.ids||null,t};
+    if(o.mode!=='rk'&&!o.ask){const dv=curDraft(k);if(!dv)return;t=toolOf(k,dv);cur=curGp(k,dv)}
+    if(!t)t=hwGpTool(k,'');GPS={k,mode:o.mode||'live',ids:o.ids||null,t,onPick:o.onPick||null};
     const L=hwGO(k,t).slice();usedG(k,t).forEach(g=>{if(!L.some(x=>hwGpN(x)===hwGpN(g)))L.push(g)});
     const row=g=>{const on=!!cur&&hwGpN(cur)===hwGpN(g);return '<button type="button" class="sw-o" data-hw="gpick" data-k="'+k+'" data-g="'+esc(g)+'" aria-pressed="'+on+'"><span><b>'+esc(g)+(on?'<em class="hw-cur">현재</em>':'')+'</b></span><i aria-hidden="true">'+CHECK+'</i></button>'};
-    showSheet(hwGTitle('','어떤 그립이에요?',''),'<div class="hw-gs3"><div class="hw-picks hw-gl2">'+L.map(row).join('')+'</div>'+
+    showSheet(hwGTitle(o.backL||'',o.ask?'어떤 그립으로 해요?':'어떤 그립이에요?',''),'<div class="hw-gs3">'+(o.ask?'<p class="sw-c hw-bcap">그립마다 기록을 따로 이어가요</p>':'')+'<div class="hw-picks hw-gl2">'+L.map(row).join('')+'</div>'+
       '<button type="button" class="hw-tlink hw-ctr" data-hw="gptype" data-k="'+k+'">＋ 직접 입력</button>'+
       '<div class="hw-gpin" id="hwGpBox" hidden><input id="hwGpIn" maxlength="20" autocomplete="off" placeholder="예: 와이드 로프" aria-label="그립 이름"><button type="button" class="gq-p" data-hw="gpsave" data-k="'+k+'">완료</button></div><p class="sw-c hw-gpsg" id="hwGpSg" hidden></p></div>',[]);
-    try{track('grip_sheet',{rk:GPS.mode==='rk'?1:0})}catch(e){}};
-  function apply(k,g){g=hwGpCanon(g);if(!g)return;const o=GPS||{mode:'live'};hideSheet();
+    try{track('grip_sheet',{rk:GPS.mode==='rk'?1:0,ask:o.ask?1:0})}catch(e){}};
+  function apply(k,g){g=hwGpCanon(g);if(!g)return;const o=GPS||{mode:'live'};if(o.onPick){GPS=null;o.onPick(g);return}hideSheet();
     if(o.mode==='rk'){if(window.hwRkGripGo)window.hwRkGripGo(g,o.ids);GPS=null;return}
     const dv=curDraft(k);if(!dv)return;const same=hwGpN(dv.gp||'')===hwGpN(g);dv.gp=g;dv.gpSet=1;hwGQAns(k);if(!same)refill(k,dv);schedPersist();render();
     try{track('grip_set',{live:1})}catch(e){}GPS=null}
@@ -6638,7 +6664,16 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   H.gptype=b=>{const x=document.getElementById('hwGpBox');if(x){x.hidden=false;b.hidden=true;const i=document.getElementById('hwGpIn');if(i){i.focus();i.oninput=()=>{const v=i.value.trim(),sg=document.getElementById('hwGpSg');if(!sg)return;const k=b.dataset.k,L=hwGO(k,GPS&&GPS.t||'').concat(usedG(k,GPS&&GPS.t||'')),m=v&&L.find(g=>hwGpN(g)!==hwGpN(v)&&hwPK&&hwPK(g)===hwPK(v));sg.hidden=!m;if(m)sg.innerHTML='비슷한 그립이 있어요 · <button type="button" class="hw-tlink" data-hw="gpick" data-k="'+k+'" data-g="'+esc(m)+'">'+esc(m)+'</button>'}}}};
   H.gpsave=b=>{const i=document.getElementById('hwGpIn');const v=i?i.value.trim():'';if(!v){toast('그립 이름을 적어 주세요');return}apply(b.dataset.k,v)};
   /* 종류를 바꾸면(예: 리버스 컬 바벨 → 케이블) 그 종류의 그립으로 다시 정해요 */
-  const SG=hwSetGear;hwSetGear=function(g){try{if(GS&&GS.mode!=='past'){const dv=curDraft(GS.k);if(dv&&hwGpTool(GS.k,gRes(GS.k,dv.gear||''))!==hwGpTool(GS.k,gRes(GS.k,g||''))){dv.gp=undefined;delete dv.gpSet}}}catch(e){}return SG.apply(this,arguments)};
+  /* v169 M-113 ②(HW-12 §5 N2): 기구를 정한 뒤 그립을 모르면 같은 시트에서 바로 물어요. 이름 단계가 있으면 이름 → 그립 → 예전 기록 확인 */
+  const gqTired=k=>{try{const o=hwGQS();return (o.s||0)>=2||(o.m[k]||0)>=2}catch(e){return false}};
+  const needAsk=(k,dv,gear)=>{if(!dv||dv.gqOff||gqTired(k))return false;const t=hwGpTool(k,gRes(k,gear||''));return hwGO(k,t).length>0&&!hwGpInit(k,gear,state.logDate,state.mode)};
+  const SG=hwSetGear;hwSetGear=function(g){let G=null;try{if(GS&&GS.mode!=='past'){G=GS;const dv=curDraft(GS.k);if(dv&&hwGpTool(GS.k,gRes(GS.k,dv.gear||''))!==hwGpTool(GS.k,gRes(GS.k,g||''))){dv.gp=undefined;delete dv.gpSet}}}catch(e){}
+    const r=SG.apply(this,arguments);
+    try{if(G){const k=G.k,dv=curDraft(k);if(dv){if(G.gpPick){const p=hwGpCanon(G.gpPick);G.gpPick=null;dv.gp=p;dv.gpSet=1;hwGQAns(k);refill(k,dv);schedPersist();render()}
+      else if(!G.gpAsked&&!dv.gp&&gripOn(k,dv)&&needAsk(k,dv,dv.gear)){const sh=document.getElementById('sheet');if(sh&&sh.hidden){G.gpAsked=1;hwGripSheet(k,{mode:'live',ask:1,t:toolOf(k,dv)})}}}}}catch(e){}
+    return r};
+  /* v170 M-126: 순서 = 이름 → 예전 기록 확인 → 그립(기구를 먼저 확정 — 그립 단계를 닫아도 기구는 남음). 그립은 위 hwSetGear 뒤에서 물음 */
+
 })();
 
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='hwGIn'){if(GS)GS.typed=t.value;hwSug(t)}else if(t.id==='hwPl')AWS.place=String(t.value||'').trim();else if(t.id==='hwRIn'){const er=document.getElementById('hwRErr');if(er)er.hidden=true}});
@@ -7182,7 +7217,6 @@ window.hwOB={obQ,obReview,obNext,condOpen,impOpen,hwDev,impSum,OB:()=>OB};
 .hw-blh{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--ink-3)}
 .hw-div{height:1px;background:var(--line,#333438)}
 .sheet-box.hw-tall{height:80vh;max-height:80vh}.hw-find3{min-height:0}.hw-brl{max-height:calc(80vh - 330px);overflow:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
-.hw-gc.gq-on{border-color:#3D7CFD}
 @keyframes gqShine{0%{background-position:130% 0}100%{background-position:-90% 0}}
 @keyframes gqGlow{0%,100%{box-shadow:0 0 0 0 rgba(49,102,254,0)}50%{box-shadow:0 0 0 3px rgba(49,102,254,.22),0 0 14px rgba(49,102,254,.40)}}
 @keyframes gqPop{0%{opacity:0;transform:translateY(-4px) scale(.96)}100%{opacity:1;transform:none}}
@@ -7413,7 +7447,7 @@ document.getElementById('toast').addEventListener('click',e=>{if(!e.target.close
 .set-row input.rep.hw-over{border-color:var(--red)!important;background:var(--red-soft)!important;box-shadow:0 0 0 1px var(--red) inset;color:var(--red)!important}
 .set-row input.rep:focus:placeholder-shown+.hw-dch{display:none}
 </style>
-<!--HW-VER:v167-->
+<!--HW-VER:v170-->
 <!-- v142: 단위 고른 적 없는 종목은 마지막 기록 단위(lb)를 따름 · kg로 바꾸면 'kg'로 저장(HW-11 §8-1) -->
 <!-- v140: 개편 2차(M-314) — 도구 줄 의도 버튼(켜짐 파랑·상시 반짝임 / 꺼짐 회색·다시 켜기)·알아차림 토스트·[○○ 아니에요]·되돌린·미룬 기록 기준 무게(M-217·218)·무게 찾는 날 미루기·처음 켜질 때 도구 줄 스크롤(M-311)·지난 기록 줄 의도 이름(M-220)·세트별 문구(M-223). 저장 entries.iv('s:'·'u:'·'o:' + 이름, 'd') -->
 <!-- v139: +N 칩을 반복칸 안 오른쪽 가운데로(M-313, 재홍 19:38) — 무게 62·반복 72, 숫자 왼쪽 6, 칩 오른쪽 3 -->
@@ -7875,7 +7909,7 @@ function preview(o){const ex=o.existing.map(x=>({...x,s:'b'})),ad=o.added.map(x=
 /* ---------- 기록 단위 기구 수정(HW-01 §1-4: 원본 gear + g0 + pre 백업 + 되돌리기) ---------- */
 function canSave(){if(!db||readOnly){toast('지금은 저장할 수 없어요');return false}return true}
 function setGear(ids,g,msg){if(!canSave())return;const k=RK.k;try{window.HW_SAFE&&HW_SAFE.snap(true)}catch(e){}const prev=[];
-  ids.forEach(id=>{const r=recOf(id);if(!r)return;const s=r.s;prev.push([s,s.entries]);const E=JSON.parse(JSON.stringify(s.entries));if(!Object.prototype.hasOwnProperty.call(E[k],'g0'))E[k].g0=E[k].gear||'';E[k].gear=g;s.entries=E;db.collection('sessions').doc(s.date+'_'+s.day).update({entries:E}).catch(()=>{})});
+  ids.forEach(id=>{const r=recOf(id);if(!r)return;const s=r.s;prev.push([s,s.entries]);const E=JSON.parse(JSON.stringify(s.entries));if(!Object.prototype.hasOwnProperty.call(E[k],'g0'))E[k].g0=E[k].gear||'';try{window.hwGpKeep&&hwGpKeep(k,E[k],g)}catch(e){}E[k].gear=g;s.entries=E;db.collection('sessions').doc(s.date+'_'+s.day).update({entries:E}).catch(()=>{})});
   try{track('gear_changed',{past:1,rk:1,n:ids.length})}catch(e){}RK.sel.clear();const nb=gearNorm(gRes(k,g));RK.dg=nb||RK.dg;rer(false);
   toast(msg||'기록을 수정했어요',{label:'되돌리기',fn:()=>{prev.forEach(([s,E])=>{s.entries=E;db.collection('sessions').doc(s.date+'_'+s.day).update({entries:E}).catch(()=>{})});rer(false)}})}
 /* ---------- 이름 단위 수정(HW-12 §7: 연결 표 gearmap) ---------- */
@@ -7896,9 +7930,21 @@ function pickBrand(cur,onBack,onPick){sheetOpen('브랜드','<input class="rk-in
   el.querySelector('#rkBl').innerHTML=L.map(x=>{const st=hwBrSt2(x),on=cur&&gearNorm(hwBrSt2(hwBrPair(cur)))===gearNorm(st);return'<button class="rk-opt" data-br="'+esc(st)+'"><span class="rk-ot">'+x[0]+'<small>'+x[1]+'</small></span>'+(on?'<span class="rk-ck" aria-label="지금 브랜드"></span>':'')+'</button>'}).join('')+'<button class="rk-opt" data-brx="1"><span class="rk-ot" style="color:var(--accent-ink)">목록에 없어요 · 직접 입력</span>'+CHV+'</button>';
   el.querySelectorAll('[data-br]').forEach(x=>x.onclick=()=>onPick(x.dataset.br));el.querySelector('[data-brx]').onclick=()=>textIn('브랜드 직접 입력','',(el.querySelector('#rkBq')||{value:''}).value,()=>pickBrand(cur,onBack,onPick),v=>onPick(v))};el.querySelector('#rkBq').oninput=draw;draw()})}
 function textIn(title,hint,val,onBack,onSave,o){o=o||{};TI.v=val||'';sheetOpen(title,(hint?'<p class="rk-shs">'+hint+'</p>':'')+'<input class="rk-inp" id="rkTi" autocomplete="off" value="'+esc(val||'')+'" placeholder="'+esc(o.ph||'')+'">'+(o.sug&&o.sug.length?'<div class="rk-sgc">'+o.sug.map(u=>'<button data-us="'+esc(u)+'">'+esc(u)+'</button>').join('')+'</div>':'')+'<p class="rk-hint" id="rkTh"></p>',[{id:'rkTb',label:'취소',grow:1,fn:onBack},{id:'rkTs',label:o.btn||'저장',primary:true,grow:1.6,fn:()=>{const v=String(TI.v).replace(/\s+/g,' ').trim();if(!v&&!o.empty)return;onSave(v)}}],el=>{const i=el.querySelector('#rkTi');i.addEventListener('input',()=>{TI.v=i.value});el.querySelectorAll('[data-us]').forEach(x=>x.onclick=()=>{i.value=x.dataset.us;TI.v=i.value;o.chk&&o.chk(i.value)});if(o.chk){i.oninput=()=>o.chk(i.value);o.chk(i.value)}setTimeout(()=>i.focus(),50)})}
+/* v169 M-116: 기록 탭 이름 칸 = 운동 탭 이름 칸(hwNameSheet)과 같은 화면 — 브랜드 고정·앞에 적은 브랜드명 자동 떼기·자동완성(HW-12 §10 I1, D1) */
+function nmIn(k,br,val,onBack,onSave,o){o=o||{};TI.v=val||'';const en=(typeof hwBrChip==='function'?hwBrChip((hwBrPair(br)||[])[0]||br):br)||br,C=(()=>{try{return hwNameCands(k,br)}catch(e){return[]}})();
+  const strip=v=>{try{return hwStripBr(v,br)}catch(e){return String(v||'').trim()}};
+  const row=c=>'<button type="button" class="hw-nmo" data-nv="'+esc(c.n)+'"><b>'+esc(c.n)+'</b><small>'+(c.last?'이 종목 · 지난번':c.part?esc(c.part):'기본 목록')+'</small></button>';
+  sheetOpen('기구 이름이 뭐예요?','<div class="hw-gs3 hw-nmw"><p class="sw-c hw-bcap">옆면·등받이 이름표에 적힌 이름이에요'+(o.empty?'. 비워 두면 브랜드로만 구분해요':'')+'</p><label class="hw-nmf"><span class="hw-nmp">'+esc(en)+'</span><input id="rkTi" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="예: '+esc((C[0]&&C[0].n)||'Iso-Lateral')+'" aria-label="기구 이름" value="'+esc(val||'')+'"></label><p class="hw-nmh" id="rkNmH" hidden></p><div class="hw-nml" id="rkNmL"></div><p class="rk-hint" id="rkTh"></p></div>',
+   [{id:'rkTb',label:o.backL||'취소',grow:1,fn:onBack},{id:'rkTs',label:o.btn||'저장',primary:true,grow:1.6,fn:()=>{const v=strip(String(TI.v).replace(/\s+/g,' ').trim());if(!v&&!o.empty){toast('이름을 적어 주세요');return}onSave(v)}}],
+   el=>{const i=el.querySelector('#rkTi'),L=el.querySelector('#rkNmL'),H=el.querySelector('#rkNmH');
+    const upd=()=>{const raw=i.value,v=strip(raw),q=gearNorm(raw);TI.v=raw;
+      if(H){const show=!!raw.trim()&&v&&v!==raw.trim();H.hidden=!show;if(show)H.textContent='저장하면 '+v+'만 남아요'}
+      if(L){const F=q?C.filter(c=>gearNorm(c.n).indexOf(gearNorm(v||raw))>=0&&gearNorm(c.n)!==gearNorm(v)):C;L.innerHTML=F.slice(0,3).map(row).join('');L.querySelectorAll('[data-nv]').forEach(x=>x.onclick=()=>{i.value=x.dataset.nv;upd();i.focus()})}
+      o.chk&&o.chk(v)};
+    i.addEventListener('input',upd);i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('#sheet [data-sheet="rkTs"]');b&&b.click()}});upd();setTimeout(()=>{try{i.focus();const n=i.value.length;i.setSelectionRange(n,n)}catch(e){}},50)})}
 function newGear(ids,fromNone){const k=RK.k,back=()=>gearSheet(ids);
   const fin=no=>{const g=gj(no),ex=buckets(k).find(b=>b.g&&b.n===gearNorm(gRes(k,g))||(b.g&&gearNorm(b.g)===gearNorm(g)));if(ex){confirmMove(ids,ex.g,ex.recs,fromNone,false);return}confirmMove(ids,g,[],fromNone,true)};
-  pickTool(k,null,'새 기구 추가 · 도구',back,t=>{if(!HASBR(t)){fin({t,br:'',mn:'',h:''});return}pickBrand(null,()=>newGear(ids,fromNone),br=>textIn('기구 이름','모르면 비워 두세요. 브랜드로만 구분해요','',()=>newGear(ids,fromNone),mn=>fin({t,br,mn,h:''}),{ph:'예: 아이소 래터럴',btn:'다음',empty:true}))})}
+  pickTool(k,null,'새 기구 추가 · 도구',back,t=>{if(!HASBR(t)){fin({t,br:'',mn:'',h:''});return}pickBrand(null,()=>newGear(ids,fromNone),br=>nmIn(k,br,'',()=>newGear(ids,fromNone),mn=>fin({t,br,mn,h:''}),{btn:'다음',backL:'뒤로',empty:true}))})}
 /* ---------- 기구 정보 수정(묶음) ---------- */
 function curB(){return buckets(RK.k).find(b=>b.id===RK.dg)}
 function editGear(){const b=curB();if(!b)return;const o=b.o,custom=o.br&&!HWBR_L.some(x=>gearNorm(hwBrSt2(x))===gearNorm(o.br));
@@ -7924,7 +7970,7 @@ function brandEdit(b,n){const O=othersOf(RK.k,b.o.br),no=Object.assign({},b.o,{b
       go:()=>{const same=sameB(b,no);if(same){mergeCf(b,same,no,'',extra);return}if(!canSave())return;const j=gmBackup();aliasSet(RK.k,b.g,gj(no));extra();gmSave();RK.dg=gearNorm(gj(no));rer(false);toast('기록을 수정했어요',{label:'되돌리기',fn:gmUndo(j)})},
       after:v=>v.querySelectorAll('[data-oi]').forEach(x=>x.onclick=()=>{const i=+x.dataset.oi;ck.has(i)?ck.delete(i):ck.add(i);draw()})})};draw()}
 function nameEdit(b){const used=[...new Set(buckets(RK.k).filter(x=>x!==b&&x.o.mn).map(x=>x.o.mn))];
-  textIn('기구 이름','비워 두면 브랜드로만 구분해요',b.o.mn,editGear,v=>{const no=Object.assign({},b.o,{mn:v});if(gearNorm(v)===gearNorm(b.o.mn)){hideSheet();return}applyEdit(b,{mn:v})},{ph:'예: 아이소 래터럴',sug:used,empty:true,
+  nmIn(RK.k,b.o.br,b.o.mn,editGear,v=>{const no=Object.assign({},b.o,{mn:v});if(gearNorm(v)===gearNorm(b.o.mn)){hideSheet();return}applyEdit(b,{mn:v})},{empty:true,
     chk:v=>{const s=sameB(b,Object.assign({},b.o,{mn:v.replace(/\s+/g,' ').trim()})),h=document.getElementById('rkTh'),btn=document.querySelector('#sheet [data-sheet="rkTs"]');if(!h||!btn)return;if(s){btn.textContent='합치기';h.className='rk-hint mg';h.textContent=dispG(s.g)+josa(dispG(s.g),'이','가')+' 이미 있어요. 합치면 기록 '+(b.recs.length+s.recs.length)+'개가 한 그래프로 이어져요'}else{btn.textContent='저장';h.className='rk-hint';h.textContent=''}}})}
 /* ---------- 이벤트 ---------- */
 function sortSheet(){sheetOpen('정렬',Object.entries(SL).map(([k,l])=>'<button class="rk-opt" data-so="'+k+'"><span class="rk-ot">'+l+'<small>'+({up:'증량한 종목 먼저, 많이 증량한 순서',recent:'최근에 기록한 종목 먼저',name:'가나다 순서'})[k]+'</small></span>'+(RK.so===k?'<span class="rk-ck" aria-label="지금 정렬"></span>':'')+'</button>').join(''),null,el=>el.querySelectorAll('[data-so]').forEach(x=>x.onclick=()=>{RK.so=x.dataset.so;hideSheet();rer(false)}))}
@@ -7973,7 +8019,7 @@ window.hwRkGo=(o)=>{state.main='cal';RK.seg='ex';RK.sel.clear();Object.assign(RK
 .hw-nmw{display:flex;flex-direction:column;gap:8px}
 .hw-nmf{display:flex;align-items:center;gap:0;height:52px;border-radius:12px;border:1.5px solid #3D7CFD;background:var(--fill);padding:0 12px}
 .hw-nmp{flex:none;color:var(--ink-3);font-weight:600;font-size:15px;padding-right:10px;margin-right:10px;border-right:1px solid var(--line);line-height:20px}
-#hwNmIn{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:600 16px inherit;font-family:inherit;outline:none;height:100%}
+#hwNmIn,.hw-nmf input{flex:1;width:auto;min-width:0;border:0;background:transparent;color:var(--ink);font:600 16px inherit;font-family:inherit;outline:none;height:100%}
 .hw-nmh{margin:0;font-size:13px;color:var(--green)}
 .hw-nml{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--fill)}
 .hw-nml:empty{display:none}
