@@ -2620,9 +2620,9 @@ let FAV=[];try{FAV=JSON.parse(localStorage.getItem('liftlog.fav.v1')||'[]')||[]}
 const hwNK=s=>String(s||'').replace(/\s+/g,'').replace(/[()①②③④⑤]/g,'').toLowerCase();
 /* v151 M-113: 이어 보기 키 = 새 종목명(옛 이름은 사전으로 새 이름에), 도구를 바꿔 끼우는 종목은 이름이 뜻하는 도구까지 — 칩마다 따로 쌓임(HW-11 §8) */
 const hwJK=s=>{const b=hwBase(s),E=HWEX[b],o=hwStd(s);return hwNK(b||s)+(E&&E.t.length>1?'|'+(o.t||E.t[0]):'')};
-(function(){const _h=history;history=function(key,before,gf){const own=_h(key,before,gf),nm=NAMES[key];if(gf===null)return own;if(!nm||(/다른 기구/.test(nm)&&!(window.hwExm&&hwExm(nm))))return own;const n=hwJK(nm),have=new Set(own.map(x=>x.date)),add=[];
+(function(){const _h=history;history=function(key,before,gf){const own=_h(key,before,gf),nm=NAMES[key];if(gf===null)return own;if(!nm)return own;const n=hwJK(nm),have=new Set(own.map(x=>x.date)),add=[];
   for(const s of sessions){if(before&&s.date>=before)continue;if(have.has(s.date))continue;const E=s.entries||{};
-    for(const ek in E){if(ek===key)continue;const e=E[ek];if(!e)continue;const en=e.name||NAMES[ek]||'';if((/다른 기구/.test(en)&&!(window.hwExm&&hwExm(en)))||hwJK(en)!==n)continue;const sets=entrySets(e);if(!sets.length)continue;
+    for(const ek in E){if(ek===key)continue;const e=E[ek];if(!e)continue;const en=e.name||NAMES[ek]||'';if(hwJK(en)!==n)continue;const sets=entrySets(e);if(!sets.length)continue;
       if(gf!==undefined){const gn=gearNorm(gf||''),eg=gearNorm(gRes(ek,e.gear||'')),st2=/^(케이블|바벨|스미스|덤벨|맨몸) · ./.test(String(gf||''));if(gn===''?(eg!==''||!!s.away):(eg!==gn&&!(eg===''&&!s.away&&!st2)))continue}
       add.push({date:s.date,sets,weight:Math.max(...sets.map(x=>x.w)),reps:sets.map(x=>x.r),cond:s.cond,gear:e.gear||'',via:ek,gp:hwGpOf(ek,e)});break}}
   return add.length?own.concat(add).sort((a,b)=>a.date<b.date?-1:1):own}})();
@@ -6015,7 +6015,7 @@ body.pf-on{overflow:hidden}
 /* v114 (2026-11-16 재홍 확정 — 문서 'claude/하드웍 v114 묶음 확정')
    A 종목 건너뛰기 · B 기구별 기록(기구 칩) · C 오타 대응 · D 기구 합치기(연결 표) · E 원정 운동 · F 캘린더 일요일 시작 · G 문구·버전 */
 (function(){
-const HW_VER='v170';window.HW_VER=HW_VER;
+const HW_VER='v171';window.HW_VER=HW_VER;
 const CHEVD='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const CHR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const PINI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
@@ -7447,7 +7447,7 @@ document.getElementById('toast').addEventListener('click',e=>{if(!e.target.close
 .set-row input.rep.hw-over{border-color:var(--red)!important;background:var(--red-soft)!important;box-shadow:0 0 0 1px var(--red) inset;color:var(--red)!important}
 .set-row input.rep:focus:placeholder-shown+.hw-dch{display:none}
 </style>
-<!--HW-VER:v170-->
+<!--HW-VER:v171-->
 <!-- v142: 단위 고른 적 없는 종목은 마지막 기록 단위(lb)를 따름 · kg로 바꾸면 'kg'로 저장(HW-11 §8-1) -->
 <!-- v140: 개편 2차(M-314) — 도구 줄 의도 버튼(켜짐 파랑·상시 반짝임 / 꺼짐 회색·다시 켜기)·알아차림 토스트·[○○ 아니에요]·되돌린·미룬 기록 기준 무게(M-217·218)·무게 찾는 날 미루기·처음 켜질 때 도구 줄 스크롤(M-311)·지난 기록 줄 의도 이름(M-220)·세트별 문구(M-223). 저장 entries.iv('s:'·'u:'·'o:' + 이름, 'd') -->
 <!-- v139: +N 칩을 반복칸 안 오른쪽 가운데로(M-313, 재홍 19:38) — 무게 62·반복 72, 숫자 왼쪽 6, 칩 오른쪽 3 -->
@@ -8096,16 +8096,19 @@ window.hwRkGo=(o)=>{state.main='cal';RK.seg='ex';RK.sel.clear();Object.assign(RK
   const BRW=['Arsenal Strength','아스널 스트렝스','Atlantis','아틀란티스','Body-Solid','바디솔리드','Citadel','시타델','Cybex','싸이벡스','DRAX','드랙스','Eleiko','엘레이코','Freemotion','프리모션','Gym80','짐80','Hammer Strength','해머스트렝스','Hoist','호이스트','Impulse','임펄스','Keiser','카이저','Life Fitness','라이프피트니스','Matrix','매트릭스','Mega Mass','메가매스','Nautilus','너틸러스','New Tech','뉴텍','Panatta','파나타','Precor','프리코어','Prime','프라임','Rebar','리바','Rogue','로그','Star Trac','스타트랙','Stex','스텍스','Taeha','태하','Technogym','테크노짐','Watson','왓슨','Ziva','지바','HS','Hammer'];
   const esc2=x=>String(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const BRX=new RegExp('(^|\\s|/)('+BRW.map(esc2).join('|')+')(?=\\s|/|$)','gi');
-  const exm=raw=>{if(!raw)return null;const E=(GM.ex||{})[hwNK(raw)];return E&&E.n?E:null};
+  /* v171 (재홍 2026-12-17): '· 다른 기구' 표식 개념 없앰. 앱이 붙였던 옛 표식 이름은 이름 사전처럼 정의로 정함 — 루틴 3 upper_press_x(DRAX 기록 = 실제로 스미스, 재홍 2026-12-05·12-17) */
+  const FIX={};FIX[hwNK('인클라인 체스트 프레스 · 다른 기구')]={n:'인클라인 벤치프레스',t:'스미스',fix:1};
+  const nrm=raw=>{try{return typeof PRESS_RN==='function'?PRESS_RN(raw):raw}catch(e){return raw}};
+  const exm=raw=>{if(!raw)return null;const E=(GM.ex||{})[hwNK(raw)];if(E&&E.n)return E;return FIX[hwNK(nrm(String(raw).trim()))]||null};
   window.hwExm=exm;
   /* 이름 사전 앞에 연결 표 */
-  const S0=hwStd;hwStd=function(raw){const m=exm(String(raw||'').trim());if(m)return{n:m.n,t:m.t||'',b:''};return S0.apply(this,arguments)};
+  const S0=hwStd;hwStd=function(raw){const r0=String(raw||'').trim(),m=exm(r0);if(m)return{n:m.n,t:m.t||'',b:''};if(SEP.test(r0))return S0.call(this,r0.replace(SEP,''));return S0.apply(this,arguments)};
   /* 연결된 종목의 옛 기구 문자열: 새 종목에서 쓸 수 없는 도구(예: 브랜드만 적힌 머신)면 고른 도구로 읽음. 브랜드는 머신·케이블·스미스일 때만 남김 */
   const HB=t=>t==='머신'||t==='케이블'||t==='스미스';
   const G0=gRes;gRes=function(k,g){const r=G0.apply(this,arguments);if(!r)return r;let m=null;try{m=exm(NAMES[k])}catch(e){}if(!m||!m.t)return r;
     const P=hwPartsG(r),E=HWEX[m.n],ok=E?E.t:[m.t];if(ok.indexOf(P.t)>=0)return r;return hwJoinG(m.t,HB(m.t)&&HB(P.t)?P.b:'','')};
   /* 물어야 하는 이름인가 */
-  function need(k){const raw=String(NAMES[k]||'').trim();if(!raw||exm(raw))return false;if(SEP.test(raw))return true;
+  function need(k){const raw=String(NAMES[k]||'').trim();if(!raw||exm(raw)||SEP.test(raw))return false;
     const o=S0(raw);if(o.n!==raw||HWEX[raw]||HWSTD[raw])return false;BRX.lastIndex=0;return BRX.test(raw)}
   const strip=raw=>String(raw||'').replace(SEP,'').replace(BRX,' ').replace(/\s+/g,' ').trim();
   /* 후보 최대 2개: ① 이름이 뜻하던 종목 ② 같은 세부 부위·같은 동작 패턴의 다른 종목(기록 많은 순 → 사전 순) */
